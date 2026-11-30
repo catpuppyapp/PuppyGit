@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.catpuppyapp.puppygit.compose.ClearMasterPasswordDialog
 import com.catpuppyapp.puppygit.compose.ClickableText
 import com.catpuppyapp.puppygit.compose.CommitMsgTemplateDialog
+import com.catpuppyapp.puppygit.compose.CommitSigningDialog
 import com.catpuppyapp.puppygit.compose.ConfirmDialog2
 import com.catpuppyapp.puppygit.compose.ConfirmDialog3
 import com.catpuppyapp.puppygit.compose.CopyableDialog
@@ -258,6 +259,13 @@ fun SettingsInnerPage(
         CommitMsgTemplateDialog(
             stateKeyTag = stateKeyTag,
             closeDialog = { showCommitMsgTemplateDialog.value = false }
+        )
+    }
+
+    val showCommitSigningDialog = rememberSaveable { mutableStateOf(false) }
+    if(showCommitSigningDialog.value) {
+        CommitSigningDialog(
+            closeDialog = { showCommitSigningDialog.value = false }
         )
     }
 
@@ -1053,6 +1061,13 @@ fun SettingsInnerPage(
             showCommitMsgTemplateDialog.value = true
         }) {
             Text(stringResource(R.string.commit_msg_template), fontSize = itemFontSize)
+        }
+
+
+        SettingsContent(onClick = {
+            showCommitSigningDialog.value = true
+        }) {
+            Text(stringResource(R.string.commit_signing), fontSize = itemFontSize)
         }
 
 

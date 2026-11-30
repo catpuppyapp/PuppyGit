@@ -30,6 +30,13 @@
         tools:ignore="QueryAllPackagesPermission"
     />
 
+    <!-- find and bind OpenPGP providers (e.g. OpenKeychain), for sign commits -->
+    <queries>
+        <intent>
+            <action android:name="org.openintents.openpgp.IOpenPgpService2" />
+        </intent>
+    </queries>
+
     <application
         android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="false"

@@ -145,6 +145,11 @@ data class AppSettings(
      * value can be got by call `System.currentTimeMillis()`
      */
     var pinnedRepos: MutableMap<String, Long> = mutableMapOf(),
+
+    /**
+     * sign commits with an OpenPGP provider app
+     */
+    var commitSigning: CommitSigningSettings = CommitSigningSettings(),
 ) {
 
     override fun equals(other: Any?): Boolean {

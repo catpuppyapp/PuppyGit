@@ -169,6 +169,9 @@ dependencies {
     //TODO move dependency versions to libs.versions.toml file
 
 
+    // OpenPGP API, for sign commits by OpenKeychain or other provider apps
+    implementation("com.github.open-keychain:openpgp-api:v11")
+
     // file encoding detector
     implementation("com.github.albfernandez:juniversalchardet:2.5.0")
 
