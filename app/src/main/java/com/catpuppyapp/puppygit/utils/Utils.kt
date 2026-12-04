@@ -204,6 +204,7 @@ fun getShortUUID(len:Int=20):String {
 
 
 // start: 生成随机字符串，字符集：a..z, 0..9, A..Z
+// 大小写字母在某些情况下会冲突（例如生成windows下的文件名、mysql 字符串），所以仅用纯小写
 //val randomStringCharList = listOf('a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z');
 val randomStringCharList = listOf('a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','0','1','2','3','4','5','6','7','8','9');
 
