@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import com.catpuppyapp.puppygit.compose.AskGitUsernameAndEmailDialogWithSelection
 import com.catpuppyapp.puppygit.compose.BottomSheet
 import com.catpuppyapp.puppygit.compose.BottomSheetItem
+import com.catpuppyapp.puppygit.compose.ConfirmDialog3
 import com.catpuppyapp.puppygit.compose.CheckoutDialog
 import com.catpuppyapp.puppygit.compose.CheckoutDialogFrom
 import com.catpuppyapp.puppygit.compose.ClickableText
@@ -124,6 +125,9 @@ import com.catpuppyapp.puppygit.screen.functions.search
 import com.catpuppyapp.puppygit.screen.functions.triggerReFilter
 import com.catpuppyapp.puppygit.screen.shared.CommitListFrom
 import com.catpuppyapp.puppygit.settings.SettingsUtil
+import com.catpuppyapp.puppygit.signing.CommitResigner
+import com.catpuppyapp.puppygit.signing.CommitVerifier
+import com.catpuppyapp.puppygit.signing.ResignPlan
 import com.catpuppyapp.puppygit.style.MyStyleKt
 import com.catpuppyapp.puppygit.user.UserUtil
 import com.catpuppyapp.puppygit.utils.AppModel
@@ -1310,6 +1314,56 @@ fun CommitListScreen(
         )
     }
 
+    // not saveable, if lost, the user just taps the menu item again
+    val resignPlan = remember { mutableStateOf<ResignPlan?>(null) }
+    resignPlan.value?.let { plan ->
+        ConfirmDialog3(
+            title = stringResource(R.string.sign_commit),
+            requireShowTextCompose = true,
+            textCompose = {
+                ScrollableColumn {
+                    Text(stringResource(R.string.sign_commit_count) + ": " + plan.commits.size)
+                    Spacer(Modifier.height(10.dp))
+                    Text(stringResource(R.string.sign_commit_warning), color = MyStyleKt.TextColor.danger())
+                }
+            },
+            onCancel = { resignPlan.value = null },
+        ) {
+            resignPlan.value = null
+
+            doJobThenOffLoading(loadingOn, loadingOff, activityContext.getString(R.string.loading)) {
+                try {
+                    Repository.open(curRepo.value.fullSavePath).use { repo ->
+                        val newHead = CommitResigner.execute(repo, plan)
+                        // update fullOid for refresh list of this screen
+                        fullOid.value = newHead.toString()
+                    }
+
+                    Msg.requireShow(activityContext.getString(R.string.success))
+                    fullyRefresh()
+                }catch (e: Exception) {
+                    Msg.requireShowLongDuration("err: ${e.localizedMessage}")
+                    createAndInsertError(curRepo.value.id, "sign commit err: ${e.localizedMessage}")
+                    MyLog.e(TAG, "sign commit err: ${e.stackTraceToString()}")
+                }
+            }
+        }
+    }
+
+    val showSignatureDialog = rememberSaveable { mutableStateOf(false) }
+    val signatureString = rememberSaveable { mutableStateOf("") }
+    if(showSignatureDialog.value) {
+        CopyableDialog(
+            title = stringResource(R.string.signature),
+            text = signatureString.value,
+            onCancel = { showSignatureDialog.value = false }
+        ) {
+            showSignatureDialog.value = false
+            clipboardManager.setText(AnnotatedString(signatureString.value))
+            Msg.requireShow(activityContext.getString(R.string.copied))
+        }
+    }
+
     val showDetailsDialog = rememberSaveable { mutableStateOf( false)}
     val detailsString = rememberSaveable { mutableStateOf( "")}
     if(showDetailsDialog.value) {
@@ -1365,6 +1419,9 @@ fun CommitListScreen(
         if(curCommit.parentOidStrList.isNotEmpty()) {
             sb.append((if(curCommit.parentOidStrList.size > 1) activityContext.getString(R.string.parents) else activityContext.getString(R.string.parent)) +": "+curCommit.cachedLineSeparatedParentFullOidList()).append(suffix)
         }
+
+        val signedText = activityContext.getString(if(curCommit.isSigned) R.string.signed_not_verified else R.string.not_signed)
+        sb.append("${activityContext.getString(R.string.signature)}: $signedText").append(suffix)
 
         if(curCommit.hasOther()) {
             sb.append("${activityContext.getString(R.string.other)}: ${curCommit.getOther(activityContext, false)}").append(suffix)
@@ -2174,6 +2231,43 @@ fun CommitListScreen(
 
                         BottomSheetItem(sheetState, showBottomSheet, stringResource(R.string.details)){
                             showItemDetails(curCommit.value)
+                        }
+
+                        // only the current branch can be rewritten
+                        if(isHEAD.value && !curCommit.value.isSigned) {
+                            BottomSheetItem(sheetState, showBottomSheet, stringResource(R.string.sign_commit)){
+                                val oidStr = curCommit.value.oidStr
+
+                                doJobThenOffLoading {
+                                    try {
+                                        resignPlan.value = Repository.open(curRepo.value.fullSavePath).use { repo ->
+                                            CommitResigner.plan(repo, oidStr)
+                                        }
+                                    }catch (e: Exception) {
+                                        MyLog.e(TAG, "sign commit pre-check err: commitOid=$oidStr, err=${e.stackTraceToString()}")
+                                        Msg.requireShowLongDuration(e.message ?: "sign commit failed")
+                                    }
+                                }
+                            }
+                        }
+
+                        if(curCommit.value.isSigned) {
+                            BottomSheetItem(sheetState, showBottomSheet, stringResource(R.string.check_signature)){
+                                val oidStr = curCommit.value.oidStr
+                                val repoPath = curRepo.value.fullSavePath
+
+                                doJobThenOffLoading {
+                                    try {
+                                        signatureString.value = Repository.open(repoPath).use { repo ->
+                                            CommitVerifier.verify(activityContext, repo, oidStr)
+                                        }
+                                        showSignatureDialog.value = true
+                                    }catch (e: Exception) {
+                                        MyLog.e(TAG, "check signature err: commitOid=$oidStr, err=${e.stackTraceToString()}")
+                                        Msg.requireShowLongDuration(e.message ?: "check signature failed")
+                                    }
+                                }
+                            }
                         }
 
                         BottomSheetItem(sheetState, showBottomSheet, stringResource(R.string.refresh)) {

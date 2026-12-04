@@ -172,3 +172,6 @@
 -dontwarn sun.security.x509.X500Name
 -dontwarn sun.security.x509.X509CertImpl
 -dontwarn sun.security.x509.X509CertInfo
+
+# OpenPGP API: parcelables are exchanged with the provider app by class name
+-keep class org.openintents.openpgp.** { *; }

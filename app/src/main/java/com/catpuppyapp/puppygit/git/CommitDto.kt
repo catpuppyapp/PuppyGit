@@ -32,6 +32,9 @@ data class CommitDto (
 
     // origin time in minutes without timezone offset
     var originTimeInSecs: Long = 0L,
+
+    // has a signature header, it doesn't mean the signature is valid
+    var isSigned: Boolean = false,
 ) {
 
     private var otherMsg:String?=null

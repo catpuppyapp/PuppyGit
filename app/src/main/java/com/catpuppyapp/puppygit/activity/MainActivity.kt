@@ -40,6 +40,7 @@ import com.catpuppyapp.puppygit.screen.shared.IntentHandler
 import com.catpuppyapp.puppygit.screen.shared.MainActivityLifeCycle
 import com.catpuppyapp.puppygit.screen.shared.setByPredicate
 import com.catpuppyapp.puppygit.screen.shared.setMainActivityLifeCycle
+import com.catpuppyapp.puppygit.signing.OpenPgpInteraction
 import com.catpuppyapp.puppygit.ui.theme.InitContent
 import com.catpuppyapp.puppygit.user.UserUtil
 import com.catpuppyapp.puppygit.utils.AppModel
@@ -99,6 +100,31 @@ class MainActivity : BaseComposeActivity() {
     }
 
 
+
+    override fun onStart() {
+        super.onStart()
+        OpenPgpInteraction.onActivityStarted(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        OpenPgpInteraction.onActivityStopped(this)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if(isFinishing) {
+            OpenPgpInteraction.cancel()
+        }
+    }
+
+    @Deprecated("needed for startIntentSenderForResult() with options")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if(requestCode == OpenPgpInteraction.REQUEST_CODE) {
+            OpenPgpInteraction.onActivityResult(resultCode, data)
+        }
+    }
 
     override fun onNewIntent(intent: Intent) {
         MyLog.d(TAG, "#onNewIntent() called")

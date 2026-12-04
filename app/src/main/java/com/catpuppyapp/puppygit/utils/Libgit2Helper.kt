@@ -43,6 +43,8 @@ import com.catpuppyapp.puppygit.play.pro.R
 import com.catpuppyapp.puppygit.screen.functions.KnownHostRequestStateMan
 import com.catpuppyapp.puppygit.settings.AppSettings
 import com.catpuppyapp.puppygit.settings.SettingsUtil
+import com.catpuppyapp.puppygit.signing.CommitSigner
+import com.catpuppyapp.puppygit.signing.OpenPgpSigningException
 import com.catpuppyapp.puppygit.syntaxhighlight.base.PLScope
 import com.catpuppyapp.puppygit.template.CommitMsgTemplateUtil
 import com.catpuppyapp.puppygit.utils.cache.CommitCache
@@ -1292,7 +1294,7 @@ object Libgit2Helper {
         //提交上次中断的 pick
         if(!skipFirst && !indexIsEmpty(repo)) {  //有可能提交完了，没执行next，所以仍卡在当前commit；也有可能next了，但没commit，所以卡在当前提交，无法判断，所以这里检查下index是否为空，若为空就不创建提交了。注意：如果rebase前的分支存在空提交，这样做有可能会忽略空提交哦！
             //为null用原提交信息，否则用传入的参数的值
-            rebase.commit(if(overwriteAuthorForFirstCommit) rebaseCommitter else null, rebaseCommitter, null, commitMsgForFirstCommit.ifBlank { null })
+            rebaseCommit(repo, rebase, if(overwriteAuthorForFirstCommit) rebaseCommitter else null, rebaseCommitter, null, commitMsgForFirstCommit.ifBlank { null })?.let { return it }
         }
 
         val curRebaseOpIndex = rebase.operationCurrent()
@@ -1305,7 +1307,7 @@ object Libgit2Helper {
             if(hasConflictItemInRepo(repo)) {  //有冲突，返回，之后可 continue或abort，不过不支持 skip
                 return Ret.createError(null, "rebase: conflicts abort continue, plz resolve then try again")
             }else {  //无冲突，提交
-                rebase.commit(null, rebaseCommitter, null, null)
+                rebaseCommit(repo, rebase, null, rebaseCommitter, null, null)?.let { return it }
             }
 
             nextIdx++
@@ -2390,6 +2392,7 @@ object Libgit2Helper {
         val tree = Tree.lookup(repo, repo.index().writeTree())
 
         val messageEncoding = null // if null will use utf8
+        val signing = CommitSigner.currentSettings()
         //commit
         val resultCommitOid =if(amend){
             val headCommitRet = getHeadCommit(repo)
@@ -2400,7 +2403,21 @@ object Libgit2Helper {
             val author = if(overwriteAuthorWhenAmend) sign else null  // if null will keep origin commit author info
             val committer = sign  // committer will always is actually committer, even is amend
 
-            Commit.amend(headCommitRet.data!!, curBranchFullRefSpec, author, committer, messageEncoding, msg, tree)
+            val headCommit = headCommitRet.data!!
+            if(signing.enabled) {
+                if(msg == null) {
+                    CommitSigner.requireUtf8Message(headCommit)
+                }
+
+                CommitSigner.createCommit(
+                    repo, curBranchFullRefSpec, author ?: headCommit.author(), committer,
+                    msg ?: headCommit.messageRaw(), tree,
+                    parents = (0 until headCommit.parentCount()).map { headCommit.parent(it) },
+                    amendTarget = headCommit, signing = signing,
+                )
+            }else {
+                Commit.amend(headCommit, curBranchFullRefSpec, author, committer, messageEncoding, msg, tree)
+            }
         }else{
             //如果cherrypick且没勾选覆盖作者信息，就采用被pick的提交的原始作者信息，否则使用执行提交的人的用户信息（用户名和邮箱）
             val author = if(!overwriteAuthorWhenAmend && (repo.state()==Repository.StateT.CHERRYPICK || repo.state()==Repository.StateT.REBASE_MERGE)) {  //use origin commit's username and email
@@ -2414,11 +2431,15 @@ object Libgit2Helper {
                 sign
             }
 
-            Commit.create(
-                repo, curBranchFullRefSpec, author, sign, messageEncoding,
-                msg ?: "Update File(s)",  //非 amend ， msg 应该不会为 null，这里?:只是以防万一
-                tree, parentList
-            )
+            val commitMsg = msg ?: "Update File(s)"  //非 amend ， msg 应该不会为 null，这里?:只是以防万一
+            if(signing.enabled) {
+                CommitSigner.createCommit(
+                    repo, curBranchFullRefSpec, author, sign, commitMsg, tree, parentList,
+                    amendTarget = null, signing = signing,
+                )
+            }else {
+                Commit.create(repo, curBranchFullRefSpec, author, sign, messageEncoding, commitMsg, tree, parentList)
+            }
         }
 
         //执行到这创建commit就成功了
@@ -2591,7 +2612,12 @@ object Libgit2Helper {
             branchFullRefName = "HEAD"
         }
 
-        return doCreateCommit(repo,msg,username,email,branchFullRefName,parents, amend, overwriteAuthorWhenAmend, cleanRepoStateIfSuccess, settings)
+        return try {
+            doCreateCommit(repo,msg,username,email,branchFullRefName,parents, amend, overwriteAuthorWhenAmend, cleanRepoStateIfSuccess, settings)
+        }catch (e: OpenPgpSigningException) {
+            MyLog.e(TAG, "#$funName sign commit err: ${e.stackTraceToString()}")
+            Ret.createError(null, e.message ?: "sign commit failed", exception = e)
+        }
     }
 
     //param eg: main; ret eg: refs/heads/main
@@ -3343,7 +3369,7 @@ object Libgit2Helper {
             for(i in 0 ..< allOpCount) {
                 rebase.next()
                 if(!repo.index().hasConflicts()) {  //无冲突，提交，这里不检查index是否为空，强制创建提交 // 需要测试能否创建空提交？应该能。测试结果：正常情况下能创建空提交，rebase状态下未测试，但应该能？无所谓，能就能，不能拉倒，反正没实际影响
-                    rebase.commit(originCommitAuthor, rebaseCommiter, originCommitMsgEncoding, originCommitMsg)
+                    rebaseCommit(repo, rebase, originCommitAuthor, rebaseCommiter, originCommitMsgEncoding, originCommitMsg)?.let { return it }
                 }else {  //有冲突，返回，之后可 continue或abort，不过不支持 skip
                     return Ret.createError(null, "rebase:has conflicts", Ret.ErrCode.mergeFailedByAfterMergeHasConfilts)  //和merge用同一个冲突错误代码
                 }
@@ -3379,6 +3405,26 @@ object Libgit2Helper {
         MyLog.e(TAG, "#$funName:rebase failed, unknown analysis set of repo: repo state before rebase=`$state` analysis set=`$analySet`, preference set=`$preferenceSet`, codepos=12614088")
         //分析完不知道什么状态，返回错误，最后的codepose是用来在代码中定位此错误出现的地方的
         return Ret.createError(null, "rebase err: unknown analysis set: $analySet")
+    }
+
+    /**
+     * `rebase.commit()`, then sign the new commit if commit signing is enabled
+     *
+     * @return null if success, else the signing error
+     */
+    private fun rebaseCommit(repo: Repository, rebase: Rebase, author: Signature?, committer: Signature, encoding: Charset?, msg: String?):Ret<Oid?>? {
+        val signing = CommitSigner.currentSettings()
+        val oid = rebase.commit(author, committer, encoding, msg)
+        if(signing.enabled) {
+            try {
+                CommitSigner.signRebasedHead(repo, oid, signing)
+            }catch (e: OpenPgpSigningException) {
+                MyLog.e(TAG, "#rebaseCommit sign commit err: ${e.stackTraceToString()}")
+                return Ret.createError(null, e.message ?: "sign commit failed", exception = e)
+            }
+        }
+
+        return null
     }
 
     /**
@@ -7040,13 +7086,16 @@ object Libgit2Helper {
             // `Checkout.StrategyT.FORCE` to reset to merged commits
             // `Checkout.StrategyT.SAFE` to save uncommitted changes
             checkoutOpt.strategy = EnumSet.of(Checkout.StrategyT.FORCE, Checkout.StrategyT.SAFE)
+            val oldHeadOid = resolveHEAD(repo)?.id()
             val resetRet = resetToRevspec(repo, targetFullOidStr, Reset.ResetT.SOFT, checkoutOpt)
             if(resetRet.hasError()) {
                 return resetRet.copyWithNewData()
             }
 
+            val resetHeadOid = resolveHEAD(repo)?.id()
+
             //create a new commit
-            return createCommit(
+            val commitRet = createCommit(
                 repo=repo,
                 msg=commitMsg,
                 username=username,
@@ -7055,6 +7104,14 @@ object Libgit2Helper {
                 settings = settings,
                 cleanRepoStateIfSuccess = false,
             )
+
+            // e.g. user cancelled signing, don't leave the branch at the reset target
+            // only if nothing else moved HEAD meanwhile
+            if(commitRet.exception is OpenPgpSigningException && oldHeadOid != null && resolveHEAD(repo)?.id() == resetHeadOid) {
+                resetToRevspec(repo, oldHeadOid.toString(), Reset.ResetT.SOFT, checkoutOpt)
+            }
+
+            return commitRet
 
         }catch (e:Exception) {
             return Ret.createErrorDefaultDataNull(e.localizedMessage?:"unknown err", exception = e)
