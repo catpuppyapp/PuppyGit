@@ -164,8 +164,8 @@ fun AboutInnerPage(
         Link(title = stringResource(R.string.discussions), link = discussionLink),
         Link(title = stringResource(R.string.report_bugs), link = reportBugsLink),
         Link(title = stringResource(R.string.contact_author), link = authorMailLink),
-        Link(title = "YouTube", link = youtubeUrl),
         Link(title = "X (Twitter)", link = twitterUrl),
+        Link(title = "YouTube", link = youtubeUrl),
         Link(title = stringResource(R.string.faq), link = faqLink),
         Link(title = stringResource(R.string.privacy_policy), link = privacyPolicyLink),
     )
