@@ -17,7 +17,16 @@ private const val HEAD = "HEAD"
 
 object CommitSigner {
     /** always read the latest settings, callers may hold an old settings snapshot */
-    fun currentSettings(): CommitSigningSettings = SettingsUtil.getSettingsSnapshot().commitSigning
+    fun globalSettings(): CommitSigningSettings = SettingsUtil.getSettingsSnapshot().commitSigning
+
+    /**
+     * What signs the commits of [repo]: its own key if it has one, else the global key.
+     * [CommitSigningSettings.enabled] is true only if there is a key to sign with.
+     */
+    fun settingsFor(repo: Repository): CommitSigningSettings {
+        val effective = effectiveSigning(globalSettings(), RepoSigningConfig.readOrFollowGlobal(repo))
+        return CommitSigningSettings(effective.enabled, effective.providerPackage, effective.keyId)
+    }
 
     fun isSigned(commit: Commit): Boolean = commit.headerField(GPG_SIGNATURE_HEADER) != null
 

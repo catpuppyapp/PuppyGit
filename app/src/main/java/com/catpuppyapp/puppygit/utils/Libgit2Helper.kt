@@ -2392,7 +2392,7 @@ object Libgit2Helper {
         val tree = Tree.lookup(repo, repo.index().writeTree())
 
         val messageEncoding = null // if null will use utf8
-        val signing = CommitSigner.currentSettings()
+        val signing = CommitSigner.settingsFor(repo)
         //commit
         val resultCommitOid =if(amend){
             val headCommitRet = getHeadCommit(repo)
@@ -3413,7 +3413,7 @@ object Libgit2Helper {
      * @return null if success, else the signing error
      */
     private fun rebaseCommit(repo: Repository, rebase: Rebase, author: Signature?, committer: Signature, encoding: Charset?, msg: String?):Ret<Oid?>? {
-        val signing = CommitSigner.currentSettings()
+        val signing = CommitSigner.settingsFor(repo)
         val oid = rebase.commit(author, committer, encoding, msg)
         if(signing.enabled) {
             try {

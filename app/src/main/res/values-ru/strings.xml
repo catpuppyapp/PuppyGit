@@ -1356,4 +1356,19 @@
     <string name="sign_commit_shallow">Cannot sign old commits in a shallow repository</string>
     <string name="sign_commit_not_in_branch">The commit is not on the current branch</string>
     <string name="signature_unsupported_encoding">Cannot sign: a commit message is not UTF-8</string>
+    <string name="openpgp_get_app">OpenKeychain is an app which holds your OpenPGP keys. Get it at:</string>
+    <string name="signing_key_none">None (signing is off)</string>
+    <string name="clear_key">None: don\'t sign</string>
+    <string name="signing_status_on">Commits are signed with key %1$s</string>
+    <string name="signing_status_off">No key selected: commits are not signed</string>
+    <string name="repo_signing_key">Signing key</string>
+    <string name="follow_global_settings">Follow global settings</string>
+    <string name="repo_signing_global_key">Global key: %1$s</string>
+    <string name="repo_signing_effective_on">Commits of this repository are signed with key %1$s (%2$s)</string>
+    <string name="repo_signing_effective_off">Commits of this repository are not signed: no key selected (%2$s)</string>
+    <string name="repo_signing_source_global">global setting</string>
+    <string name="repo_signing_source_repo">this repository</string>
+    <string name="repo_signing_load_failed">Could not read the signing key of this repository</string>
+    <string name="openpgp_signing_key_title">OpenPGP signing key</string>
+    <string name="openpgp_sign_error_hint">If the key is no longer allowed for PuppyGit, select it again in Settings: Commit Signing.</string>
 </resources>

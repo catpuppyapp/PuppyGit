@@ -24,7 +24,7 @@ object CommitResigner {
     private fun error(resId: Int) = OpenPgpSigningException(AppModel.realAppContext.getString(resId))
 
     fun plan(repo: Repository, targetOidStr: String): ResignPlan {
-        if (CommitSigner.currentSettings().keyId == 0L) {
+        if (!CommitSigner.settingsFor(repo).enabled) {
             throw error(R.string.sign_commit_no_key)
         }
         if (repo.state() != Repository.StateT.NONE) {
@@ -79,7 +79,7 @@ object CommitResigner {
             throw error(R.string.openpgp_ref_changed)
         }
 
-        val signing = CommitSigner.currentSettings()
+        val signing = CommitSigner.settingsFor(repo)
         val rewritten = mutableMapOf<Oid, Oid>()
 
         for (oldOid in plan.commits) {

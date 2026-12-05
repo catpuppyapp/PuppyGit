@@ -81,7 +81,12 @@ class OpenPgpClient(context: Context, private val providerPackage: String) {
             putExtra(OpenPgpApi.EXTRA_REQUEST_ASCII_ARMOR, true)
         }
 
-        val signature = execute(request, input = { ByteArrayInputStream(content) }) {
+        val signature = execute(
+            request,
+            input = { ByteArrayInputStream(content) },
+            // e.g. OpenKeychain no longer allows this app to use the key, which selecting the key again fixes
+            errorHint = appContext.getString(R.string.openpgp_sign_error_hint),
+        ) {
             it.getByteArrayExtra(OpenPgpApi.RESULT_DETACHED_SIGNATURE)?.let(::normalizeArmoredSignature)
         }
 
@@ -92,6 +97,7 @@ class OpenPgpClient(context: Context, private val providerPackage: String) {
         request: Intent,
         input: (() -> InputStream)?,
         cancelledMessage: String = appContext.getString(R.string.openpgp_cancelled),
+        errorHint: String? = null,
         parse: (Intent) -> R,
     ): R {
         check(Looper.myLooper() != Looper.getMainLooper()) { "OpenPGP operations must not run on main thread" }
@@ -111,7 +117,7 @@ class OpenPgpClient(context: Context, private val providerPackage: String) {
                         else -> {
                             val error = IntentCompat.getParcelableExtra(result, OpenPgpApi.RESULT_ERROR, OpenPgpError::class.java)
                             MyLog.e(TAG, "#execute: provider error: id=${error?.errorId}, msg=${error?.message}")
-                            OpenPgpReply.Failure("OpenPGP: ${error?.message ?: "unknown error"}")
+                            OpenPgpReply.Failure("OpenPGP: ${error?.message ?: "unknown error"}" + (errorHint?.let { "\n\n$it" } ?: ""))
                         }
                     }
                 },

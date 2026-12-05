@@ -1,9 +1,7 @@
 package com.catpuppyapp.puppygit.compose
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableLongStateOf
@@ -19,14 +17,12 @@ import com.catpuppyapp.puppygit.play.pro.R
 import com.catpuppyapp.puppygit.settings.CommitSigningSettings
 import com.catpuppyapp.puppygit.settings.SettingsUtil
 import com.catpuppyapp.puppygit.signing.OpenPgpClient
-import com.catpuppyapp.puppygit.signing.formatKeyId
-import com.catpuppyapp.puppygit.style.MyStyleKt
-import com.catpuppyapp.puppygit.utils.Msg
-import com.catpuppyapp.puppygit.utils.MyLog
 import com.catpuppyapp.puppygit.utils.doJobThenOffLoading
 
-private const val TAG = "CommitSigningDialog"
-
+/**
+ * The global commit signing key. Selecting a key turns signing on, "None" turns it off.
+ * A repository can have its own key, see [RepoSigningDialog].
+ */
 @Composable
 fun CommitSigningDialog(
     closeDialog: ()->Unit,
@@ -35,92 +31,53 @@ fun CommitSigningDialog(
     val saved = remember { SettingsUtil.getSettingsSnapshot().commitSigning }
     val providers = remember { OpenPgpClient.listProviders(context) }
 
-    val enabled = rememberSaveable { mutableStateOf(saved.enabled) }
     val providerPackage = rememberSaveable {
         // preselect the only provider
         mutableStateOf(saved.providerPackage.ifBlank { providers.singleOrNull()?.packageName ?: "" })
     }
-    val keyId = rememberSaveable { mutableLongStateOf(saved.keyId) }
-    val selectingKey = remember { mutableStateOf(false) }
-
-    val providerInstalled = providers.any { it.packageName == providerPackage.value }
+    // a key which was selected but switched off, as older versions could do, counts as none
+    val keyId = rememberSaveable { mutableLongStateOf(if (saved.enabled) saved.keyId else 0L) }
 
     ConfirmDialog3(
-        title = stringResource(R.string.commit_signing),
+        title = stringResource(R.string.openpgp_signing_key_title),
         requireShowTextCompose = true,
         textCompose = {
             ScrollableColumn {
-                MyCheckBox(text = stringResource(R.string.sign_commits), value = enabled)
+                // selectable, to copy it when the app isn't translated to the language of the user
+                MySelectionContainer {
+                    androidx.compose.foundation.layout.Column {
+                        SigningStatusText(keyId.longValue, providerPackage.value)
 
-                Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(10.dp))
 
-                if(providers.isEmpty()) {
-                    Text(stringResource(R.string.openpgp_no_provider))
-                }else {
-                    Text(stringResource(R.string.openpgp_provider), fontWeight = FontWeight.Bold)
+                        OpenPgpKeyChooser(providers, providerPackage, keyId)
 
-                    providers.forEach { provider ->
-                        val selected = provider.packageName == providerPackage.value
-                        Text(
-                            text = (if(selected) "● " else "○ ") + "${provider.label} (${provider.packageName})",
-                            modifier = Modifier.clickable {
-                                if(!selected) {
-                                    providerPackage.value = provider.packageName
-                                    // key ids belong to the provider
-                                    keyId.longValue = 0L
-                                }
-                            }.padding(vertical = 8.dp),
-                        )
+                        Spacer(Modifier.height(10.dp))
+
+                        Text(stringResource(R.string.commit_signing_note), fontWeight = FontWeight.Light)
                     }
-
-                    Spacer(Modifier.height(10.dp))
-
-                    val keyText = if(keyId.longValue == 0L) stringResource(R.string.openpgp_no_key_selected) else formatKeyId(keyId.longValue)
-                    Text(stringResource(R.string.signing_key) + ": " + keyText)
-
-                    Text(
-                        text = stringResource(R.string.select_key),
-                        fontWeight = FontWeight.Bold,
-                        color = MyStyleKt.ClickableText.getColor(),
-                        modifier = Modifier.clickable {
-                            if(providerInstalled && !selectingKey.value) {
-                                selectingKey.value = true
-                                val targetProvider = providerPackage.value
-
-                                doJobThenOffLoading {
-                                    try {
-                                        val newKeyId = OpenPgpClient(context, targetProvider).selectSignKeyId()
-                                        if(targetProvider == providerPackage.value) {
-                                            keyId.longValue = newKeyId
-                                        }
-                                    }catch (e: Exception) {
-                                        MyLog.e(TAG, "#selectSignKeyId err: ${e.stackTraceToString()}")
-                                        Msg.requireShowLongDuration(e.message ?: "select key failed")
-                                    }finally {
-                                        selectingKey.value = false
-                                    }
-                                }
-                            }
-                        }.padding(vertical = 8.dp),
-                    )
                 }
-
-                Spacer(Modifier.height(10.dp))
-
-                Text(stringResource(R.string.commit_signing_note), fontWeight = FontWeight.Light)
             }
         },
-        // disabling is always allowed, enabling requires a usable provider and a key
-        okBtnEnabled = !selectingKey.value && (!enabled.value || (providerInstalled && keyId.longValue != 0L)),
         onCancel = closeDialog,
     ) {
         closeDialog()
 
-        val newSettings = CommitSigningSettings(enabled.value, providerPackage.value, keyId.longValue)
+        val newSettings = CommitSigningSettings(keyId.longValue != 0L, providerPackage.value, keyId.longValue)
         doJobThenOffLoading {
             SettingsUtil.update {
                 it.commitSigning = newSettings
             }
         }
     }
+}
+
+/** whether commits are signed with the key, one line */
+@Composable
+fun SigningStatusText(keyId: Long, providerPackage: String) {
+    val signs = keyId != 0L && providerPackage.isNotBlank()
+    Text(
+        text = if (signs) stringResource(R.string.signing_status_on, signingKeyText(keyId)) else stringResource(R.string.signing_status_off),
+        fontWeight = FontWeight.Bold,
+    )
 }

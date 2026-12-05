@@ -28,7 +28,7 @@ object CommitVerifier {
         val signature = normalizeArmoredSignature(data.signature.toByteArray(Charsets.UTF_8))
             ?: throw OpenPgpSigningException(context.getString(R.string.signature_unsupported))
 
-        val providerPackage = CommitSigner.currentSettings().providerPackage.ifBlank {
+        val providerPackage = CommitSigner.settingsFor(repo).providerPackage.ifBlank {
             OpenPgpClient.listProviders(context).singleOrNull()?.packageName ?: ""
         }
 
