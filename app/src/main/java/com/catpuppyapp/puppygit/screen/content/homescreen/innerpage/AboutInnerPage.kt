@@ -75,6 +75,9 @@ const val automationDocUrl = "$sourceCodeLink/blob/main/automation_doc.md"
 
 const val donateLink = "https://github.com/catpuppyapp/PuppyGit/blob/main/donate.md"
 
+const val youtubeUrl = "https://www.youtube.com/@catpuppyapp";
+const val twitterUrl = "https://x.com/catpuppyapp";
+
 
 private data class OpenSource(
     val projectName:String,
@@ -161,6 +164,8 @@ fun AboutInnerPage(
         Link(title = stringResource(R.string.discussions), link = discussionLink),
         Link(title = stringResource(R.string.report_bugs), link = reportBugsLink),
         Link(title = stringResource(R.string.contact_author), link = authorMailLink),
+        Link(title = "YouTube", link = youtubeUrl),
+        Link(title = "X (Twitter)", link = twitterUrl),
         Link(title = stringResource(R.string.faq), link = faqLink),
         Link(title = stringResource(R.string.privacy_policy), link = privacyPolicyLink),
     )

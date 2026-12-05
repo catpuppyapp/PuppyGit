@@ -17,7 +17,7 @@ bc1q0yzt0kxvj4f4qvamrx2q7mahr40leun57m7sfd
 #### My X (Twitter): 
 https://x.com/catpuppyapp
 
-#### My Youtube:
+#### My YouTube:
 https://www.youtube.com/@catpuppyapp
 
 #### My Other Apps
