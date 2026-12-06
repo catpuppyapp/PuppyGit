@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.sp
 import com.catpuppyapp.puppygit.compose.AddRepoDropDownMenu
 import com.catpuppyapp.puppygit.compose.AskGitUsernameAndEmailDialog
 import com.catpuppyapp.puppygit.compose.AskGitUsernameAndEmailDialogWithSelection
+import com.catpuppyapp.puppygit.compose.RepoSigningDialog
 import com.catpuppyapp.puppygit.compose.BottomBar
 import com.catpuppyapp.puppygit.compose.CommitMsgMarkDownDialog
 import com.catpuppyapp.puppygit.compose.ConfirmDialog
@@ -365,6 +366,15 @@ fun RepoInnerPage(
     }
 
 
+
+    // signing key of one repo
+    val signingKeyRepo = remember { mutableStateOf<RepoEntity?>(null) }
+    signingKeyRepo.value?.let { repoForSigningKey ->
+        RepoSigningDialog(
+            repo = repoForSigningKey,
+            closeDialog = { signingKeyRepo.value = null },
+        )
+    }
 
     val showSetCurRepoGitUsernameAndEmailDialog = rememberSaveable { mutableStateOf(false) }
     val curRepoUsername = rememberSaveable { mutableStateOf("") }
@@ -2322,6 +2332,7 @@ fun RepoInnerPage(
 //        stringResource(R.string.import_files),  // multi/single, 可多选，若多选会根据仓库名匹配导入
 //        stringResource(R.string.export_files), // multi/single，如果多选仓库，强制为不同仓库创建文件夹名，如果单选仓库，会显示一个“清空”的按钮，若勾选，执行导入前会先清空git仓库；执行导出前会先清空输出目录。还有，这个导入导出只支持saf，非saf的可通过本app的Files页面完成。
             stringResource(R.string.user_info), // multi
+            stringResource(R.string.repo_signing_key), // single
             stringResource(R.string.rename), // single
             stringResource(R.string.set_upstream), // single
             stringResource(R.string.clone), // multi
@@ -2360,6 +2371,10 @@ fun RepoInnerPage(
 
             userInfo@{
                 showSetUserInfoDialog(selectedItems.value.filter { isRepoGood(it) })
+            },
+
+            signingKey@{
+                signingKeyRepo.value = selectedItems.value.first()
             },
 
             rename@{
@@ -2563,6 +2578,10 @@ fun RepoInnerPage(
 
             userInfo@{
                 hasSelectedItems() && selectedItems.value.any { isRepoGood(it) }
+            },
+
+            signingKey@{
+                selectedSingle() && isRepoGood(selectedItems.value.first())
             },
 
             rename@{

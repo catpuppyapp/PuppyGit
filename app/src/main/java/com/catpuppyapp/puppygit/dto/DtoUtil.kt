@@ -13,6 +13,7 @@ import com.catpuppyapp.puppygit.git.TagDto
 import com.catpuppyapp.puppygit.server.bean.ApiBean
 import com.catpuppyapp.puppygit.server.bean.ConfigBean
 import com.catpuppyapp.puppygit.settings.AppSettings
+import com.catpuppyapp.puppygit.signing.CommitSigner
 import com.catpuppyapp.puppygit.utils.AppModel
 import com.catpuppyapp.puppygit.utils.Libgit2Helper
 import com.catpuppyapp.puppygit.utils.forEachBetter
@@ -115,6 +116,7 @@ fun createCommitDto(
     c.msg = commit.message()
     c.repoId = repoId
     c.treeOidStr = commit.treeId().toString()
+    c.isSigned = CommitSigner.isSigned(commit)
 
     if(repoIsShallow && shallowOidList != null && shallowOidList.contains(c.oidStr)) {
         c.isGrafted=true  //当前提交是shallow root

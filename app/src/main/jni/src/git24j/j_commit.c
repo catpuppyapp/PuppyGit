@@ -6,7 +6,9 @@
 #include "j_util.h"
 #include <assert.h>
 #include <git2.h>
+#include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 extern j_constants_t *jniConstants;
 
 /**int git_commit_lookup(git_commit **commit, git_repository *repo, const git_oid *id); */
@@ -275,12 +277,13 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Commit_jniCreateBuffer)(JNIEnv *env, jclass
     assert(parents && "parents must not be null");
     jsize np = (*env)->GetArrayLength(env, parents);
     jlong *elements = (*env)->GetLongArrayElements(env, parents, 0);
-//    const git_commit **c_parents = (const git_commit **)malloc(sizeof(git_commit *) * np);
+    // can't cast jlong* to git_commit**, they have different element size on 32-bit ABIs
+    const git_commit **c_parents = (const git_commit **)malloc(sizeof(git_commit *) * (np > 0 ? np : 1));
 
-//    for (jsize i = 0; i < np; i++)
-//    {
-//        c_parents[i] = (git_commit *)x[i];
-//    }
+    for (jsize i = 0; i < np; i++)
+    {
+        c_parents[i] = (const git_commit *)(intptr_t)elements[i];
+    }
 
     int r = git_commit_create_buffer(
         &c_out,
@@ -291,10 +294,10 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Commit_jniCreateBuffer)(JNIEnv *env, jclass
         c_message,
         (git_tree *)treePtr,
         parentCount,
-        (git_commit **)elements);
+        (void *)c_parents);
     j_git_buf_to_java(env, &c_out, out);
     git_buf_dispose(&c_out);
-//    free(c_parents);
+    free(c_parents);
     free(c_message_encoding);
     free(c_message);
 

@@ -14,6 +14,7 @@ import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Commit
+import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Text
@@ -352,6 +353,25 @@ fun CommitItem(
                 }
             }
 
+        }
+
+        if(commitDto.isSigned) {
+            Row (
+                verticalAlignment = Alignment.CenterVertically,
+            ){
+
+                InLineIcon(
+                    icon = Icons.Filled.Key,
+                    tooltipText = stringResource(R.string.signature)
+                )
+
+                // only means it has a signature, long press the commit to check it
+                Text(text = stringResource(R.string.signed),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = defaultFontWeight
+                )
+            }
         }
 
         if(commitDto.hasOther()) {
