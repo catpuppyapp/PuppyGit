@@ -1277,5 +1277,5 @@
     <string name="repo_signing_source_repo">this repository</string>
     <string name="repo_signing_load_failed">Could not read the signing key of this repository</string>
     <string name="openpgp_signing_key_title">OpenPGP signing key</string>
-    <string name="openpgp_sign_error_hint">If the key is no longer allowed for PuppyGit, select it again in Settings: Commit Signing.</string>
+    <string name="openpgp_sign_error_hint">Signing failed, if you’ve ever revoked PuppyGit access to OpenKeychain, you should re-select key to regain access</string>
 </resources>
