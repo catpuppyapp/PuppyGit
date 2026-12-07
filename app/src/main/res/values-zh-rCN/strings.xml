@@ -1305,11 +1305,11 @@
     <string name="openpgp_no_provider">No OpenPGP provider app found. Please install OpenKeychain or a compatible app.</string>
     <string name="signing_key">Signing key</string>
     <string name="select_key">Select key</string>
-    <string name="commit_signing_note">Applies to all repositories. Tags are not signed. Commits made in the background fail if the provider needs your input.</string>
+    <string name="commit_signing_note">Applies to all repositories. Tags are signed only if you choose it when creating them. Commits made in the background fail if the provider needs your input.</string>
     <string name="openpgp_no_key_selected">No key selected</string>
     <string name="openpgp_provider_unavailable">OpenPGP provider is not available. Check it is installed, or change the commit signing settings.</string>
     <string name="openpgp_cancelled">Signing cancelled, no commit created</string>
-    <string name="openpgp_requires_interaction">OpenPGP provider needs your input. Open PuppyGit and commit there.</string>
+    <string name="openpgp_requires_interaction">OpenPGP provider needs your input. Open PuppyGit and try again there.</string>
     <string name="openpgp_invalid_signature">OpenPGP provider returned an invalid signature</string>
     <string name="openpgp_ref_changed">Branch changed or is not at the expected commit, no commit created</string>
     <string name="signature">Signature</string>
@@ -1350,4 +1350,11 @@
     <string name="repo_signing_load_failed">Could not read the signing key of this repository</string>
     <string name="openpgp_signing_key_title">OpenPGP signing key</string>
     <string name="openpgp_sign_error_hint">Signing failed, if you’ve ever revoked PuppyGit access to OpenKeychain, you should re-select key to regain access</string>
+    <string name="sign_tag">Sign tag (OpenPGP)</string>
+    <string name="sign_tag_no_key">No signing key: select one in Settings, Commit Signing, or in the repository\'s signing key menu</string>
+    <string name="sign_tag_invalid_name">Invalid tag name</string>
+    <string name="sign_tag_exists">Tag already exists, check “force” to replace it</string>
+    <string name="sign_tag_cancelled">Signing cancelled, no tag created</string>
+    <string name="sign_tag_changed">The tag changed or no longer exists, nothing was changed</string>
+    <string name="signature_tag_name_differs">Warning: the signed tag name differs from the name of this tag</string>
 </resources>

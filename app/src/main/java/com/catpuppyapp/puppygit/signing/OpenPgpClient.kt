@@ -75,7 +75,11 @@ class OpenPgpClient(context: Context, private val providerPackage: String) {
     }
 
     /** returns an ascii armored detached signature of [content] */
-    fun detachedSign(content: ByteArray, keyId: Long): String {
+    fun detachedSign(
+        content: ByteArray,
+        keyId: Long,
+        cancelledMessage: String = appContext.getString(R.string.openpgp_cancelled),
+    ): String {
         val request = Intent(OpenPgpApi.ACTION_DETACHED_SIGN).apply {
             putExtra(OpenPgpApi.EXTRA_SIGN_KEY_ID, keyId)
             putExtra(OpenPgpApi.EXTRA_REQUEST_ASCII_ARMOR, true)
@@ -84,6 +88,7 @@ class OpenPgpClient(context: Context, private val providerPackage: String) {
         val signature = execute(
             request,
             input = { ByteArrayInputStream(content) },
+            cancelledMessage = cancelledMessage,
             // e.g. OpenKeychain no longer allows this app to use the key, which selecting the key again fixes
             errorHint = appContext.getString(R.string.openpgp_sign_error_hint),
         ) {

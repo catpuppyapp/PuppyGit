@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import com.catpuppyapp.puppygit.data.entity.RepoEntity
 import com.catpuppyapp.puppygit.play.pro.R
 import com.catpuppyapp.puppygit.settings.SettingsUtil
+import com.catpuppyapp.puppygit.signing.CommitSigner
+import com.catpuppyapp.puppygit.signing.formatKeyId
 import com.catpuppyapp.puppygit.style.MyStyleKt
 import com.catpuppyapp.puppygit.utils.Libgit2Helper
 import com.catpuppyapp.puppygit.utils.Msg
@@ -91,6 +94,9 @@ fun CreateTagDialog(
     val tagMsgErrMsg = rememberSaveable { mutableStateOf("") }
     val gitConfigUsername = rememberSaveable { mutableStateOf("") }
     val gitConfigEmail = rememberSaveable { mutableStateOf("") }
+    // never on by default, annotated tags stay unsigned unless the user asks for it
+    val signTag = rememberSaveable { mutableStateOf(false) }
+    val signingKeyId = rememberSaveable { mutableLongStateOf(0L) }  // 0 means no key to sign with
 
     val settings = remember { SettingsUtil.getSettingsSnapshot() }
 
@@ -230,6 +236,20 @@ fun CreateTagDialog(
                             },
                         )
 
+                        MyCheckBox(text = stringResource(R.string.sign_tag), value = signTag)
+
+                        if(signTag.value) {
+                            MySelectionContainer {
+                                if(signingKeyId.longValue == 0L) {
+                                    DefaultPaddingText(
+                                        text = stringResource(R.string.sign_tag_no_key),
+                                        color = MyStyleKt.TextColor.error()
+                                    )
+                                }else {
+                                    DefaultPaddingText(text = stringResource(R.string.key_id) + ": " + formatKeyId(signingKeyId.longValue))
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -248,7 +268,7 @@ fun CreateTagDialog(
 
             }
         },
-        okBtnEnabled = tagNameErrMsg.value.isEmpty() && commitHashShortOrLongErrMsg.value.isEmpty() && tagMsgErrMsg.value.isEmpty() && (!annotate.value || (gitConfigUsername.value.isNotBlank() && gitConfigEmail.value.isNotBlank())),
+        okBtnEnabled = tagNameErrMsg.value.isEmpty() && commitHashShortOrLongErrMsg.value.isEmpty() && tagMsgErrMsg.value.isEmpty() && (!annotate.value || (gitConfigUsername.value.isNotBlank() && gitConfigEmail.value.isNotBlank() && (!signTag.value || signingKeyId.longValue != 0L))),
         onCancel = {
             showDialog.value = false
         }
@@ -293,7 +313,18 @@ fun CreateTagDialog(
                     //可以关弹窗了
                     showDialog.value=false
 
-                    if(annotate.value) {
+                    if(annotate.value && signTag.value) {
+                        Libgit2Helper.createTagSigned(
+                            repo,
+                            tagName.value,
+                            commit,
+                            tagMsg.value,
+                            gitConfigUsername.value,
+                            gitConfigEmail.value,
+                            force.value,
+                            settings
+                        )
+                    }else if(annotate.value) {
                         Libgit2Helper.createTagAnnotated(
                             repo,
                             tagName.value,
@@ -335,6 +366,9 @@ fun CreateTagDialog(
                 val (username, email) = Libgit2Helper.getGitUsernameAndEmail(repo)
                 gitConfigUsername.value = username
                 gitConfigEmail.value = email
+
+                val signing = CommitSigner.settingsFor(repo)
+                signingKeyId.longValue = if(signing.enabled) signing.keyId else 0L
             }
         }
     }

@@ -52,6 +52,12 @@ public class OdbObject extends CAutoReleasable {
         return IBitEnum.valueOf(Odb.jniObjectType(getRawPointer()), Type.class, Type.ANY);
     }
 
+    /** @return a copy of the raw content of the object, without the object header */
+    @Nonnull
+    public byte[] data() {
+        return Odb.jniObjectBytes(getRawPointer());
+    }
+
     public static class Header {
         private final int _len;
         private final Type _type;

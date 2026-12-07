@@ -69,6 +69,7 @@ import com.catpuppyapp.puppygit.screen.functions.defaultTitleDoubleClick
 import com.catpuppyapp.puppygit.screen.functions.filterModeActuallyEnabled
 import com.catpuppyapp.puppygit.screen.functions.filterTheList
 import com.catpuppyapp.puppygit.screen.functions.fromTagToCommitHistory
+import com.catpuppyapp.puppygit.signing.TagVerifier
 import com.catpuppyapp.puppygit.screen.functions.triggerReFilter
 import com.catpuppyapp.puppygit.screen.shared.SharedState
 import com.catpuppyapp.puppygit.settings.SettingsUtil
@@ -391,6 +392,20 @@ fun TagListScreen(
         }
     }
 
+    val showSignatureDialog = rememberSaveable { mutableStateOf(false) }
+    val signatureString = rememberSaveable { mutableStateOf("") }
+    if(showSignatureDialog.value) {
+        CopyableDialog(
+            title = stringResource(R.string.signature),
+            text = signatureString.value,
+            onCancel = { showSignatureDialog.value = false }
+        ) {
+            showSignatureDialog.value = false
+            clipboardManager.setText(AnnotatedString(signatureString.value))
+            Msg.requireShow(activityContext.getString(R.string.copied))
+        }
+    }
+
     val filterResultNeedRefresh = rememberSaveable { mutableStateOf("") }
 
     val filterKeyword = mutableCustomStateOf(
@@ -629,6 +644,8 @@ fun TagListScreen(
                 sb.append(activityContext.getString(R.string.date)).append(": ").append(it.getFormattedDate()+" (${it.getActuallyUsingTimeOffsetInUtcFormat()})").append(itemSuffix)
                 sb.append(activityContext.getString(R.string.timezone)).append(": ").append(formatMinutesToUtc(it.originTimeOffsetInMinutes)).append(itemSuffix)
                 sb.append(activityContext.getString(R.string.msg)).append(": ").append(it.msg).append(itemSuffix)
+                sb.append(activityContext.getString(R.string.signature)).append(": ")
+                    .append(activityContext.getString(if(it.isSigned) R.string.signed_not_verified else R.string.not_signed)).append(itemSuffix)
             }
 
 
@@ -958,13 +975,14 @@ fun TagListScreen(
                     val moreItemTextList = (listOf(
                         stringResource(R.string.checkout),
                         stringResource(R.string.reset),  //日后改成reset并可选模式 soft/mixed/hard
+                        stringResource(R.string.check_signature),
 //        stringResource(R.string.details),  //可针对单个或多个条目查看details，多个时，用分割线分割多个条目的信息
                     ))
 
                     val moreItemEnableList:List<()->Boolean> = (listOf(
                         {selectedItemList.value.size==1},  // checkout
                         {selectedItemList.value.size==1},  // hardReset
-                        {selectedItemList.value.isNotEmpty()}  // details
+                        {selectedItemList.value.size==1 && selectedItemList.value.first().isSigned}  // check signature
                     ))
 
                     val iconOnClickList:List<()->Unit> = listOf(  //index页面的底栏选项
@@ -1001,8 +1019,27 @@ fun TagListScreen(
 
                             Unit
                         },
+                        checkSignature@{
+                            doActIfIndexGood(0, selectedItemList.value) { item ->
+                                val refName = item.name
+                                val repoPath = curRepo.value.fullSavePath
 
-                        ))
+                                doJobThenOffLoading {
+                                    try {
+                                        signatureString.value = Repository.open(repoPath).use { repo ->
+                                            TagVerifier.verify(activityContext, repo, refName)
+                                        }
+                                        showSignatureDialog.value = true
+                                    }catch (e: Exception) {
+                                        MyLog.e(TAG, "check signature err: tag=$refName, err=${e.stackTraceToString()}")
+                                        Msg.requireShowLongDuration(e.message ?: "check signature failed")
+                                    }
+                                }
+                            }
+
+                            Unit
+                        },
+                    ))
 
                     BottomBar(
                         quitSelectionMode=quitSelectionMode,
