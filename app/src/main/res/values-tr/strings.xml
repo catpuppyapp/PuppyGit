@@ -1288,5 +1288,6 @@
     <string name="sign_tag_cancelled">İmzalama iptal edildi, etiket oluşturulmadı</string>
     <string name="sign_tag_changed">Etiket değişti veya artık mevcut değil, hiçbir değişiklik yapılmadı</string>
     <string name="signature_tag_name_differs">Uyarı: İmzalanan etiket adı, bu etiketin adından farklı</string>
+    <string name="remove">Kaldır</string>
 
 </resources>

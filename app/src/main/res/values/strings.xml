@@ -1384,4 +1384,6 @@
     <string name="sign_tag_cancelled">Signing cancelled, no tag created</string>
     <string name="sign_tag_changed">The tag changed or no longer exists, nothing was changed</string>
     <string name="signature_tag_name_differs">Warning: the signed tag name differs from the name of this tag</string>
+    <string name="remove">Remove</string>
+
 </resources>

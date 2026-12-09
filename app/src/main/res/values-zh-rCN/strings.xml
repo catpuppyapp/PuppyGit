@@ -1360,5 +1360,6 @@
     <string name="sign_tag_cancelled">已取消签名，未创建标签</string>
     <string name="sign_tag_changed">标签已更改或已不存在，未作任何修改</string>
     <string name="signature_tag_name_differs">警告：签名中包含的标签名与当前标签名不一致</string>
+    <string name="remove">移除</string>
 
 </resources>

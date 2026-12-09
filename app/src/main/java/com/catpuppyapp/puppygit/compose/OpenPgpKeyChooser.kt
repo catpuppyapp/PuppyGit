@@ -52,6 +52,23 @@ fun OpenPgpKeyChooser(
 
     if (providers.isEmpty()) {
         Text(stringResource(R.string.openpgp_no_provider))
+
+        Spacer(Modifier.height(10.dp))
+
+        // so that users know where to get the app
+        Text(stringResource(R.string.openpgp_get_app))
+        Text(
+            text = OPENKEYCHAIN_URL,
+            color = MyStyleKt.ClickableText.getColor(),
+            modifier = Modifier.clickable {
+                try {
+                    ActivityUtil.openUrl(context, OPENKEYCHAIN_URL)
+                } catch (e: Exception) {
+                    MyLog.e(TAG, "open $OPENKEYCHAIN_URL err: ${e.stackTraceToString()}")
+                    Msg.requireShowLongDuration(e.localizedMessage ?: "open link failed")
+                }
+            }.padding(vertical = 8.dp),
+        )
     } else {
         Text(stringResource(R.string.openpgp_provider), fontWeight = FontWeight.Bold)
 
@@ -101,7 +118,7 @@ fun OpenPgpKeyChooser(
 
         if (keyId.longValue != 0L) {
             Text(
-                text = stringResource(R.string.clear_key),
+                text = stringResource(R.string.remove),
                 fontWeight = FontWeight.Bold,
                 color = MyStyleKt.ClickableText.getColor(),
                 modifier = Modifier.clickable { keyId.longValue = 0L }.padding(vertical = 8.dp),
@@ -109,20 +126,4 @@ fun OpenPgpKeyChooser(
         }
     }
 
-    Spacer(Modifier.height(10.dp))
-
-    // so that users know where to get the app
-    Text(stringResource(R.string.openpgp_get_app))
-    Text(
-        text = OPENKEYCHAIN_URL,
-        color = MyStyleKt.ClickableText.getColor(),
-        modifier = Modifier.clickable {
-            try {
-                ActivityUtil.openUrl(context, OPENKEYCHAIN_URL)
-            } catch (e: Exception) {
-                MyLog.e(TAG, "open $OPENKEYCHAIN_URL err: ${e.stackTraceToString()}")
-                Msg.requireShowLongDuration(e.localizedMessage ?: "open link failed")
-            }
-        }.padding(vertical = 8.dp),
-    )
 }
