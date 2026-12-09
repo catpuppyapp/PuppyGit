@@ -1339,13 +1339,14 @@
     <string name="openpgp_get_app">OpenKeychain 是一款用于保管您 OpenPGP 密钥的应用。获取地址：</string>
     <string name="signing_key_none">无（签名已关闭）</string>
     <string name="clear_key">无：不签名</string>
-    <string name="signing_status_on">提交将使用密钥 %1$s 进行签名</string>
+
+    <string name="signing_status_on">提交将使用密钥 ph_a3f241dc_1 进行签名</string>
     <string name="signing_status_off">未选择密钥：提交将不会被签名</string>
     <string name="repo_signing_key">签名密钥</string>
     <string name="follow_global_settings">跟随全局设置</string>
-    <string name="repo_signing_global_key">全局密钥：%1$s</string>
-    <string name="repo_signing_effective_on">此仓库的提交将使用密钥 %1$s 签名（%2$s）</string>
-    <string name="repo_signing_effective_off">此仓库的提交不会被签名：未选择密钥（%2$s）</string>
+    <string name="repo_signing_global_key">全局密钥：ph_a3f241dc_1</string>
+    <string name="repo_signing_effective_on">此仓库的提交将使用密钥 ph_a3f241dc_1 签名（ph_a3f241dc_2）</string>
+    <string name="repo_signing_effective_off">此仓库的提交不会被签名：未选择密钥（ph_a3f241dc_2）</string>
     <string name="repo_signing_source_global">全局设置</string>
     <string name="repo_signing_source_repo">当前仓库</string>
     <string name="repo_signing_load_failed">无法读取此仓库的签名密钥</string>

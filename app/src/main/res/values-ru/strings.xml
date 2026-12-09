@@ -1360,13 +1360,14 @@
     <string name="openpgp_get_app">OpenKeychain — это приложение для хранения ваших ключей OpenPGP. Скачать его можно здесь:</string>
     <string name="signing_key_none">Нет (подпись отключена)</string>
     <string name="clear_key">Нет: не подписывать</string>
-    <string name="signing_status_on">Коммиты подписываются ключом %1$s</string>
+
+    <string name="signing_status_on">Коммиты подписываются ключом ph_a3f241dc_1</string>
     <string name="signing_status_off">Ключ не выбран: коммиты не подписываются</string>
     <string name="repo_signing_key">Ключ подписи</string>
     <string name="follow_global_settings">Следовать глобальным настройкам</string>
-    <string name="repo_signing_global_key">Глобальный ключ: %1$s</string>
-    <string name="repo_signing_effective_on">Коммиты этого репозитория подписываются ключом %1$s (%2$s)</string>
-    <string name="repo_signing_effective_off">Коммиты этого репозитория не подписываются: ключ не выбран (%2$s)</string>
+    <string name="repo_signing_global_key">Глобальный ключ: ph_a3f241dc_1</string>
+    <string name="repo_signing_effective_on">Коммиты этого репозитория подписываются ключом ph_a3f241dc_1 (ph_a3f241dc_2)</string>
+    <string name="repo_signing_effective_off">Коммиты этого репозитория не подписываются: ключ не выбран (ph_a3f241dc_2)</string>
     <string name="repo_signing_source_global">глобальная настройка</string>
     <string name="repo_signing_source_repo">этот репозиторий</string>
     <string name="repo_signing_load_failed">Не удалось прочитать ключ подписи этого репозитория</string>

@@ -1332,13 +1332,14 @@
     <string name="openpgp_get_app">OpenKeychain হলো এমন একটি অ্যাপ যা আপনার OpenPGP কী সংরক্ষণ করে। এটি এখান থেকে পান:</string>
     <string name="signing_key_none">কোনোটিই নয় (স্বাক্ষর বন্ধ আছে)</string>
     <string name="clear_key">কোনোটিই নয়: স্বাক্ষর করবেন না</string>
-    <string name="signing_status_on">কমিটগুলো %1$s কী দিয়ে স্বাক্ষরিত হচ্ছে</string>
+
+    <string name="signing_status_on">কমিটগুলো ph_a3f241dc_1 কী দিয়ে স্বাক্ষরিত হচ্ছে</string>
     <string name="signing_status_off">কোনো কী নির্বাচিত হয়নি: কমিটগুলো স্বাক্ষরিত হচ্ছে না</string>
     <string name="repo_signing_key">স্বাক্ষর কী</string>
     <string name="follow_global_settings">গ্লোবাল সেটিংস অনুসরণ করুন</string>
-    <string name="repo_signing_global_key">গ্লোবাল কী: %1$s</string>
-    <string name="repo_signing_effective_on">এই রিপোজিটরির কমিটগুলো %1$s কী দিয়ে স্বাক্ষরিত হচ্ছে (%2$s)</string>
-    <string name="repo_signing_effective_off">এই রিপোজিটরির কমিটগুলো স্বাক্ষরিত হচ্ছে না: কোনো কী নির্বাচিত হয়নি (%2$s)</string>
+    <string name="repo_signing_global_key">গ্লোবাল কী: ph_a3f241dc_1</string>
+    <string name="repo_signing_effective_on">এই রিপোজিটরির কমিটগুলো ph_a3f241dc_1 কী দিয়ে স্বাক্ষরিত হচ্ছে (ph_a3f241dc_2)</string>
+    <string name="repo_signing_effective_off">এই রিপোজিটরির কমিটগুলো স্বাক্ষরিত হচ্ছে না: কোনো কী নির্বাচিত হয়নি (ph_a3f241dc_2)</string>
     <string name="repo_signing_source_global">গ্লোবাল সেটিং</string>
     <string name="repo_signing_source_repo">এই রিপোজিটরি</string>
     <string name="repo_signing_load_failed">এই রিপোজিটরির স্বাক্ষর কী পড়া যায়নি</string>

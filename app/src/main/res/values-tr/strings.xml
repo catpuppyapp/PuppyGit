@@ -1267,13 +1267,14 @@
     <string name="openpgp_get_app">OpenKeychain, OpenPGP anahtarlarınızı saklayan bir uygulamadır. İndirme adresi:</string>
     <string name="signing_key_none">Yok (imzalama kapalı)</string>
     <string name="clear_key">Yok: imzalama</string>
-    <string name="signing_status_on">Commit\'ler %1$s anahtarıyla imzalanıyor</string>
+
+    <string name="signing_status_on">Commit\'ler ph_a3f241dc_1 anahtarıyla imzalanıyor</string>
     <string name="signing_status_off">Anahtar seçilmedi: commit\'ler imzalanmıyor</string>
     <string name="repo_signing_key">İmzalama anahtarı</string>
     <string name="follow_global_settings">Genel ayarları izle</string>
-    <string name="repo_signing_global_key">Genel anahtar: %1$s</string>
-    <string name="repo_signing_effective_on">Bu deponun commit\'leri %1$s anahtarıyla imzalanıyor (%2$s)</string>
-    <string name="repo_signing_effective_off">Bu deponun commit\'leri imzalanmıyor: anahtar seçilmedi (%2$s)</string>
+    <string name="repo_signing_global_key">Genel anahtar: ph_a3f241dc_1</string>
+    <string name="repo_signing_effective_on">Bu deponun commit\'leri ph_a3f241dc_1 anahtarıyla imzalanıyor (ph_a3f241dc_2)</string>
+    <string name="repo_signing_effective_off">Bu deponun commit\'leri imzalanmıyor: anahtar seçilmedi (ph_a3f241dc_2)</string>
     <string name="repo_signing_source_global">genel ayar</string>
     <string name="repo_signing_source_repo">bu depo</string>
     <string name="repo_signing_load_failed">Bu deponun imzalama anahtarı okunamadı</string>
