@@ -368,6 +368,10 @@ fun RepoInnerPage(
 
 
     // signing key of one repo
+    // actually it should can be set for multi repos, just save same key to multi repos.
+    // but in most cases, most users only have less 10 repos,
+    // even set one by one, not a big task, so, do not implement the feature
+    // 其实这个可做成针对多个仓库设置，就像设置用户名和邮箱，直接把最终选择的结果覆盖到选择的仓库即可，但多数情况下用不到，所以就不写了
     val signingKeyRepo = remember { mutableStateOf<RepoEntity?>(null) }
     signingKeyRepo.value?.let { repoForSigningKey ->
         RepoSigningDialog(

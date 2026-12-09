@@ -1316,7 +1316,8 @@ fun CommitListScreen(
 
     // not saveable, if lost, the user just taps the menu item again
     val resignPlan = remember { mutableStateOf<ResignPlan?>(null) }
-    resignPlan.value?.let { plan ->
+    // show resign plan dialog if it is not null
+    resignPlan.value?.let { plan ->  // `resignPlan.value` copied to `plan`
         ConfirmDialog3(
             title = stringResource(R.string.sign_commit),
             requireShowTextCompose = true,
@@ -1329,6 +1330,7 @@ fun CommitListScreen(
             },
             onCancel = { resignPlan.value = null },
         ) {
+            // close dialog
             resignPlan.value = null
 
             doJobThenOffLoading(loadingOn, loadingOff, activityContext.getString(R.string.loading)) {
@@ -1420,7 +1422,11 @@ fun CommitListScreen(
             sb.append((if(curCommit.parentOidStrList.size > 1) activityContext.getString(R.string.parents) else activityContext.getString(R.string.parent)) +": "+curCommit.cachedLineSeparatedParentFullOidList()).append(suffix)
         }
 
-        val signedText = activityContext.getString(if(curCommit.isSigned) R.string.signed_not_verified else R.string.not_signed)
+        // ai generated code
+        // my question: should be have a verified signed state?
+//        val signedText = activityContext.getString(if(curCommit.isSigned) R.string.signed_not_verified else R.string.not_signed)
+        // change it to show signed or not only, don't show verfied wether, use can use "Check Signature" to check it
+        val signedText = activityContext.getString(if(curCommit.isSigned) R.string.signed else R.string.not_signed)
         sb.append("${activityContext.getString(R.string.signature)}: $signedText").append(suffix)
 
         if(curCommit.hasOther()) {
@@ -2233,24 +2239,6 @@ fun CommitListScreen(
                             showItemDetails(curCommit.value)
                         }
 
-                        // only the current branch can be rewritten
-                        if(isHEAD.value && !curCommit.value.isSigned) {
-                            BottomSheetItem(sheetState, showBottomSheet, stringResource(R.string.sign_commit)){
-                                val oidStr = curCommit.value.oidStr
-
-                                doJobThenOffLoading {
-                                    try {
-                                        resignPlan.value = Repository.open(curRepo.value.fullSavePath).use { repo ->
-                                            CommitResigner.plan(repo, oidStr)
-                                        }
-                                    }catch (e: Exception) {
-                                        MyLog.e(TAG, "sign commit pre-check err: commitOid=$oidStr, err=${e.stackTraceToString()}")
-                                        Msg.requireShowLongDuration(e.message ?: "sign commit failed")
-                                    }
-                                }
-                            }
-                        }
-
                         if(curCommit.value.isSigned) {
                             BottomSheetItem(sheetState, showBottomSheet, stringResource(R.string.check_signature)){
                                 val oidStr = curCommit.value.oidStr
@@ -2265,6 +2253,23 @@ fun CommitListScreen(
                                     }catch (e: Exception) {
                                         MyLog.e(TAG, "check signature err: commitOid=$oidStr, err=${e.stackTraceToString()}")
                                         Msg.requireShowLongDuration(e.message ?: "check signature failed")
+                                    }
+                                }
+                            }
+                        }else if(isHEAD.value) { // HEAD pointed to current branch and the commit is not signed, then show "Sign Commit"
+                            // is dangerous, canbe cransh the app if have many commits to be sign
+                            // only the current branch can be rewritten
+                            BottomSheetItem(sheetState, showBottomSheet, stringResource(R.string.sign_commit)){
+                                val oidStr = curCommit.value.oidStr
+
+                                doJobThenOffLoading {
+                                    try {
+                                        resignPlan.value = Repository.open(curRepo.value.fullSavePath).use { repo ->
+                                            CommitResigner.plan(repo, oidStr)
+                                        }
+                                    }catch (e: Exception) {
+                                        MyLog.e(TAG, "sign commit pre-check err: commitOid=$oidStr, err=${e.stackTraceToString()}")
+                                        Msg.requireShowLongDuration(e.message ?: "sign commit failed")
                                     }
                                 }
                             }

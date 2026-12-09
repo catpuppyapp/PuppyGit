@@ -111,6 +111,7 @@ when first time connect to an unknown host, PuppyGit will ask you allow/reject a
 #### note: PuppyGit only require private key and passphrase for connect to remote repo by ssh, it doesn't support generate ssh keys, if you want to generate ssh keys on android, try another app of mine: <a href=https://github.com/catpuppyapp/PuppySshKeyMan/releases>Ssh Key Man</a>
 
 ## About signing commit/tag
+// TODO 20261209 copy it to the issue as well, and 简化这里的语言，ai说的废话太多
 PuppyGit can sign commits with an OpenPGP key held by [OpenKeychain](https://www.openkeychain.org/) or another app which implements the OpenPGP API. PuppyGit never reads your private key.
 
 1. Open Settings > Commit Signing (OpenPGP), select the provider and a key, then check "Sign commits". The setting applies to all repositories; the git options `commit.gpgsign` and `user.signingkey` are ignored.

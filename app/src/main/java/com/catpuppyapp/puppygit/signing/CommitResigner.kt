@@ -41,10 +41,13 @@ object CommitResigner {
         val target = Commit.lookup(repo, Oid.of(targetOidStr))
 
         val walk = Revwalk.create(repo)
+        // parents first then children, replay the commit history
         walk.sorting(EnumSet.of(SortT.TOPOLOGICAL, SortT.REVERSE))
         walk.push(headOid)
         // older commits never need a rewrite
+        // find target commit's parents, and ignore them
         for (i in 0 until target.parentCount()) {
+            // hide means ignore
             walk.hide(target.parentId(i)!!)
         }
 

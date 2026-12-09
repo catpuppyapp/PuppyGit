@@ -7107,6 +7107,7 @@ object Libgit2Helper {
 
             // e.g. user cancelled signing, don't leave the branch at the reset target
             // only if nothing else moved HEAD meanwhile
+            // sign commit err, reset to old target
             if(commitRet.exception is OpenPgpSigningException && oldHeadOid != null && resolveHEAD(repo)?.id() == resetHeadOid) {
                 resetToRevspec(repo, oldHeadOid.toString(), Reset.ResetT.SOFT, checkoutOpt)
             }

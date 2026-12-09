@@ -58,6 +58,7 @@ fun OpenPgpKeyChooser(
         providers.forEach { provider ->
             val selected = provider.packageName == providerPackage.value
             Text(
+                //TODO 20261209 hm.... only one provider, so, this is no sense
                 text = (if (selected) "● " else "○ ") + "${provider.label} (${provider.packageName})",
                 modifier = Modifier.clickable {
                     if (!selected) {

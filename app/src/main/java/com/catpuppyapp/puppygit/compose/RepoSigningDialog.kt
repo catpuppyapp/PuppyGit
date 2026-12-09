@@ -19,7 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.catpuppyapp.puppygit.data.entity.RepoEntity
 import com.catpuppyapp.puppygit.play.pro.R
-import com.catpuppyapp.puppygit.settings.SettingsUtil
 import com.catpuppyapp.puppygit.signing.CommitSigner
 import com.catpuppyapp.puppygit.signing.OpenPgpClient
 import com.catpuppyapp.puppygit.signing.RepoSigningChoice
@@ -135,10 +134,9 @@ fun RepoSigningDialog(
     ) {
         closeDialog()
 
-        val newChoice = choice
         doJobThenOffLoading {
             try {
-                Repository.open(repo.fullSavePath).use { RepoSigningConfig.write(it, newChoice) }
+                Repository.open(repo.fullSavePath).use { RepoSigningConfig.write(it, choice) }
                 Msg.requireShow(context.getString(R.string.saved))
             } catch (e: Exception) {
                 MyLog.e(TAG, "save err: ${e.stackTraceToString()}")
