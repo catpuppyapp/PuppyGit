@@ -1279,5 +1279,6 @@
     <string name="sign_tag_changed">تغيّر الوسم أو لم يعد موجودًا، ولم يتم تغيير أي شيء</string>
     <string name="signature_tag_name_differs">تحذير: اسم الوسم الموقّع يختلف عن اسم هذا الوسم</string>
     <string name="remove">إزالة</string>
+    <string name="remove_key">إزالة المفتاح</string>
 
 </resources>

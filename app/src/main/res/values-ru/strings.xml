@@ -1382,5 +1382,6 @@
     <string name="sign_tag_changed">Тег был изменён или больше не существует, изменения не внесены</string>
     <string name="signature_tag_name_differs">Предупреждение: подписанное имя тега отличается от имени этого тега</string>
     <string name="remove">Удалить</string>
+    <string name="remove_key">Удалить ключ</string>
 
 </resources>

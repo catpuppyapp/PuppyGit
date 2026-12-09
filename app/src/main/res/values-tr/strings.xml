@@ -1289,5 +1289,6 @@
     <string name="sign_tag_changed">Etiket değişti veya artık mevcut değil, hiçbir değişiklik yapılmadı</string>
     <string name="signature_tag_name_differs">Uyarı: İmzalanan etiket adı, bu etiketin adından farklı</string>
     <string name="remove">Kaldır</string>
+    <string name="remove_key">Anahtarı kaldır</string>
 
 </resources>

@@ -1354,5 +1354,6 @@
     <string name="sign_tag_changed">ট্যাগটি পরিবর্তিত হয়েছে বা আর বিদ্যমান নেই, কোনো কিছু পরিবর্তন করা হয়নি</string>
     <string name="signature_tag_name_differs">সতর্কতা: স্বাক্ষরিত ট্যাগের নাম এই ট্যাগের নাম থেকে ভিন্ন</string>
     <string name="remove">সরান</string>
+    <string name="remove_key">কী সরান</string>
 
 </resources>
