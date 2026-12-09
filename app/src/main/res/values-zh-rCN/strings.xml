@@ -1306,11 +1306,9 @@
     <string name="openpgp_no_provider">未找到 OpenPGP 提供方应用。请安装 OpenKeychain 或兼容应用。</string>
     <string name="signing_key">签名密钥</string>
     <string name="select_key">选择密钥</string>
-    <string name="commit_signing_note">适用于所有仓库。不会为标签签名。如果提供方需要您手动交互确认，后台提交将会失败。</string>
     <string name="openpgp_no_key_selected">未选择密钥</string>
     <string name="openpgp_provider_unavailable">OpenPGP 提供方不可用。请检查是否已安装，或更改提交签名设置。</string>
     <string name="openpgp_cancelled">签名已取消，未创建提交</string>
-    <string name="openpgp_requires_interaction">OpenPGP 提供方需要您的操作。请打开 PuppyGit 并在应用内提交。</string>
     <string name="openpgp_invalid_signature">OpenPGP 提供方返回了无效的签名</string>
     <string name="openpgp_ref_changed">分支已变更或未处于预期的提交上，未创建提交</string>
     <string name="signature">签名</string>
@@ -1352,5 +1350,15 @@
     <string name="repo_signing_load_failed">无法读取此仓库的签名密钥</string>
     <string name="openpgp_signing_key_title">OpenPGP 签名密钥</string>
     <string name="openpgp_sign_error_hint">签名失败。如果您曾撤销过 PuppyGit 对 OpenKeychain 的访问权限，请重新选择密钥以恢复访问</string>
+
+    <string name="commit_signing_note">适用于所有仓库，除非某个仓库在仓库菜单中单独设置了签名密钥。仅当你在创建标签时选择签名，标签才会被签名。如果签名提供方需要你的交互确认，后台执行的提交将会失败。</string>
+    <string name="openpgp_requires_interaction">OpenPGP 提供方需要你的操作确认。请打开 PuppyGit 并在应用内重试。</string>
+    <string name="sign_tag">签名标签 (OpenPGP)</string>
+    <string name="sign_tag_no_key">未选择签名密钥：请在“设置 → 提交签名”或仓库的签名密钥菜单中选择</string>
+    <string name="sign_tag_invalid_name">标签名称无效</string>
+    <string name="sign_tag_exists">标签已存在，勾选“强制”以覆盖替换</string>
+    <string name="sign_tag_cancelled">已取消签名，未创建标签</string>
+    <string name="sign_tag_changed">标签已更改或已不存在，未作任何修改</string>
+    <string name="signature_tag_name_differs">警告：签名中包含的标签名与当前标签名不一致</string>
 
 </resources>

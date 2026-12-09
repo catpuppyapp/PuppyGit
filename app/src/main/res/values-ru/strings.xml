@@ -1327,11 +1327,9 @@
     <string name="openpgp_no_provider">Приложение-провайдер OpenPGP не найдено. Установите OpenKeychain или совместимое приложение.</string>
     <string name="signing_key">Ключ подписи</string>
     <string name="select_key">Выбрать ключ</string>
-    <string name="commit_signing_note">Применяется ко всем репозиториям. Теги не подписываются. Фоновые коммиты завершатся ошибкой, если провайдеру потребуется ваш ввод.</string>
     <string name="openpgp_no_key_selected">Ключ не выбран</string>
     <string name="openpgp_provider_unavailable">Провайдер OpenPGP недоступен. Проверьте, установлено ли приложение, или измените настройки подписи коммитов.</string>
     <string name="openpgp_cancelled">Подпись отменена, коммит не создан</string>
-    <string name="openpgp_requires_interaction">Провайдеру OpenPGP требуется ваше действие. Откройте PuppyGit и выполните коммит в приложении.</string>
     <string name="openpgp_invalid_signature">Провайдер OpenPGP вернул недействительную подпись</string>
     <string name="openpgp_ref_changed">Ветка изменилась или не находится на ожидаемом коммите, коммит не создан</string>
     <string name="signature">Подпись</string>
@@ -1374,4 +1372,13 @@
     <string name="openpgp_signing_key_title">Ключ подписи OpenPGP</string>
     <string name="openpgp_sign_error_hint">Ошибка подписи. Если вы ранее отозвали доступ PuppyGit к OpenKeychain, выберите ключ заново, чтобы восстановить доступ</string>
 
+    <string name="commit_signing_note">Применяется ко всем репозиториям, если для отдельного репозитория не задан собственный ключ подписи (в меню репозитория). Теги подписываются только в том случае, если вы выберете эту опцию при их создании. Фоновые коммиты завершатся сбоем, если провайдеру потребуется ваше подтверждение.</string>
+    <string name="openpgp_requires_interaction">Провайдеру OpenPGP требуется ваше подтверждение. Откройте PuppyGit и повторите попытку в приложении.</string>
+    <string name="sign_tag">Подписать тег (OpenPGP)</string>
+    <string name="sign_tag_no_key">Ключ подписи не выбран: выберите его в разделе «Настройки → Подпись коммитов» или в меню ключа подписи репозитория</string>
+    <string name="sign_tag_invalid_name">Недопустимое имя тега</string>
+    <string name="sign_tag_exists">Тег уже существует; отметьте «принудительно», чтобы заменить его</string>
+    <string name="sign_tag_cancelled">Подписание отменено, тег не создан</string>
+    <string name="sign_tag_changed">Тег был изменён или больше не существует, изменения не внесены</string>
+    <string name="signature_tag_name_differs">Предупреждение: подписанное имя тега отличается от имени этого тега</string>
 </resources>

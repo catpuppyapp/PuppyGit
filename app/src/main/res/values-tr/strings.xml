@@ -1234,11 +1234,9 @@
     <string name="openpgp_no_provider">OpenPGP sağlayıcı uygulaması bulunamadı. Lütfen OpenKeychain veya uyumlu bir uygulama yükleyin.</string>
     <string name="signing_key">İmzalama anahtarı</string>
     <string name="select_key">Anahtar seç</string>
-    <string name="commit_signing_note">Tüm depolar için geçerlidir. Etiketler (tag) imzalanmaz. Sağlayıcı sizin onayınızı gerektiriyorsa arka planda yapılan commit\'ler başarısız olur.</string>
     <string name="openpgp_no_key_selected">Anahtar seçilmedi</string>
     <string name="openpgp_provider_unavailable">OpenPGP sağlayıcısı kullanılamıyor. Yüklü olduğundan emin olun veya commit imzalama ayarlarını değiştirin.</string>
     <string name="openpgp_cancelled">İmzalama iptal edildi, commit oluşturulmadı</string>
-    <string name="openpgp_requires_interaction">OpenPGP sağlayıcısı etkileşiminizi gerektiriyor. PuppyGit\'i açın ve commit işlemini orada yapın.</string>
     <string name="openpgp_invalid_signature">OpenPGP sağlayıcısı geçersiz bir imza döndürdü</string>
     <string name="openpgp_ref_changed">Dal (branch) değişti veya beklenen commit\'te değil, commit oluşturulmadı</string>
     <string name="signature">İmza</string>
@@ -1280,5 +1278,15 @@
     <string name="repo_signing_load_failed">Bu deponun imzalama anahtarı okunamadı</string>
     <string name="openpgp_signing_key_title">OpenPGP imzalama anahtarı</string>
     <string name="openpgp_sign_error_hint">İmzalama başarısız oldu; PuppyGit\'in OpenKeychain erişimini daha önce iptal ettiyseniz, erişimi yeniden kazanmak için anahtarı tekrar seçmelisiniz</string>
+
+    <string name="commit_signing_note">Kendi imzalama anahtarı (depo menüsü) olmadığı sürece tüm depolar için geçerlidir. Etiketler (tag) yalnızca oluştururken seçerseniz imzalanır. Sağlayıcı sizin onayınızı gerektiriyorsa arka planda yapılan commit\'ler başarısız olur.</string>
+    <string name="openpgp_requires_interaction">OpenPGP sağlayıcısı giriş yapmanızı gerektiriyor. PuppyGit\'i açın ve orada tekrar deneyin.</string>
+    <string name="sign_tag">Etiketi imzala (OpenPGP)</string>
+    <string name="sign_tag_no_key">İmzalama anahtarı yok: Ayarlar, Commit İmzalama bölümünden veya deponun imzalama anahtarı menüsünden bir anahtar seçin</string>
+    <string name="sign_tag_invalid_name">Geçersiz etiket adı</string>
+    <string name="sign_tag_exists">Etiket zaten mevcut, değiştirmek için “zorla” seçeneğini işaretleyin</string>
+    <string name="sign_tag_cancelled">İmzalama iptal edildi, etiket oluşturulmadı</string>
+    <string name="sign_tag_changed">Etiket değişti veya artık mevcut değil, hiçbir değişiklik yapılmadı</string>
+    <string name="signature_tag_name_differs">Uyarı: İmzalanan etiket adı, bu etiketin adından farklı</string>
 
 </resources>

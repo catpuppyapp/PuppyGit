@@ -1224,11 +1224,9 @@
     <string name="openpgp_no_provider">لم يتم العثور على تطبيق موفّر OpenPGP. يُرجى تثبيت OpenKeychain أو تطبيق متوافق.</string>
     <string name="signing_key">مفتاح التوقيع</string>
     <string name="select_key">اختيار مفتاح</string>
-    <string name="commit_signing_note">ينطبق على جميع المستودعات. لا يتم توقيع الوسوم (Tags). ستفشل الإيداعات التي تتم في الخلفية إذا احتاج الموفّر إلى تدخلك.</string>
     <string name="openpgp_no_key_selected">لم يتم اختيار مفتاح</string>
     <string name="openpgp_provider_unavailable">موفّر OpenPGP غير متاح. تأكد من تثبيته، أو غيّر إعدادات توقيع الإيداعات.</string>
     <string name="openpgp_cancelled">تم إلغاء التوقيع، ولم يتم إنشاء أي إيداع</string>
-    <string name="openpgp_requires_interaction">يحتاج موفّر OpenPGP إلى تدخلك. افتح PuppyGit وأنشئ الإيداع من هناك.</string>
     <string name="openpgp_invalid_signature">أرجع موفّر OpenPGP توقيعًا غير صالح</string>
     <string name="openpgp_ref_changed">تغيّر الفرع أو لم يعد عند الإيداع المتوقع، ولم يتم إنشاء أي إيداع</string>
     <string name="signature">التوقيع</string>
@@ -1270,5 +1268,15 @@
     <string name="repo_signing_load_failed">تعذّرت قراءة مفتاح التوقيع الخاص بهذا المستودع</string>
     <string name="openpgp_signing_key_title">مفتاح توقيع OpenPGP</string>
     <string name="openpgp_sign_error_hint">فشل التوقيع؛ إذا سبق لك إلغاء إذن وصول PuppyGit إلى OpenKeychain، فعليك إعادة اختيار المفتاح لاستعادة الوصول</string>
+
+    <string name="commit_signing_note">ينطبق على جميع المستودعات ما لم يكن لأحدها مفتاح توقيع خاص به (من قائمة المستودع). يتم توقيع الوسوم فقط إذا اخترت ذلك عند إنشائها. تفشل الإيداعات التي تُجرى في الخلفية إذا احتاج المزوّد إلى إدخالك.</string>
+    <string name="openpgp_requires_interaction">يحتاج مزوّد OpenPGP إلى إدخالك. افتح PuppyGit وحاول مرة أخرى هناك.</string>
+    <string name="sign_tag">توقيع الوسم (OpenPGP)</string>
+    <string name="sign_tag_no_key">لا يوجد مفتاح توقيع: اختر مفتاحًا في الإعدادات، أو توقيع الإيداعات، أو في قائمة مفتاح التوقيع الخاصة بالمستودع</string>
+    <string name="sign_tag_invalid_name">اسم الوسم غير صالح</string>
+    <string name="sign_tag_exists">الوسم موجود بالفعل، حدّد «فرض» لاستبداله</string>
+    <string name="sign_tag_cancelled">تم إلغاء التوقيع، ولم يتم إنشاء أي وسم</string>
+    <string name="sign_tag_changed">تغيّر الوسم أو لم يعد موجودًا، ولم يتم تغيير أي شيء</string>
+    <string name="signature_tag_name_differs">تحذير: اسم الوسم الموقّع يختلف عن اسم هذا الوسم</string>
 
 </resources>

@@ -1299,11 +1299,9 @@
     <string name="openpgp_no_provider">কোনো OpenPGP প্রদানকারী অ্যাপ পাওয়া যায়নি। অনুগ্রহ করে OpenKeychain বা সামঞ্জস্যপূর্ণ কোনো অ্যাপ ইনস্টল করুন।</string>
     <string name="signing_key">স্বাক্ষর কী</string>
     <string name="select_key">কী নির্বাচন করুন</string>
-    <string name="commit_signing_note">সব রিপোজিটরির ক্ষেত্রে প্রযোজ্য। ট্যাগগুলো স্বাক্ষরিত হয় না। প্রদানকারীর আপনার ইনপুটের প্রয়োজন হলে ব্যাকগ্রাউন্ডে করা কমিট ব্যর্থ হবে।</string>
     <string name="openpgp_no_key_selected">কোনো কী নির্বাচিত হয়নি</string>
     <string name="openpgp_provider_unavailable">OpenPGP প্রদানকারী উপলব্ধ নয়। এটি ইনস্টল করা আছে কিনা পরীক্ষা করুন, অথবা কমিট স্বাক্ষরের সেটিংস পরিবর্তন করুন।</string>
     <string name="openpgp_cancelled">স্বাক্ষর বাতিল করা হয়েছে, কোনো কমিট তৈরি হয়নি</string>
-    <string name="openpgp_requires_interaction">OpenPGP প্রদানকারীর আপনার ইনপুট প্রয়োজন। PuppyGit খুলুন এবং সেখানে কমিট করুন।</string>
     <string name="openpgp_invalid_signature">OpenPGP প্রদানকারী একটি অবৈধ স্বাক্ষর প্রদান করেছে</string>
     <string name="openpgp_ref_changed">ব্রাঞ্চ পরিবর্তিত হয়েছে বা প্রত্যাশিত কমিটে নেই, কোনো কমিট তৈরি হয়নি</string>
     <string name="signature">স্বাক্ষর</string>
@@ -1345,5 +1343,15 @@
     <string name="repo_signing_load_failed">এই রিপোজিটরির স্বাক্ষর কী পড়া যায়নি</string>
     <string name="openpgp_signing_key_title">OpenPGP স্বাক্ষর কী</string>
     <string name="openpgp_sign_error_hint">স্বাক্ষর ব্যর্থ হয়েছে, আপনি যদি কখনো OpenKeychain-এ PuppyGit-এর অ্যাক্সেস প্রত্যাহার করে থাকেন, তবে পুনরায় অ্যাক্সেস পেতে আপনাকে কী-টি আবার নির্বাচন করতে হবে</string>
+
+    <string name="commit_signing_note">সব রিপোজিটরির ক্ষেত্রে প্রযোজ্য, যদি না কোনো রিপোজিটরির নিজস্ব স্বাক্ষর কী থাকে (রিপোজিটরি মেনুতে)। কেবল ট্যাগ তৈরি করার সময় আপনি নির্বাচন করলে তবেই ট্যাগগুলো স্বাক্ষরিত হবে। প্রোভাইডারের আপনার ইনপুট প্রয়োজন হলে ব্যাকগ্রাউন্ডে করা কমিটগুলো ব্যর্থ হবে।</string>
+    <string name="openpgp_requires_interaction">OpenPGP প্রোভাইডারের আপনার ইনপুট প্রয়োজন। PuppyGit খুলুন এবং সেখানে আবার চেষ্টা করুন।</string>
+    <string name="sign_tag">ট্যাগ স্বাক্ষর করুন (OpenPGP)</string>
+    <string name="sign_tag_no_key">কোনো স্বাক্ষর কী নেই: সেটিংস, কমিট স্বাক্ষর, অথবা রিপোজিটরির স্বাক্ষর কী মেনু থেকে একটি কী নির্বাচন করুন</string>
+    <string name="sign_tag_invalid_name">ট্যাগের নাম অবৈধ</string>
+    <string name="sign_tag_exists">ট্যাগটি ইতিমধ্যেই বিদ্যমান, এটি প্রতিস্থাপন করতে “force” চেক করুন</string>
+    <string name="sign_tag_cancelled">স্বাক্ষর বাতিল করা হয়েছে, কোনো ট্যাগ তৈরি হয়নি</string>
+    <string name="sign_tag_changed">ট্যাগটি পরিবর্তিত হয়েছে বা আর বিদ্যমান নেই, কোনো কিছু পরিবর্তন করা হয়নি</string>
+    <string name="signature_tag_name_differs">সতর্কতা: স্বাক্ষরিত ট্যাগের নাম এই ট্যাগের নাম থেকে ভিন্ন</string>
 
 </resources>
