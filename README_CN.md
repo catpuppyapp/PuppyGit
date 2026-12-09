@@ -108,7 +108,16 @@ Tasker可通过Http请求调用小狗Git执行操作，演示视频： <a href="
 #### 注意: 小狗Git仅需要私钥和passphrase就足够建立ssh连接，并不需要公钥，也不支持生成ssh密钥对，如果你想在手机上生成ssh密钥，可尝试我的另一个app: <a href=https://github.com/catpuppyapp/PuppySshKeyMan/releases>Ssh Key Man</a>
 
 ## 关于签名提交和标签
-看: https://github.com/catpuppyapp/PuppyGit/issues/4
+PuppyGit 可以使用由 [OpenKeychain](https://www.openkeychain.org/) 或其他实现了 OpenPGP API 的应用所保管的 OpenPGP 密钥来为提交（commit）签名。PuppyGit 绝不会读取您的私钥。
+
+1. 打开 **Settings（设置） > Commit Signing (OpenPGP)（提交签名 (OpenPGP)）**，选择密钥提供方（provider）和密钥，然后勾选 **“Sign commits”（为提交签名）**。此设置适用于所有仓库；Git 配置选项 `commit.gpgsign` 和 `user.signingkey` 将被忽略。
+2. 新的提交都会被签名，包括追加修改（amend）、合并（merge）、拣选（cherry-pick）、压缩（squash）以及变基（rebase）操作。如果密钥提供方需要您手动交互确认，后台提交（如 HTTP 服务、自动化任务）将会失败。
+3. 在提交历史中，已签名的提交会标记为 **“Signed”（已签名）**。该标记仅表示存在签名；如需验证签名有效性，请长按该提交并选择 **“Check signature”（检查签名）**。
+4. 如需为现有的提交签名，请长按该提交并选择 **“Sign commit”（签名提交）**。此操作会重写该提交及其之后的所有提交，因此已推送的分支需要执行强制推送（force push）。
+
+不支持的功能：为标签（tag）签名，以及创建或验证 SSH 或 X.509 签名。
+
+另请参阅：[https://github.com/catpuppyapp/PuppyGit/issues/4](https://github.com/catpuppyapp/PuppyGit/issues/4)
 
 ## 关于pc版本
 看: https://github.com/catpuppyapp/PuppyGit/issues/11

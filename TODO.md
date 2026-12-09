@@ -1,5 +1,12 @@
 
 ---
+查看提交a比提交b多出来的提交 20261209：
+未测试，ai说的：
+隐藏整条祖先链：调用 walk.hide(X) 不仅会隐藏 X 本身，还会把从 X 往上的所有祖先提交都标为不感兴趣。
+
+与 push 组合求差集：比如想看 feature 分支比 main 分支多出来的提交：walk.push(featureOid)（把 feature 起点加入遍历）walk.hide(mainOid)（把 main 及其祖先排除）最终遍历出来的就是“可达于 feature 但不可达于 main”的提交集合。
+
+---
 支持多pushurl 20260618：
 暂时先支持向多个pushurl推送
 

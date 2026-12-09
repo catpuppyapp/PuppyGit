@@ -2,6 +2,7 @@ package com.catpuppyapp.puppygit.signing
 
 import com.catpuppyapp.puppygit.utils.Libgit2Helper
 import com.catpuppyapp.puppygit.utils.MyLog
+import com.github.git24j.core.Config
 import com.github.git24j.core.Repository
 
 private const val TAG = "RepoSigningConfig"
@@ -50,10 +51,11 @@ object RepoSigningConfig {
     }
 
     // deleting a missing entry throws, but then it is as deleted as we want
-    private fun deleteIfExists(config: com.github.git24j.core.Config, delete: (com.github.git24j.core.Config) -> Unit) {
+    private fun deleteIfExists(config: Config, delete: (Config) -> Unit) {
         try {
             delete(config)
         } catch (e: Exception) {
+            // ignore key not exists exception and throw others
             if (e.localizedMessage?.contains("could not find key") != true) {
                 throw e
             }

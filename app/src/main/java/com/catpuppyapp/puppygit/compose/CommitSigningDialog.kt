@@ -18,6 +18,7 @@ import com.catpuppyapp.puppygit.settings.CommitSigningSettings
 import com.catpuppyapp.puppygit.settings.SettingsUtil
 import com.catpuppyapp.puppygit.signing.OpenPgpClient
 import com.catpuppyapp.puppygit.utils.doJobThenOffLoading
+import com.catpuppyapp.puppygit.utils.replaceStringResList
 
 /**
  * The global commit signing key. Selecting a key turns signing on, "None" turns it off.
@@ -77,7 +78,7 @@ fun CommitSigningDialog(
 fun SigningStatusText(keyId: Long, providerPackage: String) {
     val signs = keyId != 0L && providerPackage.isNotBlank()
     Text(
-        text = if (signs) stringResource(R.string.signing_status_on, signingKeyText(keyId)) else stringResource(R.string.signing_status_off),
+        text = if (signs) replaceStringResList(stringResource(R.string.signing_status_on), listOf(signingKeyText(keyId))) else stringResource(R.string.signing_status_off),
         fontWeight = FontWeight.Bold,
     )
 }

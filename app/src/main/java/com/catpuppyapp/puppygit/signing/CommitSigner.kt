@@ -28,6 +28,7 @@ object CommitSigner {
         return CommitSigningSettings(effective.enabled, effective.providerPackage, effective.keyId)
     }
 
+    // is signed, but not means signature verified
     fun isSigned(commit: Commit): Boolean = commit.headerField(GPG_SIGNATURE_HEADER) != null
 
     /** call before reusing the message of an existing commit */
@@ -86,6 +87,7 @@ object CommitSigner {
 
         val logMessage = commitReflogMessage(message, amend = amendTarget != null, parentCount = parents.size)
         try {
+            // what difference `expectedTip` is null or not?
             if (expectedTip == null) {
                 Reference.create(repo, refName, oid, false, logMessage)
             } else {

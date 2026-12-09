@@ -21,7 +21,8 @@ private const val TAG = "OpenPgpInteraction"
  * user interaction fails instead of creating an unsigned commit.
  */
 object OpenPgpInteraction {
-    const val REQUEST_CODE = 0x9967
+    // used to identity caller, unique in the app
+    const val REQUEST_CODE = 18452927
     private const val TIMEOUT_MINUTES = 5L
 
     private var activity = WeakReference<Activity>(null)

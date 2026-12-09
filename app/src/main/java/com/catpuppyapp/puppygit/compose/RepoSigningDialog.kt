@@ -19,7 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.catpuppyapp.puppygit.data.entity.RepoEntity
 import com.catpuppyapp.puppygit.play.pro.R
-import com.catpuppyapp.puppygit.settings.SettingsUtil
 import com.catpuppyapp.puppygit.signing.CommitSigner
 import com.catpuppyapp.puppygit.signing.OpenPgpClient
 import com.catpuppyapp.puppygit.signing.RepoSigningChoice
@@ -28,6 +27,7 @@ import com.catpuppyapp.puppygit.signing.effectiveSigning
 import com.catpuppyapp.puppygit.utils.Msg
 import com.catpuppyapp.puppygit.utils.MyLog
 import com.catpuppyapp.puppygit.utils.doJobThenOffLoading
+import com.catpuppyapp.puppygit.utils.replaceStringResList
 import com.github.git24j.core.Repository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -101,7 +101,7 @@ fun RepoSigningDialog(
 
                             if (!custom.value) {
                                 Text(
-                                    text = stringResource(R.string.repo_signing_global_key, signingKeyText(if (global.enabled) global.keyId else 0L)),
+                                    text = replaceStringResList(stringResource(R.string.repo_signing_global_key), listOf(signingKeyText(if (global.enabled) global.keyId else 0L))),
                                     fontWeight = FontWeight.Light,
                                 )
                             }
@@ -116,13 +116,11 @@ fun RepoSigningDialog(
 
                             Spacer(Modifier.height(15.dp))
 
+                            val signSource = stringResource(if (custom.value) R.string.repo_signing_source_repo else R.string.repo_signing_source_global)
                             // the answer to "will my commits be signed, and with what?"
                             Text(
-                                text = stringResource(
-                                    if (effective.enabled) R.string.repo_signing_effective_on else R.string.repo_signing_effective_off,
-                                    signingKeyText(effective.keyId),
-                                    stringResource(if (custom.value) R.string.repo_signing_source_repo else R.string.repo_signing_source_global),
-                                ),
+                                text = if (effective.enabled) replaceStringResList(stringResource(R.string.repo_signing_effective_on), listOf(signingKeyText(effective.keyId), signSource))
+                                    else replaceStringResList(stringResource(R.string.repo_signing_effective_off), listOf(signSource)),
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -135,10 +133,9 @@ fun RepoSigningDialog(
     ) {
         closeDialog()
 
-        val newChoice = choice
         doJobThenOffLoading {
             try {
-                Repository.open(repo.fullSavePath).use { RepoSigningConfig.write(it, newChoice) }
+                Repository.open(repo.fullSavePath).use { RepoSigningConfig.write(it, choice) }
                 Msg.requireShow(context.getString(R.string.saved))
             } catch (e: Exception) {
                 MyLog.e(TAG, "save err: ${e.stackTraceToString()}")

@@ -282,7 +282,10 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Commit_jniCreateBuffer)(JNIEnv *env, jclass
 
     for (jsize i = 0; i < np; i++)
     {
-        c_parents[i] = (const git_commit *)(intptr_t)elements[i];
+        // ai generated
+        // my question: does cast to `intptr_t` make any sense? if make sense, why not `uintptr_t`?
+//        c_parents[i] = (const git_commit *)(uintptr_t)elements[i];
+        c_parents[i] = (const git_commit *)elements[i];
     }
 
     int r = git_commit_create_buffer(

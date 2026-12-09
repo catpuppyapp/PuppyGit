@@ -60,6 +60,7 @@ fun parseRepoSigning(keyText: String, providerPackage: String): RepoSigningChoic
         return RepoSigningChoice.Custom(0L, providerPackage)
     }
 
+    // key to hex string
     val keyId = text.removePrefix("0x").removePrefix("0X").toULongOrNull(16)?.toLong()
         ?: return RepoSigningChoice.FollowGlobal
     return RepoSigningChoice.Custom(keyId, providerPackage)
