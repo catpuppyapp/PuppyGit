@@ -28,7 +28,6 @@ object RepoSigningConfig {
     }
 
     /** like [read], but an unreadable config follows the global setting instead of failing the commit */
-    // TODO 20261209 需要改成加个字段判断模式是跟随全局还是自定义，然后再读取字段，目前这样无法实现自定义并且禁用签名
     fun readOrFollowGlobal(repo: Repository): RepoSigningChoice = try {
         read(repo)
     } catch (e: Exception) {
