@@ -8,7 +8,7 @@ import com.github.git24j.core.Repository
 private const val TAG = "RepoSigningConfig"
 
 /**
- * The signing key of a repository, in its `.git/config` like the user name and email:
+ * The signing key of a repository, in its `.git/config` like the username and email:
  *
  * ```
  * [puppygit]

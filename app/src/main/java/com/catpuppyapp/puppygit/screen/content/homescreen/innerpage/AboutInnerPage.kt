@@ -143,6 +143,7 @@ private val contributorList = listOf(
     Contributor(name = "clach04", link = "https://github.com/clach04", desc = "Optimize english translation"),
     Contributor(name = "IzzySoft", link = "https://github.com/IzzySoft", desc = "Build workflow improvement"),
     Contributor(name = "msmt2018", link = "https://github.com/msmt2018", desc = "Contribute code"),
+    Contributor(name = "mateowoetam", link = "https://github.com/mateowoetam", desc = "GPG Singing commits and tags"),
 )
 
 

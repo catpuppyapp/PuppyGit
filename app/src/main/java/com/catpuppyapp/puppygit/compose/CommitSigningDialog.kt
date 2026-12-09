@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.catpuppyapp.puppygit.play.pro.R
 import com.catpuppyapp.puppygit.settings.CommitSigningSettings
 import com.catpuppyapp.puppygit.settings.SettingsUtil
@@ -80,5 +81,6 @@ fun SigningStatusText(keyId: Long, providerPackage: String) {
     Text(
         text = if (signs) replaceStringResList(stringResource(R.string.signing_status_on), listOf(signingKeyText(keyId))) else stringResource(R.string.signing_status_off),
         fontWeight = FontWeight.Bold,
+        fontSize = 18.sp,
     )
 }

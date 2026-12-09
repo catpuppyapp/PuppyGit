@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.catpuppyapp.puppygit.data.entity.RepoEntity
 import com.catpuppyapp.puppygit.play.pro.R
 import com.catpuppyapp.puppygit.signing.CommitSigner
@@ -122,6 +123,7 @@ fun RepoSigningDialog(
                                 text = if (effective.enabled) replaceStringResList(stringResource(R.string.repo_signing_effective_on), listOf(signingKeyText(effective.keyId), signSource))
                                     else replaceStringResList(stringResource(R.string.repo_signing_effective_off), listOf(signSource)),
                                 fontWeight = FontWeight.Bold,
+                                fontSize = 18.sp,
                             )
                         }
                     }

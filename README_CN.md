@@ -115,7 +115,14 @@ PuppyGit 可以使用由 [OpenKeychain](https://www.openkeychain.org/) 或其他
 3. 在提交历史中，已签名的提交会标记为 **“Signed”（已签名）**。该标记仅表示存在签名；如需验证签名有效性，请长按该提交并选择 **“Check signature”（检查签名）**。
 4. 如需为现有的提交签名，请长按该提交并选择 **“Sign commit”（签名提交）**。此操作会重写该提交及其之后的所有提交，因此已推送的分支需要执行强制推送（force push）。
 
-不支持的功能：为标签（tag）签名，以及创建或验证 SSH 或 X.509 签名。
+
+#### 已签名标签
+1. 创建标签时，先勾选“附注（Annotate）”，再勾选“签名标签（OpenPGP）”。该选项默认未勾选。标签将使用与提交相同的密钥进行签名：若仓库单独设置了密钥则使用该密钥，否则使用全局密钥。Git 配置项 `tag.gpgsign` 和 `tag.forceSignAnnotated` 将被忽略。
+2. 如果签名被取消或失败，则不会创建或替换任何标签。
+3. 在标签列表中，“已签名”仅表示存在签名。请选中某个标签并在菜单中选择“检查签名”以进行验证。有效的签名并不代表签名者本身可信：PuppyGit 仅如实报告 OpenPGP 提供方针对该签名和密钥返回的信息。
+4. 无法对已有标签直接原地补签。请使用相同的名称和目标重新创建该标签，并勾选“强制（Force）”。新标签会生成新的 ID、打标签日期和说明信息，因此推送时需要使用强制推送（force push），其他协作者也需要使用强制拉取（force fetch）来同步更新。
+
+不支持的功能：对 SSH 或 X.509 签名进行签名或验证。
 
 另请参阅：[https://github.com/catpuppyapp/PuppyGit/issues/4](https://github.com/catpuppyapp/PuppyGit/issues/4)
 
