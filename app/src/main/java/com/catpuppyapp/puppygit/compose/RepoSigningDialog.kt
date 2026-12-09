@@ -115,16 +115,18 @@ fun RepoSigningDialog(
                                 OpenPgpKeyChooser(providers, providerPackage, keyId)
                             }
 
-                            Spacer(Modifier.height(20.dp))
+                            if(keyId.longValue != 0L) {
+                                Spacer(Modifier.height(20.dp))
 
-                            val signSource = stringResource(if (custom.value) R.string.repo_signing_source_repo else R.string.repo_signing_source_global)
-                            // the answer to "will my commits be signed, and with what?"
-                            Text(
-                                text = if (effective.enabled) replaceStringResList(stringResource(R.string.repo_signing_effective_on), listOf(signingKeyText(effective.keyId), signSource))
+                                val signSource = stringResource(if (custom.value) R.string.repo_signing_source_repo else R.string.repo_signing_source_global)
+                                // the answer to "will my commits be signed, and with what?"
+                                Text(
+                                    text = if (effective.enabled) replaceStringResList(stringResource(R.string.repo_signing_effective_on), listOf(signingKeyText(effective.keyId), signSource))
                                     else replaceStringResList(stringResource(R.string.repo_signing_effective_off), listOf(signSource)),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 18.sp,
-                            )
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 18.sp,
+                                )
+                            }
                         }
                     }
                 }

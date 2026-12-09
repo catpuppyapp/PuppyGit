@@ -115,15 +115,17 @@ fun OpenPgpKeyChooser(
                 }
             }.padding(vertical = 8.dp),
         )
+    }
 
-        if (keyId.longValue != 0L) {
-            Text(
-                text = stringResource(R.string.remove),
-                fontWeight = FontWeight.Bold,
-                color = MyStyleKt.ClickableText.getColor(),
-                modifier = Modifier.clickable { keyId.longValue = 0L }.padding(vertical = 8.dp),
-            )
-        }
+
+    // if uninstall openKeyChain, but PuppyGit still hold the gpg key, then this can help the user remove the key to disable signing
+    if (keyId.longValue != 0L) {
+        Text(
+            text = stringResource(R.string.remove),
+            fontWeight = FontWeight.Bold,
+            color = MyStyleKt.ClickableText.getColor(),
+            modifier = Modifier.clickable { keyId.longValue = 0L }.padding(vertical = 8.dp),
+        )
     }
 
 }

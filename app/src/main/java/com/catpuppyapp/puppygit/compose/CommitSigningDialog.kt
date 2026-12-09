@@ -1,5 +1,6 @@
 package com.catpuppyapp.puppygit.compose
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
@@ -47,16 +48,18 @@ fun CommitSigningDialog(
             ScrollableColumn {
                 // selectable, to copy it when the app isn't translated to the language of the user
                 MySelectionContainer {
-                    androidx.compose.foundation.layout.Column {
+                    Column {
                         OpenPgpKeyChooser(providers, providerPackage, keyId)
 
-                        Spacer(Modifier.height(10.dp))
+                        if(keyId.longValue != 0L) {
+                            Spacer(Modifier.height(10.dp))
 
-                        Text(stringResource(R.string.commit_signing_note), fontWeight = FontWeight.Light)
+                            Text(stringResource(R.string.commit_signing_note), fontWeight = FontWeight.Light)
 
-                        Spacer(Modifier.height(20.dp))
+                            Spacer(Modifier.height(20.dp))
 
-                        SigningStatusText(keyId.longValue, providerPackage.value)
+                            SigningStatusText(keyId.longValue, providerPackage.value)
+                        }
                     }
                 }
             }
