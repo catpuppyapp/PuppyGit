@@ -1339,7 +1339,7 @@
     <string name="follow_global_settings">গ্লোবাল সেটিংস অনুসরণ করুন</string>
     <string name="repo_signing_global_key">গ্লোবাল কী: ph_a3f241dc_1</string>
     <string name="repo_signing_effective_on">এই রিপোজিটরির কমিটগুলো ph_a3f241dc_1 কী দিয়ে স্বাক্ষরিত হচ্ছে (ph_a3f241dc_2)</string>
-    <string name="repo_signing_effective_off">এই রিপোজিটরির কমিটগুলো স্বাক্ষরিত হচ্ছে না: কোনো কী নির্বাচিত হয়নি (ph_a3f241dc_2)</string>
+    <string name="repo_signing_effective_off">এই রিপোজিটরির কমিটগুলো স্বাক্ষরিত হচ্ছে না: কোনো কী নির্বাচিত হয়নি (ph_a3f241dc_1)</string>
     <string name="repo_signing_source_global">গ্লোবাল সেটিং</string>
     <string name="repo_signing_source_repo">এই রিপোজিটরি</string>
     <string name="repo_signing_load_failed">এই রিপোজিটরির স্বাক্ষর কী পড়া যায়নি</string>

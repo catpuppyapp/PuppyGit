@@ -1367,7 +1367,7 @@
     <string name="follow_global_settings">Следовать глобальным настройкам</string>
     <string name="repo_signing_global_key">Глобальный ключ: ph_a3f241dc_1</string>
     <string name="repo_signing_effective_on">Коммиты этого репозитория подписываются ключом ph_a3f241dc_1 (ph_a3f241dc_2)</string>
-    <string name="repo_signing_effective_off">Коммиты этого репозитория не подписываются: ключ не выбран (ph_a3f241dc_2)</string>
+    <string name="repo_signing_effective_off">Коммиты этого репозитория не подписываются: ключ не выбран (ph_a3f241dc_1)</string>
     <string name="repo_signing_source_global">глобальная настройка</string>
     <string name="repo_signing_source_repo">этот репозиторий</string>
     <string name="repo_signing_load_failed">Не удалось прочитать ключ подписи этого репозитория</string>

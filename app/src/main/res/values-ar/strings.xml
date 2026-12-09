@@ -1264,7 +1264,7 @@
     <string name="follow_global_settings">اتّباع الإعدادات العامة</string>
     <string name="repo_signing_global_key">المفتاح العام: ph_a3f241dc_1</string>
     <string name="repo_signing_effective_on">يتم توقيع إيداعات هذا المستودع بالمفتاح ph_a3f241dc_1 (ph_a3f241dc_2)</string>
-    <string name="repo_signing_effective_off">لا يتم توقيع إيداعات هذا المستودع: لم يتم اختيار مفتاح (ph_a3f241dc_2)</string>
+    <string name="repo_signing_effective_off">لا يتم توقيع إيداعات هذا المستودع: لم يتم اختيار مفتاح (ph_a3f241dc_1)</string>
     <string name="repo_signing_source_global">الإعداد العام</string>
     <string name="repo_signing_source_repo">هذا المستودع</string>
     <string name="repo_signing_load_failed">تعذّرت قراءة مفتاح التوقيع الخاص بهذا المستودع</string>

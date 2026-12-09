@@ -1274,7 +1274,7 @@
     <string name="follow_global_settings">Genel ayarları izle</string>
     <string name="repo_signing_global_key">Genel anahtar: ph_a3f241dc_1</string>
     <string name="repo_signing_effective_on">Bu deponun commit\'leri ph_a3f241dc_1 anahtarıyla imzalanıyor (ph_a3f241dc_2)</string>
-    <string name="repo_signing_effective_off">Bu deponun commit\'leri imzalanmıyor: anahtar seçilmedi (ph_a3f241dc_2)</string>
+    <string name="repo_signing_effective_off">Bu deponun commit\'leri imzalanmıyor: anahtar seçilmedi (ph_a3f241dc_1)</string>
     <string name="repo_signing_source_global">genel ayar</string>
     <string name="repo_signing_source_repo">bu depo</string>
     <string name="repo_signing_load_failed">Bu deponun imzalama anahtarı okunamadı</string>
