@@ -89,7 +89,7 @@ fun RepoSigningDialog(
             ScrollableColumn {
                 MySelectionContainer {
                     Column {
-                        Text(repo.repoName, fontWeight = FontWeight.Light)
+                        Text(stringResource(R.string.repo)+": "+repo.repoName)
 
                         Spacer(Modifier.height(10.dp))
 
@@ -115,7 +115,7 @@ fun RepoSigningDialog(
                                 OpenPgpKeyChooser(providers, providerPackage, keyId)
                             }
 
-                            Spacer(Modifier.height(15.dp))
+                            Spacer(Modifier.height(20.dp))
 
                             val signSource = stringResource(if (custom.value) R.string.repo_signing_source_repo else R.string.repo_signing_source_global)
                             // the answer to "will my commits be signed, and with what?"

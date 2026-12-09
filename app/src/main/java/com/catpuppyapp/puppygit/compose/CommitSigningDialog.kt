@@ -48,15 +48,15 @@ fun CommitSigningDialog(
                 // selectable, to copy it when the app isn't translated to the language of the user
                 MySelectionContainer {
                     androidx.compose.foundation.layout.Column {
-                        SigningStatusText(keyId.longValue, providerPackage.value)
-
-                        Spacer(Modifier.height(10.dp))
-
                         OpenPgpKeyChooser(providers, providerPackage, keyId)
 
                         Spacer(Modifier.height(10.dp))
 
                         Text(stringResource(R.string.commit_signing_note), fontWeight = FontWeight.Light)
+
+                        Spacer(Modifier.height(20.dp))
+
+                        SigningStatusText(keyId.longValue, providerPackage.value)
                     }
                 }
             }
@@ -76,7 +76,7 @@ fun CommitSigningDialog(
 
 /** whether commits are signed with the key, one line */
 @Composable
-fun SigningStatusText(keyId: Long, providerPackage: String) {
+private fun SigningStatusText(keyId: Long, providerPackage: String) {
     val signs = keyId != 0L && providerPackage.isNotBlank()
     Text(
         text = if (signs) replaceStringResList(stringResource(R.string.signing_status_on), listOf(signingKeyText(keyId))) else stringResource(R.string.signing_status_off),
