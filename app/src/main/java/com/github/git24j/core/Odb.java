@@ -75,6 +75,8 @@ public class Odb extends CAutoReleasable {
     /** const void * git_odb_object_data(git_odb_object *object); */
     static native long jniObjectData(long object);
 
+    static native byte[] jniObjectBytes(long object);
+
     /** int git_odb_object_dup(git_odb_object **dest, git_odb_object *source); */
     static native int jniObjectDup(AtomicLong dest, long source);
 

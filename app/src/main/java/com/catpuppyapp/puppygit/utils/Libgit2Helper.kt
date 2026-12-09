@@ -44,6 +44,8 @@ import com.catpuppyapp.puppygit.screen.functions.KnownHostRequestStateMan
 import com.catpuppyapp.puppygit.settings.AppSettings
 import com.catpuppyapp.puppygit.settings.SettingsUtil
 import com.catpuppyapp.puppygit.signing.CommitSigner
+import com.catpuppyapp.puppygit.signing.TagSigner
+import com.catpuppyapp.puppygit.signing.findTagSignature
 import com.catpuppyapp.puppygit.signing.OpenPgpSigningException
 import com.catpuppyapp.puppygit.syntaxhighlight.base.PLScope
 import com.catpuppyapp.puppygit.template.CommitMsgTemplateUtil
@@ -5359,6 +5361,19 @@ object Libgit2Helper {
         )
     }
 
+    /** like [createTagAnnotated], but signed with an OpenPGP key, throws if it can't be signed */
+    fun createTagSigned(repo: Repository, tagName:String, commit: Commit, tagMsg: String, gitUserName:String, gitEmail:String, force: Boolean, settings: AppSettings):Oid {
+        return TagSigner.create(
+            repo,
+            tagName,
+            commit.id(),
+            createSignature(gitUserName, gitEmail, settings),
+            tagMsg,
+            force,
+            CommitSigner.settingsFor(repo)
+        )
+    }
+
     fun getAllTags(repoId: String, repo: Repository, settings: AppSettings): List<TagDto> {
         val timeOffsetInMins = readTimeZoneOffsetInMinutesFromSettingsOrDefaultNullable(settings, null)
 
@@ -5376,6 +5391,8 @@ object Libgit2Helper {
 
                 val tag = Tag.lookup(repo, oid)
                 val tagger = tag.tagger()
+                val message = tag.message()
+                val signature = findTagSignature(message)
 
                 TagDto(
                     name = name,
@@ -5387,7 +5404,9 @@ object Libgit2Helper {
                     taggerEmail = tagger?.email ?:"",
                     date = tagger?.getWhenWithOffset(timeOffsetInMins),
                     originTimeOffsetInMinutes = tagger?.timeOffsetInMinutes() ?: 0,
-                    msg = tag.message(),
+                    // the signature is a part of the message, don't show it as text
+                    msg = if(signature == null) message else message.substring(0, signature.first),
+                    isSigned = signature != null,
                 )
 
             }catch (e:Exception) {

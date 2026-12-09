@@ -212,7 +212,7 @@ fun TagItem(
 //            Text(text = stringResource(R.string.type) +": ")
 
             ScrollableRow {
-                Text(text = thisObj.getType(activityContext, false),
+                Text(text = thisObj.getType(activityContext, false) + if(thisObj.isSigned) ", " + stringResource(R.string.signed) else "",
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     fontWeight = defaultFontWeight

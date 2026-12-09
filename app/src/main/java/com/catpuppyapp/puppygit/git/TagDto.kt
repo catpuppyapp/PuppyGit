@@ -22,6 +22,7 @@ class TagDto(
     val date:OffsetDateTime?=null,
     var originTimeOffsetInMinutes:Int=0,
     var msg:String="",
+    var isSigned:Boolean=false,  // a signature exists, it was not checked
 
 ) {
 
@@ -93,6 +94,7 @@ class TagDto(
         if (originTimeOffsetInMinutes != other.originTimeOffsetInMinutes) return false
         if (date != other.date) return false
         if (msg != other.msg) return false
+        if (isSigned != other.isSigned) return false
         if (pointedCommitDto != other.pointedCommitDto) return false
 
         return true
@@ -109,12 +111,13 @@ class TagDto(
         result = 31 * result + originTimeOffsetInMinutes.hashCode()
         result = 31 * result + (date?.hashCode() ?: 0)
         result = 31 * result + msg.hashCode()
+        result = 31 * result + isSigned.hashCode()
         result = 31 * result + pointedCommitDto.hashCode()
         return result
     }
 
     override fun toString(): String {
-        return "TagDto(name='$name', shortName='$shortName', fullOidStr='$fullOidStr', targetFullOidStr='$targetFullOidStr', isAnnotated=$isAnnotated, taggerName='$taggerName', taggerEmail='$taggerEmail', date=$date, msg='$msg', originTimeOffsetInMinutes='$originTimeOffsetInMinutes, pointedCommitDto=$pointedCommitDto')"
+        return "TagDto(name='$name', shortName='$shortName', fullOidStr='$fullOidStr', targetFullOidStr='$targetFullOidStr', isAnnotated=$isAnnotated, taggerName='$taggerName', taggerEmail='$taggerEmail', date=$date, msg='$msg', isSigned=$isSigned, originTimeOffsetInMinutes='$originTimeOffsetInMinutes, pointedCommitDto=$pointedCommitDto')"
     }
 
 

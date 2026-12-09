@@ -118,7 +118,13 @@ PuppyGit can sign commits with an OpenPGP key held by [OpenKeychain](https://www
 3. In the commit history, signed commits are marked "Signed". The mark only means a signature exists; long press the commit and choose "Check signature" to verify it.
 4. To sign an existing commit, long press it and choose "Sign commit". This rewrites that commit and every commit built on it, so pushed branches need a force push.
 
-Not supported: signing tags, and signing or checking SSH or X.509 signatures.
+#### Signed tags
+1. When creating a tag, check "Annotate", then "Sign tag (OpenPGP)". It is unchecked by default. The tag is signed with the same key which signs commits: the repository's own key if set, else the global one. The git options `tag.gpgsign` and `tag.forceSignAnnotated` are ignored.
+2. If signing is cancelled or fails, no tag is created or replaced.
+3. In the tag list, "Signed" only means a signature exists. Select one tag and choose "Check signature" in the menu to verify it. A good signature does not mean that the signer is trustworthy: PuppyGit only reports what the OpenPGP provider says about the signature and the key.
+4. An existing tag can't be signed in place. Create it again with the same name and target and check "Force". The new tag has a new id, tagger date and message, so pushing it needs a forced push, and others have to force fetch it.
+
+Not supported: signing or checking SSH or X.509 signatures.
 
 Also see: https://github.com/catpuppyapp/PuppyGit/issues/4
 

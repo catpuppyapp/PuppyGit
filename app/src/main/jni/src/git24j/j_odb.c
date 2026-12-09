@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <git2.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 extern j_constants_t *jniConstants;
 
@@ -215,7 +216,8 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniWrite)(JNIEnv *env, jclass obj, jobj
     unsigned char *c_data = j_unsigned_chars_from_java(env, data, &data_len);
     int r = git_odb_write(&c_out, (git_odb *)odbPtr, (void *)c_data, len, type);
     j_git_oid_to_java(env, &c_out, out);
-    (*env)->ReleaseByteArrayElements(env, data, (jbyte *)c_data, 0);
+    /* a malloc'ed copy, not the elements of the java array */
+    free(c_data);
     return r;
 }
 
@@ -320,6 +322,13 @@ JNIEXPORT jlong JNICALL J_MAKE_METHOD(Odb_jniObjectData)(JNIEnv *env, jclass obj
 {
     const void *r = git_odb_object_data((git_odb_object *)objectPtr);
     return (jlong)r;
+}
+
+/** copy of git_odb_object_data(), git_odb_object_size() bytes */
+JNIEXPORT jbyteArray JNICALL J_MAKE_METHOD(Odb_jniObjectBytes)(JNIEnv *env, jclass obj, jlong objectPtr)
+{
+    git_odb_object *c_object = (git_odb_object *)objectPtr;
+    return j_byte_array_from_c(env, git_odb_object_data(c_object), (int)git_odb_object_size(c_object));
 }
 
 /** size_t git_odb_object_size(git_odb_object *object); */
