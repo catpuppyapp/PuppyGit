@@ -644,8 +644,9 @@ fun TagListScreen(
                 sb.append(activityContext.getString(R.string.date)).append(": ").append(it.getFormattedDate()+" (${it.getActuallyUsingTimeOffsetInUtcFormat()})").append(itemSuffix)
                 sb.append(activityContext.getString(R.string.timezone)).append(": ").append(formatMinutesToUtc(it.originTimeOffsetInMinutes)).append(itemSuffix)
                 sb.append(activityContext.getString(R.string.msg)).append(": ").append(it.msg).append(itemSuffix)
+                // here only show signed or not, do not show signature verified or not, use `Check Signature` to check it
                 sb.append(activityContext.getString(R.string.signature)).append(": ")
-                    .append(activityContext.getString(if(it.isSigned) R.string.signed_not_verified else R.string.not_signed)).append(itemSuffix)
+                    .append(activityContext.getString(if(it.isSigned) R.string.signed else R.string.not_signed)).append(itemSuffix)
             }
 
 
