@@ -368,7 +368,7 @@ fun CreateTagDialog(
                 gitConfigEmail.value = email
 
                 val signing = CommitSigner.settingsFor(repo)
-                signingKeyId.longValue = if(signing.enabled) signing.keyId else 0L
+                signingKeyId.longValue = signing.keyId
             }
         }
     }

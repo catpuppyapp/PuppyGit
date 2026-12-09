@@ -39,7 +39,7 @@ fun CommitSigningDialog(
         mutableStateOf(saved.providerPackage.ifBlank { providers.singleOrNull()?.packageName ?: "" })
     }
     // a key which was selected but switched off, as older versions could do, counts as none
-    val keyId = rememberSaveable { mutableLongStateOf(if (saved.enabled) saved.keyId else 0L) }
+    val keyId = rememberSaveable { mutableLongStateOf(saved.keyId) }
 
     ConfirmDialog3(
         title = stringResource(R.string.openpgp_signing_key_title),
@@ -68,7 +68,7 @@ fun CommitSigningDialog(
     ) {
         closeDialog()
 
-        val newSettings = CommitSigningSettings(keyId.longValue != 0L, providerPackage.value, keyId.longValue)
+        val newSettings = CommitSigningSettings(providerPackage.value, keyId.longValue)
         doJobThenOffLoading {
             SettingsUtil.update {
                 it.commitSigning = newSettings

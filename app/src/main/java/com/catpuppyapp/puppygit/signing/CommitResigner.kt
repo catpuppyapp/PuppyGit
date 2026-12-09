@@ -24,7 +24,7 @@ object CommitResigner {
     private fun error(resId: Int) = OpenPgpSigningException(AppModel.realAppContext.getString(resId))
 
     fun plan(repo: Repository, targetOidStr: String): ResignPlan {
-        if (!CommitSigner.settingsFor(repo).enabled) {
+        if (!CommitSigner.settingsFor(repo).isEnabled()) {
             throw error(R.string.sign_commit_no_key)
         }
         if (repo.state() != Repository.StateT.NONE) {

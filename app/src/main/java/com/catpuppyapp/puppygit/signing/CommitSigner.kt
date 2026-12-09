@@ -21,11 +21,11 @@ object CommitSigner {
 
     /**
      * What signs the commits of [repo]: its own key if it has one, else the global key.
-     * [CommitSigningSettings.enabled] is true only if there is a key to sign with.
+     * [CommitSigningSettings.isEnabled] is true only if there is a key to sign with.
      */
     fun settingsFor(repo: Repository): CommitSigningSettings {
         val effective = effectiveSigning(globalSettings(), RepoSigningConfig.readOrFollowGlobal(repo))
-        return CommitSigningSettings(effective.enabled, effective.providerPackage, effective.keyId)
+        return CommitSigningSettings(effective.providerPackage, effective.keyId)
     }
 
     // is signed, but not means signature verified

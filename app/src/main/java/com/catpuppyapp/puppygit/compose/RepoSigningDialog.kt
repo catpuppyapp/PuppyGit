@@ -102,7 +102,7 @@ fun RepoSigningDialog(
 
                             if (!custom.value) {
                                 Text(
-                                    text = replaceStringResList(stringResource(R.string.repo_signing_global_key), listOf(signingKeyText(if (global.enabled) global.keyId else 0L))),
+                                    text = replaceStringResList(stringResource(R.string.repo_signing_global_key), listOf(signingKeyText(global.keyId))),
                                     fontWeight = FontWeight.Light,
                                 )
                             }

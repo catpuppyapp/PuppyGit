@@ -2406,7 +2406,7 @@ object Libgit2Helper {
             val committer = sign  // committer will always is actually committer, even is amend
 
             val headCommit = headCommitRet.data!!
-            if(signing.enabled) {
+            if(signing.isEnabled()) {
                 if(msg == null) {
                     CommitSigner.requireUtf8Message(headCommit)
                 }
@@ -2433,8 +2433,8 @@ object Libgit2Helper {
                 sign
             }
 
-            val commitMsg = msg ?: "Update File(s)"  //非 amend ， msg 应该不会为 null，这里?:只是以防万一
-            if(signing.enabled) {
+            val commitMsg = msg ?: "Update Files"  //非 amend ， msg 应该不会为 null，这里?:只是以防万一
+            if(signing.isEnabled()) {
                 CommitSigner.createCommit(
                     repo, curBranchFullRefSpec, author, sign, commitMsg, tree, parentList,
                     amendTarget = null, signing = signing,
@@ -3417,7 +3417,7 @@ object Libgit2Helper {
     private fun rebaseCommit(repo: Repository, rebase: Rebase, author: Signature?, committer: Signature, encoding: Charset?, msg: String?):Ret<Oid?>? {
         val signing = CommitSigner.settingsFor(repo)
         val oid = rebase.commit(author, committer, encoding, msg)
-        if(signing.enabled) {
+        if(signing.isEnabled()) {
             try {
                 CommitSigner.signRebasedHead(repo, oid, signing)
             }catch (e: OpenPgpSigningException) {

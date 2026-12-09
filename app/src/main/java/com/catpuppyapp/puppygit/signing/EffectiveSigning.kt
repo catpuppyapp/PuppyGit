@@ -33,7 +33,7 @@ data class EffectiveSigning(
  */
 fun effectiveSigning(global: CommitSigningSettings, repo: RepoSigningChoice): EffectiveSigning = when (repo) {
     RepoSigningChoice.FollowGlobal -> EffectiveSigning(
-        keyId = if (global.enabled) global.keyId else 0L,
+        keyId = global.keyId,
         providerPackage = global.providerPackage,
         source = SigningSource.GLOBAL,
     )

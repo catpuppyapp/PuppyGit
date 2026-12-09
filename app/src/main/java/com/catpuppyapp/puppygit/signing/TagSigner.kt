@@ -34,7 +34,7 @@ object TagSigner {
         force: Boolean,
         signing: CommitSigningSettings,
     ): Oid {
-        if (!signing.enabled) {
+        if (!signing.isEnabled()) {
             throw error(R.string.sign_tag_no_key)
         }
 
