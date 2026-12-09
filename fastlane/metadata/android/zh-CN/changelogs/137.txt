@@ -1,0 +1,1 @@
+- 支持gpg签名提交和标签 (thx @mateowoetam, pr #149 #154)

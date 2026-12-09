@@ -2,8 +2,8 @@
 
 ---
 1.1.6.0v137 - 20261209:
-- supports gpg sign commits (thx @mateowoetam, pr #149)
-- 支持gpg签名提交 (thx @mateowoetam, pr #149)
+- supports gpg signing commits and tags (thx @mateowoetam, pr #149 #154)
+- 支持gpg签名提交和标签 (thx @mateowoetam, pr #149 #154)
 
 ---
 1.1.5.10v136 - 20261117:

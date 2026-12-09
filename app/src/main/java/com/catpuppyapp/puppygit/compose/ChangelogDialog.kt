@@ -16,8 +16,8 @@ import com.catpuppyapp.puppygit.utils.AppModel
 private const val hahaNoteLink = "https://github.com/catpuppyapp/HahaNote-Release"
 
 private val changelog = """
-- update tls cert
-- 更新tls证书
+- supports gpg signing commits and tags (thx @mateowoetam, pr #149 #154)
+- 支持gpg签名提交和标签 (thx @mateowoetam, pr #149 #154)
 """.trimIndent()
 
 

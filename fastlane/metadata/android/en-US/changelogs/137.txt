@@ -1,0 +1,1 @@
+- supports gpg signing commits and tags (thx @mateowoetam, pr #149 #154)
