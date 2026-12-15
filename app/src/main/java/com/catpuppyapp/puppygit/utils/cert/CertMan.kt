@@ -15,7 +15,7 @@ object CertMan {
     private const val TAG = "CertMan"
 
     //若更新证书，应更新此值
-    const val currentVersion = 15
+    const val currentVersion = 16
 
     private val certRawId = R.raw.cert_bundle_pem
 
