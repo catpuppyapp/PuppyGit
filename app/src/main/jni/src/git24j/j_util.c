@@ -41,6 +41,7 @@ void git_strarray_of_jobject_array(JNIEnv *env, jobjectArray jstrarr, git_strarr
         const char *cstr = (*env)->GetStringUTFChars(env, jstr, NULL);
         out->strings[i] = strdup(cstr);
         (*env)->ReleaseStringUTFChars(env, jstr, cstr);
+        (*env)->DeleteLocalRef(env, jstr);
     }
 }
 
