@@ -1,6 +1,11 @@
 
 
 ---
+1.1.6.1v138 - 20261217:
+- fix mem leak  (pr #157)
+- 修复内存泄漏  (pr #157)
+
+---
 1.1.6.0v137 - 20261209:
 - supports gpg signing commits and tags (thx @mateowoetam, pr #149 #154)
 - 支持gpg签名提交和标签 (thx @mateowoetam, pr #149 #154)

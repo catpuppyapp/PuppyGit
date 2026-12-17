@@ -1,0 +1,1 @@
+- fix mem leak (pr #157)

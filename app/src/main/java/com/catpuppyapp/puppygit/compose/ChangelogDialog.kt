@@ -16,8 +16,8 @@ import com.catpuppyapp.puppygit.utils.AppModel
 private const val hahaNoteLink = "https://github.com/catpuppyapp/HahaNote-Release"
 
 private val changelog = """
-- supports gpg signing commits and tags (thx @mateowoetam, pr #149 #154)
-- 支持gpg签名提交和标签 (thx @mateowoetam, pr #149 #154)
+- fix mem leak  (pr #157)
+- 修复内存泄漏  (pr #157)
 """.trimIndent()
 
 
