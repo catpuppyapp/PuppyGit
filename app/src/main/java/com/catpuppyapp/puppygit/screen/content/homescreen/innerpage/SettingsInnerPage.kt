@@ -1057,19 +1057,6 @@ fun SettingsInnerPage(
         }
 
 
-        SettingsContent(onClick = {
-            showCommitMsgTemplateDialog.value = true
-        }) {
-            Text(stringResource(R.string.commit_msg_template), fontSize = itemFontSize)
-        }
-
-
-        SettingsContent(onClick = {
-            showCommitSigningDialog.value = true
-        }) {
-            Text(stringResource(R.string.commit_signing), fontSize = itemFontSize)
-        }
-
 
         SettingsContent(onClick = {
             showCleanDialog.value = true
@@ -1364,6 +1351,21 @@ fun SettingsInnerPage(
                 PrefUtil.setGlobalGitConfigCommitOnPush(AppModel.realAppContext, newValue)
             }
         )
+
+
+        SettingsContent(onClick = {
+            showCommitMsgTemplateDialog.value = true
+        }) {
+            Text(stringResource(R.string.commit_msg_template), fontSize = itemFontSize)
+        }
+
+
+        SettingsContent(onClick = {
+            showCommitSigningDialog.value = true
+        }) {
+            Text(stringResource(R.string.commit_signing), fontSize = itemFontSize)
+        }
+
 
         if(lfsTestPassed) {
             SettingsContentSwitcher(
