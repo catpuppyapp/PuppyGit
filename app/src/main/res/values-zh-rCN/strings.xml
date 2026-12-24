@@ -1275,7 +1275,6 @@
     <string name="contributors">贡献者</string>
     <string name="encoding">编码</string>
     <string name="convert_encoding">转换编码</string>
-    <string name="pull_with_rebase">Pull with Rebase</string>
 
     <string name="pull_merge">拉取(合并)</string>
     <string name="pull_merge_success">拉取(合并) 成功</string>
@@ -1362,5 +1361,7 @@
     <string name="signature_tag_name_differs">警告：签名中包含的标签名与当前标签名不一致</string>
     <string name="remove">移除</string>
     <string name="remove_key">移除密钥</string>
+
+    <string name="rebase_on_pull">拉取时变基</string>
 
 </resources>

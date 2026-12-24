@@ -1268,7 +1268,6 @@
     <string name="contributors">অবদানকারীরা</string>
     <string name="encoding">এনকোডিং</string>
     <string name="convert_encoding">এনকোডিং রূপান্তর</string>
-    <string name="pull_with_rebase">Pull with Rebase</string>
 
     <string name="pull_merge">পুল(মার্জ)</string>
     <string name="pull_merge_success">পুল(মার্জ) সফল</string>
@@ -1355,5 +1354,7 @@
     <string name="signature_tag_name_differs">সতর্কতা: স্বাক্ষরিত ট্যাগের নাম এই ট্যাগের নাম থেকে ভিন্ন</string>
     <string name="remove">সরান</string>
     <string name="remove_key">কী সরান</string>
+
+    <string name="rebase_on_pull">পুল করার সময় রিবেস করুন</string>
 
 </resources>

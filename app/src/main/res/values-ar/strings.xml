@@ -1193,7 +1193,6 @@
     <string name="contributors">المساهمون</string>
     <string name="encoding">ترميز</string>
     <string name="convert_encoding">تحويل الترميز</string>
-    <string name="pull_with_rebase">Pull with Rebase</string>
 
     <string name="pull_merge">سحب (دمج)</string>
     <string name="pull_merge_success">نجح السحب (دمج)</string>
@@ -1280,5 +1279,7 @@
     <string name="signature_tag_name_differs">تحذير: اسم الوسم الموقّع يختلف عن اسم هذا الوسم</string>
     <string name="remove">إزالة</string>
     <string name="remove_key">إزالة المفتاح</string>
+
+    <string name="rebase_on_pull">إعادة التعيين عند السحب</string>
 
 </resources>

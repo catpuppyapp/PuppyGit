@@ -1299,7 +1299,6 @@
     <string name="contributors">Contributors</string>
     <string name="encoding">Encoding</string>
     <string name="convert_encoding">Convert Encoding</string>
-    <string name="pull_with_rebase">Pull with Rebase</string>
 
     <string name="pull_merge">Pull(Merge)</string>
     <string name="pull_merge_success">Pull(Merge) Success</string>
@@ -1386,5 +1385,7 @@
     <string name="signature_tag_name_differs">Warning: the signed tag name differs from the name of this tag</string>
     <string name="remove">Remove</string>
     <string name="remove_key">Remove Key</string>
+
+    <string name="rebase_on_pull">Rebase on Pull</string>
 
 </resources>

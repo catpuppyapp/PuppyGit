@@ -1316,7 +1316,7 @@ fun SettingsInnerPage(
 
         SettingsContentSwitcher(
             left = {
-                Text(stringResource(R.string.pull_with_rebase), fontSize = itemFontSize)
+                Text(stringResource(R.string.rebase_on_pull), fontSize = itemFontSize)
             },
             right = {
                 Switch(

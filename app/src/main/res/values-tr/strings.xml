@@ -1203,7 +1203,6 @@
     <string name="contributors">Katkıda Bulunanlar</string>
     <string name="encoding">Kodlama</string>
     <string name="convert_encoding">Kodlama Dönüştürme</string>
-    <string name="pull_with_rebase">Pull with Rebase</string>
 
     <string name="pull_merge">Çek(Birleştir)</string>
     <string name="pull_merge_success">Çek(Birleştir) Başarılı</string>
@@ -1290,5 +1289,7 @@
     <string name="signature_tag_name_differs">Uyarı: İmzalanan etiket adı, bu etiketin adından farklı</string>
     <string name="remove">Kaldır</string>
     <string name="remove_key">Anahtarı kaldır</string>
+
+    <string name="rebase_on_pull">Çekerken yeniden temellendir</string>
 
 </resources>
