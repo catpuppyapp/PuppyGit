@@ -1,6 +1,11 @@
 
 
 ---
+
+- update translations
+- 更新翻译
+
+---
 1.1.6.1v138 - 20261217:
 - fix mem leak  (pr #157)
 - 修复内存泄漏  (pr #157)
