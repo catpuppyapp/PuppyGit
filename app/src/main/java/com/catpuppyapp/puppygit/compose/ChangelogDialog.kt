@@ -16,8 +16,8 @@ import com.catpuppyapp.puppygit.utils.AppModel
 private const val hahaNoteLink = "https://github.com/catpuppyapp/HahaNote-Release"
 
 private val changelog = """
-- fix mem leak  (pr #157)
-- 修复内存泄漏  (pr #157)
+- update translations
+- 更新翻译
 """.trimIndent()
 
 

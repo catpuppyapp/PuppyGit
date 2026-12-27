@@ -1,7 +1,7 @@
 
 
 ---
-
+1.1.6.2v139 - 20261227:
 - update translations
 - 更新翻译
 
