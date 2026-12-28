@@ -93,6 +93,7 @@ public class SpanImpl implements Span {
     }
 
     @Override
+    @Nullable
     public Object getExtra() {
         return extra;
     }
@@ -137,6 +138,7 @@ public class SpanImpl implements Span {
     public void reset() {
         setColumn(0);
         setStyle(0L);
+        extra = null;
         removeAllSpanExt();
     }
 

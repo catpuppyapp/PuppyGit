@@ -37,9 +37,11 @@ import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
+import io.github.rosemoe.sora.annotations.Experimental;
 import io.github.rosemoe.sora.lang.styling.CodeBlock;
 import io.github.rosemoe.sora.lang.styling.Span;
 import io.github.rosemoe.sora.lang.styling.SpanFactory;
@@ -66,7 +68,56 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
     private final static int MSG_MOD = MSG_BASE + 2;
     private static int sThreadId = 0;
     private LooperThread thread;
-    private volatile long runCount;
+    /**
+     * Not guarded by {@code this}: subclasses such as TextMateAnalyzer synchronize
+     * {@code tokenizeLine} on the manager, so taking the same monitor here made every edit on the
+     * UI thread wait for the analysis thread to finish tokenizing its current line.
+     */
+    private final AtomicLong runCount = new AtomicLong();
+    private final boolean useShallowCopy;
+
+    private static boolean useShallowCopyByDefault = false;
+
+    private static boolean updateStylesDuringAnalysis = true;
+
+    /**
+     * Use shallow copy for initial text copying. Memory usage will be much lower than full copy at the beginning.
+     * <p>
+     * As the text is modified, the memory usage will finally go up to the same usage of full copy when all lines are edited.
+     * <p>
+     * This function is experimental, and is disabled by default.
+     */
+    @Experimental
+    public static void setUseShallowCopyByDefault(boolean useShallowCopy) {
+        useShallowCopyByDefault = useShallowCopy;
+    }
+
+    /**
+     * @see #setUseShallowCopyByDefault(boolean)
+     */
+    public static boolean isUseShallowCopyByDefault() {
+        return useShallowCopyByDefault;
+    }
+
+    /**
+     * Update styles during initial styles analysis. This is useful for long files to show analyzed
+     * lines quickly, instead of showing the result after initial analysis.
+     */
+    public static void setUpdateStylesDuringAnalysis(boolean sendStylesAsAnalysis) {
+        AsyncIncrementalAnalyzeManager.updateStylesDuringAnalysis = sendStylesAsAnalysis;
+    }
+
+    public static boolean isUpdateStylesDuringAnalysis() {
+        return updateStylesDuringAnalysis;
+    }
+
+    public AsyncIncrementalAnalyzeManager() {
+        this(isUseShallowCopyByDefault());
+    }
+
+    public AsyncIncrementalAnalyzeManager(boolean useShallowCopy) {
+        this.useShallowCopy = useShallowCopy;
+    }
 
     private synchronized static int nextThreadId() {
         sThreadId++;
@@ -119,7 +170,7 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
         }
         var ref = getContentRef();
         if (ref != null) {
-            final var text = ref.getReference().copyText(false);
+            final var text = ref.getReference().copyText(false, useShallowCopy);
             text.setUndoEnabled(false);
             thread = new LooperThread();
             thread.setName("AsyncAnalyzer-" + nextThreadId());
@@ -152,8 +203,8 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
 
     }
 
-    private synchronized void increaseRunCount() {
-        runCount++;
+    private void increaseRunCount() {
+        runCount.incrementAndGet();
     }
 
     @Override
@@ -316,7 +367,7 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
 
             @Override
             public Span getSpanAt(int index) {
-                return line == null ? SpanFactory.obtain(0, EditorColorScheme.TEXT_NORMAL) : line.spans.get(index);
+                return line == null ? SpanFactory.obtainNoExt(0, EditorColorScheme.TEXT_NORMAL) : line.spans.get(index);
             }
 
             @Override
@@ -361,7 +412,7 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
                 try {
                     while (lines.size() <= line) {
                         var list = new ArrayList<Span>();
-                        list.add(SpanFactory.obtain(0, EditorColorScheme.TEXT_NORMAL));
+                        list.add(SpanFactory.obtainNoExt(0, EditorColorScheme.TEXT_NORMAL));
                         lines.add(new Line(list));
                     }
                     var obj = lines.get(line);
@@ -442,7 +493,7 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
         }
 
         public boolean isCancelled() {
-            return thread.myRunCount != runCount || thread.abort || thread.isInterrupted();
+            return thread.myRunCount != runCount.get() || thread.abort || thread.isInterrupted();
         }
 
         public boolean isNotCancelled() {
@@ -463,7 +514,7 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
         LockedSpans spans;
         CodeBlockAnalyzeDelegate delegate = new CodeBlockAnalyzeDelegate(this);
 
-        public void offerMessage(int what, MsgObj obj) {
+        public void offerMessage(int what, @Nullable Object obj) {
             var msg = Message.obtain();
             msg.what = what;
             msg.obj = obj;
@@ -490,6 +541,11 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
                 states.add(result.clearSpans());
                 onAddState(result.state);
                 mdf.addLineAt(i, spans);
+                if (isUpdateStylesDuringAnalysis() && i > 0 && i % 1000 == 0 && !abort) {
+                    var tmpStyles = new Styles();
+                    tmpStyles.spans = styles.spans;
+                    sendNewStyles(tmpStyles, styleReceiver);
+                }
             }
             styles.blocks = computeBlocks(shadowed, delegate);
             styles.setSuppressSwitch(delegate.suppressSwitch);
@@ -504,7 +560,7 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
                 MsgObj msgObj = (MsgObj) msg.obj;
                 StyleReceiver styleReceiver = msgObj.getStyleReceiver();
 
-                myRunCount = runCount;
+                myRunCount = runCount.get();
                 delegate.reset();
                 switch (msg.what) {
                     case MSG_INIT:
@@ -632,6 +688,10 @@ public abstract class AsyncIncrementalAnalyzeManager<S, T> extends BaseAnalyzeMa
                 }
             } catch (InterruptedException e) {
                 // ignored
+            } finally {
+                if (useShallowCopy && shadowed != null) {
+                    shadowed.release();
+                }
             }
         }
     }

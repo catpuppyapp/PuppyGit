@@ -26,12 +26,16 @@
 
 package io.github.rosemoe.sora.lang.completion
 
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import io.github.rosemoe.sora.text.CharPosition
 import io.github.rosemoe.sora.text.ContentReference
 import io.github.rosemoe.sora.util.CharCode
+import io.github.rosemoe.sora.widget.schemes.EditorColorScheme
 
 private fun CharSequence?.asString(): String {
-    return if (this == null) " " else if (this is String) this else this.toString()
+    return if (this == null) " " else this as? String ?: this.toString()
 }
 
 fun defaultComparator(a: CompletionItem, b: CompletionItem): Int {
@@ -41,9 +45,9 @@ fun defaultComparator(a: CompletionItem, b: CompletionItem): Int {
 
     // if score biggest, it better similar to input text
     if (p1Score < p2Score) {
-        return 1;
+        return 1
     } else if (p1Score > p2Score) {
-        return -1;
+        return -1
     }
 
     var p1 = a.sortText.asString()
@@ -52,9 +56,9 @@ fun defaultComparator(a: CompletionItem, b: CompletionItem): Int {
     // check with 'sortText'
 
     if (p1 < p2) {
-        return -1;
+        return -1
     } else if (p1 > p2) {
-        return 1;
+        return 1
     }
 
     p1 = a.label.asString()
@@ -62,9 +66,9 @@ fun defaultComparator(a: CompletionItem, b: CompletionItem): Int {
 
     // check with 'label'
     if (p1 < p2) {
-        return -1;
+        return -1
     } else if (p1 > p2) {
-        return 1;
+        return 1
     }
 
     // check with 'kind'
@@ -77,20 +81,21 @@ fun defaultComparator(a: CompletionItem, b: CompletionItem): Int {
 fun snippetUpComparator(a: CompletionItem, b: CompletionItem): Int {
     if (a.kind != b.kind) {
         if (a.kind == CompletionItemKind.Snippet) {
-            return 1;
+            return 1
         } else if (b.kind == CompletionItemKind.Snippet) {
-            return -1;
+            return -1
         }
     }
-    return defaultComparator(a, b);
+    return defaultComparator(a, b)
 }
 
 
-fun getCompletionItemComparator(
+fun filterCompletionItems(
     source: ContentReference,
     cursorPosition: CharPosition,
     completionItemList: Collection<CompletionItem>
-): Comparator<CompletionItem> {
+): List<CompletionItem> {
+    val result = mutableListOf<CompletionItem>()
 
     source.validateAccess()
 
@@ -102,7 +107,6 @@ fun getCompletionItemComparator(
     // picks a score function based on the number of
     // items that we have to score/filter and based on the
     // user-configuration
-
     val scoreFn = FuzzyScorer { pattern,
                                 lowPattern,
                                 patternPos,
@@ -123,18 +127,17 @@ fun getCompletionItemComparator(
                 options
             )
         }
-
     }
 
     for (originItem in completionItemList) {
-
         source.validateAccess()
 
         val overwriteBefore = originItem.prefixLength
         val wordLen = overwriteBefore
         if (word.length != wordLen) {
             word = if (wordLen == 0) "" else sourceLine.substring(
-                sourceLine.length - wordLen
+                cursorPosition.column - wordLen,
+                cursorPosition.column
             )
             wordLow = word.lowercase()
         }
@@ -147,7 +150,7 @@ fun getCompletionItemComparator(
         // the fallback-sort using the initial sort order.
         // use a score of `-100` because that is out of the
         // bound of values `fuzzyScore` will return
-        if (wordLen == 0) {
+        if (overwriteBefore == 0) {
             // when there is nothing to score against, don't
             // event try to do. Use a const rank and rely on
             // the fallback-sort using the initial sort order.
@@ -157,56 +160,56 @@ fun getCompletionItemComparator(
         } else {
             // skip word characters that are whitespace until
             // we have hit the replace range (overwriteBefore)
-            var wordPos = 0;
+            var wordPos = 0
             while (wordPos < overwriteBefore) {
                 val ch = word[wordPos].code
                 if (ch == CharCode.Space || ch == CharCode.Tab) {
-                    wordPos += 1;
+                    wordPos += 1
                 } else {
-                    break;
+                    break
                 }
             }
 
-            if (wordPos >= wordLen) {
+            val filterText = originItem.filterText
+
+            if (wordPos >= overwriteBefore) {
                 // the wordPos at which scoring starts is the whole word
                 // and therefore the same rules as not having a word apply
-                item.score = FuzzyScore.default;
-            } else if (originItem.sortText?.isNotEmpty() == true) {
+                item.score = FuzzyScore.default
+            } else if (filterText?.isNotEmpty() == true) {
                 // when there is a `filterText` it must match the `word`.
                 // if it matches we check with the label to compute highlights
                 // and if that doesn't yield a result we have no highlights,
                 // despite having the match
                 // by default match `word` against the `label`
-                val match = scoreFn.calculateScore(
+                val filterTextMatch = scoreFn.calculateScore(
                     word,
                     wordLow,
                     wordPos,
-                    originItem.sortText.asString(),
-                    originItem.sortText.asString().lowercase(),
+                    filterText.asString(),
+                    filterText.asString().lowercase(),
                     0,
                     FuzzyScoreOptions.default
-                ) ?: continue; // NO match
+                ) ?: continue // NO match
 
                 // compareIgnoreCase(item.completion.filterText, item.textLabel) === 0
-                if (originItem.sortText === originItem.label) {
+                if (filterText.equals(originItem.label.toString(), ignoreCase = true)) {
                     // filterText and label are actually the same -> use good highlights
-                    item.score = match;
+                    item.score = filterTextMatch
                 } else {
                     // re-run the scorer on the label in the hope of a result BUT use the rank
                     // of the filterText-match
-                    val labelMatch = scoreFn.calculateScore(
+                    val labelMatch = anyScore(
                         word,
                         wordLow,
                         wordPos,
                         originItem.label.asString(),
                         originItem.label.asString().lowercase(),
-                        0,
-                        FuzzyScoreOptions.default
-                    ) ?: continue; // NO match
+                        0
+                    )
                     item.score = labelMatch
-                    labelMatch.matches[0] = match.matches[0]
+                    labelMatch.score = filterTextMatch.score // use score from filterText
                 }
-
             } else {
                 // by default match `word` against the `label`
                 val match = scoreFn.calculateScore(
@@ -217,18 +220,93 @@ fun getCompletionItemComparator(
                     originItem.label.asString().lowercase(),
                     0,
                     FuzzyScoreOptions.default
-                ) ?: continue; // NO match
-                item.score = match;
+                ) ?: continue // NO match
+
+                item.score = match
             }
 
             originItem.extra = item
-
         }
+
+        result.add(originItem)
     }
+
+    return result
+}
+
+fun createCompletionItemComparator(completionItemList: Collection<CompletionItem>): Comparator<CompletionItem> {
+    if (completionItemList.isNotEmpty() && completionItemList.first().extra != null && completionItemList.first().extra !is SortedCompletionItem) {
+        throw IllegalArgumentException("The completionItemList must run through the filterCompletionItems() method first")
+    }
+
 
     return Comparator { o1, o2 ->
         snippetUpComparator(o1, o2)
     }
+}
+
+/**
+ * Use [filterCompletionItems] and [createCompletionItemComparator] instead
+ */
+@Deprecated("Use filterCompletionItems and createCompletionItemComparator instead")
+fun getCompletionItemComparator(
+    source: ContentReference,
+    cursorPosition: CharPosition,
+    completionItemList: Collection<CompletionItem>
+): Comparator<CompletionItem> {
+
+    filterCompletionItems(source, cursorPosition, completionItemList)
+
+    return createCompletionItemComparator(completionItemList)
+}
+
+/**
+ * An helper method to highlight the matched label of completion items.
+ */
+fun List<CompletionItem>.highlightMatchLabel(colorSchema: EditorColorScheme?): List<CompletionItem> {
+    val notNullColorScheme = colorSchema ?: EditorColorScheme.getDefault()
+    val matchedColor = notNullColorScheme.getColor(EditorColorScheme.COMPLETION_WND_TEXT_MATCHED)
+    forEach { item ->
+        val extra = item.extra
+        if (extra == null || extra !is SortedCompletionItem) {
+            return@forEach
+        }
+
+        // skip if is spannable
+        if (item.label is Spannable) {
+            return@forEach
+        }
+
+
+        val score = extra.score
+        val spannable = SpannableString(item.label)
+
+        for (index in score.matches.indices.reversed()) {
+            val matchIndex = score.matches[index]
+        
+            // Skip invalid indices
+            if (matchIndex < 0 || matchIndex >= spannable.length) continue
+        
+            val end = (matchIndex + 1).coerceAtMost(spannable.length)
+            if (end <= matchIndex) continue
+        
+            try {
+                spannable.setSpan(
+                    ForegroundColorSpan(matchedColor),
+                    matchIndex,
+                    end,
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+
+
+        item.label = spannable
+
+    }
+    return this
 }
 
 data class SortedCompletionItem(

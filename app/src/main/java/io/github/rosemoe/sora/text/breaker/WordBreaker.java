@@ -1,7 +1,7 @@
 /*
  *    sora-editor - the awesome code editor for Android
  *    https://github.com/Rosemoe/sora-editor
- *    Copyright (C) 2020-2024  Rosemoe
+ *    Copyright (C) 2020-2025  Rosemoe
  *
  *     This library is free software; you can redistribute it and/or
  *     modify it under the terms of the GNU Lesser General Public
@@ -21,26 +21,26 @@
  *     Please contact Rosemoe by email 2073412493@qq.com if you need
  *     additional information or have any questions
  */
-package io.github.rosemoe.sora.util;
+package io.github.rosemoe.sora.text.breaker;
+
+import androidx.annotation.NonNull;
+
+import io.github.rosemoe.sora.text.ContentLine;
 
 /**
- * Expose {@link java.util.ArrayList#removeRange(int, int)} to public.
- * <p>
- * {@inheritDoc}
+ * Breakpoint optimizer used when breaking text to visual rows
  */
-public class ArrayList<E> extends java.util.ArrayList<E> {
+public interface WordBreaker {
 
-    public ArrayList() {
-        super();
-    }
+    int getOptimizedBreakPoint(int start, int end);
 
-    public ArrayList(int initialCapacity) {
-        super(initialCapacity);
-    }
+    class Factory {
 
-    @Override
-    public void removeRange(int fromIndex, int toIndex) {
-        super.removeRange(fromIndex, toIndex);
+        @NonNull
+        public static WordBreaker newInstance(@NonNull ContentLine text) {
+            return new WordBreakerProgram(text);
+        }
+
     }
 
 }

@@ -49,6 +49,10 @@ public class Content implements CharSequence {
     public final static int DEFAULT_MAX_UNDO_STACK_SIZE = 500;
     public final static int DEFAULT_LIST_CAPACITY = 1000;
 
+    public final static int CHECK_TYPE_READ = 0;
+    public final static int CHECK_TYPE_CURSOR = 1;
+    public final static int CHECK_TYPE_INDEX = 2;
+
     private static int sInitialListCapacity;
 
     static {
@@ -177,7 +181,7 @@ public class Content implements CharSequence {
 
     @Override
     public char charAt(int index) {
-        checkIndex(index);
+        checkIndex(index, CHECK_TYPE_READ);
         lock(false);
         try {
             var p = getIndexer().getCharPosition(index);
@@ -197,7 +201,7 @@ public class Content implements CharSequence {
     public char charAt(int line, int column) {
         lock(false);
         try {
-            checkLineAndColumn(line, column);
+            checkLineAndColumn(line, column, CHECK_TYPE_READ);
             return lines.get(line).charAt(column);
         } finally {
             unlock(false);
@@ -219,7 +223,7 @@ public class Content implements CharSequence {
         try {
             var s = getIndexer().getCharPosition(start);
             var e = getIndexer().getCharPosition(end);
-            return subContentInternal(s.getLine(), s.getColumn(), e.getLine(), e.getColumn());
+            return subContentInternal(s.getLine(), s.getColumn(), e.getLine(), e.getColumn(), true);
         } finally {
             unlock(false);
         }
@@ -253,6 +257,10 @@ public class Content implements CharSequence {
         } finally {
             unlock(false);
         }
+    }
+
+    ContentLine getLineUnsafe(int line) {
+        return lines.get(line);
     }
 
     /**
@@ -374,7 +382,7 @@ public class Content implements CharSequence {
     }
 
     private void insertInternal(int line, int column, CharSequence text) {
-        checkLineAndColumn(line, column);
+        checkLineAndColumn(line, column, CHECK_TYPE_CURSOR);
         if (text == null) {
             throw new IllegalArgumentException("text can not be null");
         }
@@ -439,8 +447,8 @@ public class Content implements CharSequence {
      */
     public void delete(int start, int end) {
         lock(true);
-        checkIndex(start);
-        checkIndex(end);
+        checkIndex(start, CHECK_TYPE_CURSOR);
+        checkIndex(end, CHECK_TYPE_CURSOR);
         documentVersion.getAndIncrement();
         try {
             CharPosition startPos = getIndexer().getCharPosition(start);
@@ -472,8 +480,8 @@ public class Content implements CharSequence {
     }
 
     private void deleteInternal(int startLine, int columnOnStartLine, int endLine, int columnOnEndLine) {
-        checkLineAndColumn(endLine, columnOnEndLine);
-        checkLineAndColumn(startLine, columnOnStartLine);
+        checkLineAndColumn(endLine, columnOnEndLine, CHECK_TYPE_CURSOR);
+        checkLineAndColumn(startLine, columnOnStartLine, CHECK_TYPE_CURSOR);
         if (startLine == endLine && columnOnStartLine == columnOnEndLine) {
             return;
         }
@@ -775,16 +783,31 @@ public class Content implements CharSequence {
      * @return sub-sequence of this Content
      */
     public Content subContent(int startLine, int startColumn, int endLine, int endColumn) {
+        return subContent(startLine, startColumn, endLine, endColumn, true);
+    }
+
+
+    /**
+     * Quick method to get sub string of this object
+     *
+     * @param startLine            The start line position
+     * @param startColumn          The start column position
+     * @param endLine              The end line position
+     * @param endColumn            The end column position
+     * @param newContentThreadSafe Should the returned instance be thread-safe
+     * @return sub-sequence of this Content
+     */
+    public Content subContent(int startLine, int startColumn, int endLine, int endColumn, boolean newContentThreadSafe) {
         lock(false);
         try {
-            return subContentInternal(startLine, startColumn, endLine, endColumn);
+            return subContentInternal(startLine, startColumn, endLine, endColumn, newContentThreadSafe);
         } finally {
             unlock(false);
         }
     }
 
-    private Content subContentInternal(int startLine, int startColumn, int endLine, int endColumn) {
-        var c = new Content();
+    private Content subContentInternal(int startLine, int startColumn, int endLine, int endColumn, boolean threadSafe) {
+        var c = new Content(null, threadSafe);
         c.setUndoEnabled(false);
         if (startLine == endLine) {
             var line = lines.get(startLine);
@@ -887,7 +910,7 @@ public class Content implements CharSequence {
     public Directions getLineDirections(int line) {
         lock(false);
         try {
-            return bidi.getLineDirections(line);
+            return bidi.getLineDirections(lines.get(line), line);
         } finally {
             unlock(false);
         }
@@ -1072,8 +1095,8 @@ public class Content implements CharSequence {
      *
      * @param index Index to check
      */
-    protected void checkIndex(int index) {
-        if (index > length() || index < 0) {
+    protected void checkIndex(int index, int checkType) {
+        if ((checkType == CHECK_TYPE_READ ? index >= length() : index > length()) || index < 0) {
             throw new StringIndexOutOfBoundsException("Index " + index + " out of bounds. length:" + length());
         }
     }
@@ -1095,13 +1118,43 @@ public class Content implements CharSequence {
      * @param line   The line to check
      * @param column The column to check
      */
-    protected void checkLineAndColumn(int line, int column) {
+    protected void checkLineAndColumn(int line, int column, int checkType) {
         checkLine(line);
         var text = lines.get(line);
-        int len = text.length() + text.getLineSeparator().getLength();
-        if (column > len || column < 0) {
-            throw new StringIndexOutOfBoundsException(
-                    "Column " + column + " out of bounds. line: " + line + " , column count (line separator included):" + len);
+        // Clarify valid line positions here
+        // Check Type   Valid Range
+        // READ         [0, columnCount+lineSepLength)
+        // INSERT       [0, columnCount]
+        // INDEX        See CachedIndexer
+        switch (checkType) {
+            case CHECK_TYPE_READ -> {
+                int len = text.length() + text.getLineSeparator().getLength();
+                if (column >= len || column < 0) {
+                    throw new StringIndexOutOfBoundsException(
+                            "Column " + column + " out of bounds for READ. line: " + line + ", valid range: [0, " + len + ")");
+                }
+            }
+            case CHECK_TYPE_CURSOR -> {
+                int len = text.length();
+                if (column > len || column < 0) {
+                    throw new StringIndexOutOfBoundsException(
+                            "Column " + column + " out of bounds for CURSOR. line: " + line + ", valid range: [0, " + len + "]");
+                }
+            }
+            case CHECK_TYPE_INDEX -> {
+                int len = text.length() + text.getLineSeparator().getLength();
+                if (line == getLineCount() - 1) {
+                    if (column > len || column < 0) {
+                        throw new StringIndexOutOfBoundsException(
+                                "Column " + column + " out of bounds for INDEX. line: " + line + ", valid range: [0, " + len + "]");
+                    }
+                } else {
+                    if (column >= len || column < 0) {
+                        throw new StringIndexOutOfBoundsException(
+                                "Column " + column + " out of bounds for INDEX. line: " + line + ", valid range: [0, " + len + ")");
+                    }
+                }
+            }
         }
     }
 
@@ -1206,7 +1259,8 @@ public class Content implements CharSequence {
         lock(false);
         try {
             for (int i = startLine; i <= endLine; i++) {
-                consumer.accept(i, lines.get(i), bidi.getLineDirections(i));
+                var t = lines.get(i);
+                consumer.accept(i, t, bidi.getLineDirections(t, i));
             }
         } finally {
             unlock(false);

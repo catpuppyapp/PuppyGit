@@ -41,13 +41,12 @@ import io.github.rosemoe.sora.widget.SymbolPairMatch;
 /**
  * Language for editor
  * <p>
- * A Language helps editor to highlight text and provide auto-completion.
+ * A Language instance helps editor to highlight text and provide auto-completion.
  * Implement this interface when you want to add new language support for editor.
  * <p>
  * <strong>NOTE:</strong> A language must not be single instance.
  * One language instance should always serve for only one editor.
- * It means that you should not give one language object to other editor instances
- * after it has been applied to one editor.
+ * It means that you should not pass a language object to multiple editor instances.
  *
  * @author Rosemoe
  */
@@ -79,7 +78,7 @@ public interface Language {
 
     /**
      * Get {@link AnalyzeManager} of the language.
-     * This is called from time to time by the editor. Cache your instance please.
+     * The result instance is expected to be the same in language lifecycle.
      */
     @NonNull
     AnalyzeManager getAnalyzeManager();
@@ -95,12 +94,13 @@ public interface Language {
 
     /**
      * Request to auto-complete the code at the given {@code position}.
+     * Note that if you did not correctly set the spans for the text, the auto-completion will not be triggered.
      * This is called in a worker thread other than UI thread.
      *
      * @param content        Read-only reference of content
      * @param position       The position for auto-complete
      * @param publisher      The publisher used to update items
-     * @param extraArguments Arguments set by {n@link CodeEditor#setText(CharSequence, Bundle)}
+     * @param extraArguments Arguments set by {@link CodeEditor#setText(CharSequence, Bundle)}
      * @throws io.github.rosemoe.sora.lang.completion.CompletionCancelledException This thread can be abandoned
      *                                                                             by the editor framework because the auto-completion items of
      *                                                                             this invocation are no longer needed by the user. This can either be thrown

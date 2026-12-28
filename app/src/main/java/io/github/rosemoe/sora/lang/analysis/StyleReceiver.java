@@ -76,7 +76,7 @@ public interface StyleReceiver {
     }
 
     /**
-     * Specify new diagnostics. You can call it in any thread.
+     * Set new diagnostics. You can call it in any thread.
      * The implementation of this method should make sure that concurrent invocations to it are safe.
      */
     void setDiagnostics(@NonNull AnalyzeManager sourceManager, @Nullable DiagnosticsContainer diagnostics);

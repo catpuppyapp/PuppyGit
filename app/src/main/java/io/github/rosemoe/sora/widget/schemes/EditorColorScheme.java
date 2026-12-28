@@ -32,8 +32,8 @@ import androidx.annotation.Nullable;
 /**
  * This class manages the colors of editor.
  * You can use color IDs that are not in pre-defined id pool for custom languages. We recommend
- *  adding a base offset for your custom color IDs. For example, first custom color ID is 256. This
- *   leaves enough space for editor's future built-in colors.
+ * adding a base offset for your custom color IDs. For example, first custom color ID is 256. This
+ * leaves enough space for editor's future built-in colors.
  * <p>
  * This is also the default color scheme of editor.
  * Be careful to change this class, because this can cause its
@@ -109,8 +109,10 @@ public class EditorColorScheme {
      */
     public static final int TEXT_SELECTED = 30;
     public static final int MATCHED_TEXT_BACKGROUND = 29;
+    public static final int MATCHED_TEXT_BORDER = 78;
     public static final int COMPLETION_WND_CORNER = 20;
     public static final int COMPLETION_WND_BACKGROUND = 19;
+    public static final int COMPLETION_WND_TEXT_MATCHED = 67;
     public static final int COMPLETION_WND_TEXT_PRIMARY = 42;
     public static final int COMPLETION_WND_TEXT_SECONDARY = 43;
     public static final int COMPLETION_WND_ITEM_CURRENT = 44;
@@ -120,9 +122,14 @@ public class EditorColorScheme {
      */
     public static final int LINE_BLOCK_LABEL = 18;
 
+    public static final int TEXT_HIGHLIGHT_STRONG_BACKGROUND = 73;
+    public static final int TEXT_HIGHLIGHT_STRONG_BORDER = 76;
+    public static final int TEXT_HIGHLIGHT_BACKGROUND = 74;
+    public static final int TEXT_HIGHLIGHT_BORDER = 77;
     public static final int HIGHLIGHTED_DELIMITERS_BACKGROUND = 41;
     public static final int HIGHLIGHTED_DELIMITERS_UNDERLINE = 40;
     public static final int HIGHLIGHTED_DELIMITERS_FOREGROUND = 39;
+    public static final int HIGHLIGHTED_DELIMITERS_BORDER = 75;
     public static final int LINE_NUMBER_PANEL_TEXT = 17;
     public static final int LINE_NUMBER_PANEL = 16;
     public static final int BLOCK_LINE_CURRENT = 15;
@@ -132,9 +139,11 @@ public class EditorColorScheme {
     public static final int SCROLL_BAR_THUMB = 11;
     public static final int UNDERLINE = 10;
     public static final int CURRENT_LINE = 9;
+    public static final int CURRENT_ROW_BORDER = 80;
     public static final int SELECTION_HANDLE = 8;
     public static final int SELECTION_INSERT = 7;
     public static final int SELECTED_TEXT_BACKGROUND = 6;
+    public static final int SELECTED_TEXT_BORDER = 79;
     public static final int TEXT_NORMAL = 5;
     public static final int WHOLE_BACKGROUND = 4;
     public static final int LINE_NUMBER_BACKGROUND = 3;
@@ -144,14 +153,23 @@ public class EditorColorScheme {
 
     public static final int SIGNATURE_TEXT_NORMAL = 58;
     public static final int SIGNATURE_TEXT_HIGHLIGHTED_PARAMETER = 59;
+    public static final int HOVER_TEXT_NORMAL = 68;
+    public static final int HOVER_TEXT_HIGHLIGHTED = 72;
+    public static final int HOVER_BACKGROUND = 69;
+    public static final int HOVER_BORDER = 70;
 
     public static final int STATIC_SPAN_BACKGROUND = 63;
     public static final int STATIC_SPAN_FOREGROUND = 64;
 
     public static final int SIGNATURE_BACKGROUND = 60;
+    public static final int SIGNATURE_BORDER = 71;
 
     public static final int TEXT_ACTION_WINDOW_BACKGROUND = 65;
     public static final int TEXT_ACTION_WINDOW_ICON_COLOR = 66;
+
+    public static final int MINIMAP_BACKGROUND = 81;
+    public static final int MINIMAP_VIEWPORT = 82;
+    public static final int MINIMAP_VIEWPORT_BORDER = 83;
 
     /**
      * Min pre-defined color id
@@ -161,14 +179,13 @@ public class EditorColorScheme {
     /**
      * Max pre-defined color id
      */
-    protected static final int END_COLOR_ID = 66;
+    protected static final int END_COLOR_ID = 83;
 
 
     /**
      * Real color saver
      */
     protected final SparseIntArray colors;
-
 
     private final boolean dark;
 
@@ -226,10 +243,21 @@ public class EditorColorScheme {
                 break;
             case STATIC_SPAN_BACKGROUND:
             case WHOLE_BACKGROUND:
-            case LINE_NUMBER_PANEL_TEXT:
             case COMPLETION_WND_BACKGROUND:
             case COMPLETION_WND_CORNER:
                 color = isDark() ? BACKGROUND_COLOR_DARK : 0xffffffff;
+                break;
+            case MINIMAP_BACKGROUND:
+                color = ((isDark() ? BACKGROUND_COLOR_DARK : 0xffffffff) & 0x00ffffff) | 0xa0000000;
+                break;
+            case MINIMAP_VIEWPORT:
+                color = isDark() ? 0x30ffffff : 0x30333333;
+                break;
+            case MINIMAP_VIEWPORT_BORDER:
+                color = isDark() ? 0xb0ffffff : 0xb0333333;
+                break;
+            case LINE_NUMBER_PANEL_TEXT:
+                color = 0xffffffff;
                 break;
             case OPERATOR:
                 color = 0xFF0066D6;
@@ -249,6 +277,7 @@ public class EditorColorScheme {
                 break;
             case ANNOTATION:
             case SIGNATURE_TEXT_HIGHLIGHTED_PARAMETER:
+            case HOVER_TEXT_HIGHLIGHTED:
             case IDENTIFIER_NAME:
                 color = 0xFF03A9F4;
                 break;
@@ -299,6 +328,9 @@ public class EditorColorScheme {
             case MATCHED_TEXT_BACKGROUND:
                 color = 0xffffff00;
                 break;
+            case COMPLETION_WND_TEXT_MATCHED:
+                color = 0xFF4daafc;
+                break;
             case NON_PRINTABLE_CHAR:
                 color = 0xeecccccc;
                 break;
@@ -312,18 +344,21 @@ public class EditorColorScheme {
                 color = 0x6600ff11;
                 break;
             case HIGHLIGHTED_DELIMITERS_FOREGROUND:
-                color = 0xdd000000;
-                break;
             case HIGHLIGHTED_DELIMITERS_UNDERLINE:
-                color = 0xff3f51b5;
+                color = 0;
                 break;
             case HIGHLIGHTED_DELIMITERS_BACKGROUND:
                 color = 0x1D000000;
                 break;
+            case HIGHLIGHTED_DELIMITERS_BORDER:
+                color = 0xff3f51b5;
+                break;
             case COMPLETION_WND_TEXT_PRIMARY:
-            case COMPLETION_WND_TEXT_SECONDARY:
             case TEXT_INLAY_HINT_FOREGROUND:
                 color = isDark() ? 0xffffffff : 0xff000000;
+                break;
+            case COMPLETION_WND_TEXT_SECONDARY:
+                color = isDark() ? 0xffaaaaaa : 0xff545454;
                 break;
             case COMPLETION_WND_ITEM_CURRENT:
                 color = 0xffeeeeee;
@@ -338,13 +373,14 @@ public class EditorColorScheme {
                 color = 0x66dddddd;
                 break;
             case SIGNATURE_TEXT_NORMAL:
+            case HOVER_TEXT_NORMAL:
                 color = isDark() ? 0xffeeeeee : 0xff000000;
                 break;
             case STICKY_SCROLL_DIVIDER:
-                color = isDark() ? 0x99eeeeee : 0x99000000;
+                color = 0x99eeeeee;
                 break;
             case TEXT_INLAY_HINT_BACKGROUND:
-                color = isDark() ? 0xffeeeeee : 0x1D000000;
+                color = isDark() ? 0x1deeeeee : 0x1D000000;
                 break;
             case HARD_WRAP_MARKER:
                 color = !isDark() ? 0xffeeeeee : 0x1D000000;
@@ -356,6 +392,7 @@ public class EditorColorScheme {
                 color = isDark() ? SECONDARY_TEXT_COLOR_DARK : SECONDARY_TEXT_COLOR_LIGHT;
                 break;
             case SIGNATURE_BACKGROUND:
+            case HOVER_BACKGROUND:
             case DIAGNOSTIC_TOOLTIP_BACKGROUND:
             case TEXT_ACTION_WINDOW_BACKGROUND:
                 color = isDark() ? BACKGROUND_COLOR_DARK : BACKGROUND_COLOR_LIGHT;
@@ -363,8 +400,18 @@ public class EditorColorScheme {
             case TEXT_ACTION_WINDOW_ICON_COLOR:
                 color = isDark() ? 0xffeeeeee : Color.GRAY;
                 break;
+            case HOVER_BORDER:
+            case SIGNATURE_BORDER:
+                color = 0xff999999;
+                break;
             case DIAGNOSTIC_TOOLTIP_ACTION:
                 color = 0xff42A5F5;
+                break;
+            case TEXT_HIGHLIGHT_STRONG_BACKGROUND:
+                color = isDark() ? 0xB8004972 : 0x400e639c;
+                break;
+            case TEXT_HIGHLIGHT_BACKGROUND:
+                color = isDark() ? 0xB8575757 : 0x40575757;
         }
         setColor(type, color);
     }

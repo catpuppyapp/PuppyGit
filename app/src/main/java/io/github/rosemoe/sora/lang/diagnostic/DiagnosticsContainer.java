@@ -54,7 +54,7 @@ public class DiagnosticsContainer {
     }
 
     /**
-     * Add multiple diagnostics
+     * Set multiple diagnostics and clear old ones. Only one event will be dispatched.
      */
     public synchronized void addDiagnostics(Collection<DiagnosticRegion> regions) {
         this.regions.addAll(regions);

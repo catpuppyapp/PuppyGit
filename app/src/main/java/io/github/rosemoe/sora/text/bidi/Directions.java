@@ -32,7 +32,7 @@ import io.github.rosemoe.sora.util.IntPair;
  *
  * @author Rosemoe
  */
-public class Directions {
+public class Directions implements IDirections {
 
     private long[] runs;
     private int length;
@@ -67,8 +67,12 @@ public class Directions {
         return i == runs.length - 1 ? length : getRunStart(i + 1);
     }
 
+    public int getRunLevel(int i) {
+        return IntPair.getSecond(runs[i]);
+    }
+
     public boolean isRunRtl(int i) {
-        return IntPair.getSecond(runs[i]) == 1;
+        return (getRunLevel(i) & 1) == 1;
     }
 
 }

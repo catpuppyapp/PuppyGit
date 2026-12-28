@@ -33,7 +33,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
-import io.github.rosemoe.sora.data.ObjectAllocator;
 import io.github.rosemoe.sora.lang.styling.line.LineAnchorStyle;
 import io.github.rosemoe.sora.lang.styling.line.LineStyles;
 import io.github.rosemoe.sora.text.CharPosition;
@@ -60,10 +59,6 @@ public class Styles {
     public Map<Class<?>, MutableInt> styleTypeCount;
 
     public List<CodeBlock> blocks;
-    /**
-     * Internal, automatically generated
-     */
-    public List<CodeBlock> blocksByStart;
 
     public int suppressSwitch = Integer.MAX_VALUE;
 
@@ -90,16 +85,6 @@ public class Styles {
     @Nullable
     public Spans getSpans() {
         return spans;
-    }
-
-    /**
-     * Get a new BlockLine object
-     *
-     * @return An idle BlockLine
-     */
-    @NonNull
-    public CodeBlock obtainNewBlock() {
-        return ObjectAllocator.obtainBlockLine();
     }
 
     /**
@@ -147,7 +132,8 @@ public class Styles {
      * Adjust styles on insert.
      */
     public void adjustOnInsert(@NonNull CharPosition start, @NonNull CharPosition end) {
-        spans.adjustOnInsert(start, end);
+        if (spans != null)
+            spans.adjustOnInsert(start, end);
         var delta = end.line - start.line;
         if (delta == 0) {
             return;
@@ -168,7 +154,8 @@ public class Styles {
      * Adjust styles on delete.
      */
     public void adjustOnDelete(@NonNull CharPosition start, @NonNull CharPosition end) {
-        spans.adjustOnDelete(start, end);
+        if (spans != null)
+            spans.adjustOnDelete(start, end);
         var delta = start.line - end.line;
         if (delta == 0) {
             return;
@@ -277,10 +264,6 @@ public class Styles {
             if (sort) {
                 Collections.sort(blocks, CodeBlock.COMPARATOR_END);
             }
-            blocksByStart = new ArrayList<>(blocks);
-            Collections.sort(blocksByStart, CodeBlock.COMPARATOR_START);
-        } else {
-            blocksByStart = null;
         }
         if (lineStyles != null) {
             Collections.sort(lineStyles);
@@ -315,14 +298,6 @@ public class Styles {
             for(CodeBlock cb : this.blocks) {
                 newStyles.blocks.add(cb.copy());
             }
-        }
-
-        if(this.blocksByStart != null) {
-            newStyles.blocksByStart = new ArrayList<>(this.blocksByStart.size());
-            for(CodeBlock cb : this.blocksByStart) {
-                newStyles.blocksByStart.add(cb.copy());
-            }
-
         }
 
 
