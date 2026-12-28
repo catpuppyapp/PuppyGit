@@ -306,7 +306,27 @@ typedef int (*git_commit_signing_cb)(
 /** @deprecated use git_cvar_map */
 typedef git_configmap git_cvar_map;
 
+/**
+ * This was used for system-wide configuration for compatibility with
+ * "Portable Git", however this setting was removed.
+ *
+ * @deprecated this option is ignored
+ */
+#define GIT_CONFIG_LEVEL_PROGRAMDATA 1
+
 /**@}*/
+
+/**
+ * Locate the path to the configuration file in ProgramData
+ *
+ * Look for the file in `%PROGRAMDATA%\Git\config` used by portable git.
+ *
+ * @param out Pointer to a user-allocated git_buf in which to store the path
+ * @return 0 if a ProgramData configuration file has been
+ *	found. Its path will be stored in `out`.
+ * @deprecated Don't use this any more as this is not supported by Git >= 2.24
+ */
+GIT_EXTERN(int) git_config_find_programdata(git_buf *out);
 
 /** @name Deprecated Diff Functions and Constants
  *
@@ -318,6 +338,19 @@ typedef git_configmap git_cvar_map;
  * this time.
  */
 /**@{*/
+
+/**
+ * When diff finds a file in the working directory with stat
+ * information different from the index, but the OID ends up being the
+ * same, write the correct stat information into the index.
+ *
+ * This is equivalent to setting the `update_index` member of
+ * `git_diff_options` to `GIT_INDEX_UPDATE_REQUIRED`; it is an error
+ * to set both this flag and `update_index`.
+ *
+ * @deprecated Use the `update_index` member of `git_diff_options`
+ */
+#define GIT_DIFF_UPDATE_INDEX (1u << 15)
 
 /**
  * Formatting options for diff e-mail generation
@@ -334,6 +367,10 @@ typedef enum {
  * Options for controlling the formatting of the generated e-mail.
  *
  * @deprecated use `git_email_create_options`
+ *
+ * @options[version] GIT_DIFF_FORMAT_EMAIL_OPTIONS_VERSION
+ * @options[init_macro] GIT_DIFF_FORMAT_EMAIL_OPTIONS_INIT
+ * @options[init_function] git_diff_format_email_options_init
  */
 typedef struct {
 	unsigned int version;
@@ -404,6 +441,152 @@ GIT_EXTERN(int) git_diff_commit_as_email(
 GIT_EXTERN(int) git_diff_format_email_options_init(
 	git_diff_format_email_options *opts,
 	unsigned int version);
+
+/**@}*/
+
+/** @name Deprecated Status Functions and Constants
+ *
+ * These functions and enumeration values are retained for backward
+ * compatibility.  The newer versions of these functions and values
+ * should be preferred in all new code.
+ *
+ * There is no plan to remove these backward compatibility values at
+ * this time.
+ */
+/**@{*/
+
+/** Status flags for a single file. */
+
+#define GIT_STATUS_WT_NEW GIT_STATUS_WORKDIR_NEW
+#define GIT_STATUS_WT_MODIFIED GIT_STATUS_WORKDIR_MODIFIED
+#define GIT_STATUS_WT_DELETED GIT_STATUS_WORKDIR_DELETED
+#define GIT_STATUS_WT_TYPECHANGE GIT_STATUS_WORKDIR_TYPECHANGE
+#define GIT_STATUS_WT_RENAMED GIT_STATUS_WORKDIR_RENAMED
+#define GIT_STATUS_WT_UNREADABLE GIT_STATUS_WORKDIR_UNREADABLE
+#define GIT_STATUS_WT_COPIED GIT_STATUS_WORKDIR_COPIED
+
+/**
+ * Flags to control the results of status.
+ */
+#define GIT_STATUS_OPT_INCLUDE_UNTRACKED \
+        GIT_STATUS_INCLUDE_UNTRACKED
+#define GIT_STATUS_OPT_INCLUDE_IGNORED \
+        GIT_STATUS_INCLUDE_IGNORED
+#define GIT_STATUS_OPT_INCLUDE_UNMODIFIED \
+        GIT_STATUS_INCLUDE_UNMODIFIED
+#define GIT_STATUS_OPT_EXCLUDE_SUBMODULES \
+        GIT_STATUS_EXCLUDE_SUBMODULES
+#define GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS \
+        GIT_STATUS_RECURSE_UNTRACKED_DIRS
+#define GIT_STATUS_OPT_DISABLE_PATHSPEC_MATCH \
+        GIT_STATUS_DISABLE_PATHSPEC_MATCH
+#define GIT_STATUS_OPT_RECURSE_IGNORED_DIRS \
+        GIT_STATUS_RECURSE_IGNORED_DIRS
+#define GIT_STATUS_OPT_RENAMES_HEAD_TO_INDEX \
+        GIT_STATUS_RENAMES_HEAD_TO_INDEX
+#define GIT_STATUS_OPT_RENAMES_INDEX_TO_WORKDIR \
+        GIT_STATUS_RENAMES_INDEX_TO_WORKDIR
+#define GIT_STATUS_OPT_SORT_CASE_SENSITIVELY \
+        GIT_STATUS_SORT_CASE_SENSITIVELY
+#define GIT_STATUS_OPT_SORT_CASE_INSENSITIVELY \
+        GIT_STATUS_SORT_CASE_INSENSITIVELY
+#define GIT_STATUS_OPT_RENAMES_FROM_REWRITES \
+        GIT_STATUS_RENAMES_FROM_REWRITES
+#define GIT_STATUS_OPT_NO_REFRESH \
+        GIT_STATUS_NO_REFRESH
+#define GIT_STATUS_OPT_UPDATE_INDEX (1u << 13)
+#define GIT_STATUS_OPT_INCLUDE_UNREADABLE \
+        GIT_STATUS_INCLUDE_UNREADABLE
+#define GIT_STATUS_OPT_INCLUDE_UNREADABLE_AS_UNTRACKED \
+        GIT_STATUS_INCLUDE_UNREADABLE_AS_UNTRACKED
+
+/** Default `git_status_opt_t` values */
+#define GIT_STATUS_OPT_DEFAULTS \
+       (GIT_STATUS_OPT_INCLUDE_IGNORED | \
+        GIT_STATUS_OPT_INCLUDE_UNTRACKED | \
+        GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS)
+
+/**
+ * Gather file statuses and run a callback for each one.
+ *
+ * This function is deprecated, but there is no plan to remove this
+ * function at this time.
+ *
+ * @deprecated Use git_status_workdir_foreach
+ * @see git_status_workdir_foreach
+ */
+GIT_EXTERN(int) git_status_foreach(
+	git_repository *repo,
+	git_status_cb callback,
+	void *payload);
+
+/**
+ * Gather file statuses and run a callback for each one.
+ *
+ * This function is deprecated, but there is no plan to remove this
+ * function at this time.
+ *
+ * @deprecated Use git_status_workdir_foreach
+ * @see git_status_workdir_foreach
+ */
+GIT_EXTERN(int) git_status_foreach_ext(
+	git_repository *repo,
+	const git_status_options *opts,
+	git_status_cb callback,
+	void *payload);
+
+typedef struct git_status git_status_list;
+
+/**
+ * Gather file status information and populate the `git_status_list`.
+ *
+ * This function is deprecated, but there is no plan to remove this
+ * function at this time.
+ *
+ * @deprecated Use git_status_workdir
+ * @see git_status_workdir
+ */
+GIT_EXTERN(int) git_status_list_new(
+	git_status_list **out,
+	git_repository *repo,
+	const git_status_options *opts);
+
+/**
+ * Gets the count of status entries in this list.
+ *
+ * This function is deprecated, but there is no plan to remove this
+ * function at this time.
+ *
+ * @deprecated Use git_status_entrycount
+ * @see git_status_entrycount
+ */
+GIT_EXTERN(size_t) git_status_list_entrycount(
+	git_status_list *statuslist);
+
+/**
+ * Get a pointer to one of the entries in the status list.
+ *
+ * This function is deprecated, but there is no plan to remove this
+ * function at this time.
+ *
+ * @deprecated Use git_status_byindex
+ * @see git_status_byindex
+ */
+GIT_EXTERN(const git_status_entry *) git_status_list_byindex(
+	git_status_list *statuslist,
+	size_t idx);
+
+/**
+ * Free an existing status list
+ *
+ * This function is deprecated, but there is no plan to remove this
+ * function at this time.
+ *
+ * @deprecated Use git_status_free
+ * @see git_status_free
+ */
+GIT_EXTERN(void) git_status_list_free(
+	git_status_list *statuslist);
 
 /**@}*/
 
@@ -646,10 +829,10 @@ GIT_EXTERN(int) git_index_add_frombuffer(
 #define GIT_OBJ_TAG GIT_OBJECT_TAG
 /** @deprecated this value is not public */
 #define GIT_OBJ__EXT2 5
-/** @deprecate use `GIT_OBJECT_OFS_DELTA` */
-#define GIT_OBJ_OFS_DELTA GIT_OBJECT_OFS_DELTA
-/** @deprecate use `GIT_OBJECT_REF_DELTA` */
-#define GIT_OBJ_REF_DELTA GIT_OBJECT_REF_DELTA
+/** @deprecate this value is not public */
+#define GIT_OBJ_OFS_DELTA 6
+/** @deprecate this value is not public */
+#define GIT_OBJ_REF_DELTA 7
 
 /**
  * Get the size in bytes for the structure which
@@ -664,6 +847,66 @@ GIT_EXTERN(int) git_index_add_frombuffer(
  * @return size in bytes of the object
  */
 GIT_EXTERN(size_t) git_object__size(git_object_t type);
+
+/**
+ * Determine if the given git_object_t is a valid object type.
+ *
+ * @deprecated use `git_object_type_is_valid`
+ *
+ * @param type object type to test.
+ * @return 1 if the type represents a valid object type, 0 otherwise
+ */
+GIT_EXTERN(int) git_object_typeisloose(git_object_t type);
+
+/**@}*/
+
+/** @name Deprecated Object Database Functions
+ *
+ * These functions are retained for backward compatibility.  The newer
+ * versions of these functions should be preferred in all new code.
+ *
+ * There is no plan to remove these backward compatibility functions at
+ * this time.
+ */
+/**@{*/
+
+/**
+ * Generate the SHA1 object ID for a given data buffer.
+ *
+ * @deprecated use `git_object_id_from_buffer`
+ *
+ * @param[out] oid the resulting object ID.
+ * @param data data to hash
+ * @param len size of the data
+ * @param object_type of the data to hash
+ * @return 0 or an error code
+ */
+GIT_EXTERN(int) git_odb_hash(
+	git_oid *oid,
+	const void *data,
+	size_t len,
+	git_object_t object_type);
+
+/**
+ * Read a file from disk and fill a git_oid with the object id
+ * that the file would have if it were written to the Object
+ * Database as an object of the given type (w/o applying filters).
+ * Similar functionality to git.git's `git hash-object` without
+ * the `-w` flag, however, with the --no-filters flag.
+ * If you need filters, see `git_repository_hashfile` or
+ * `git_object_id_from_file.
+ *
+ * @deprecated use `git_object_id_from_file`
+ *
+ * @param[out] oid oid structure the result is written into.
+ * @param path file to read and determine object id for
+ * @param object_type of the data to hash
+ * @return 0 or an error code
+ */
+GIT_EXTERN(int) git_odb_hashfile(
+	git_oid *oid,
+	const char *path,
+	git_object_t object_type);
 
 /**@}*/
 
@@ -747,6 +990,17 @@ GIT_EXTERN(int) git_tag_create_frombuffer(
 	int force);
 
 /**@}*/
+
+/** @name Deprecated Repository Constants
+ *
+ * These enumeration values are retained for backward compatibility.
+ */
+
+/**
+ * @deprecated This option is deprecated; it is now implied when
+ * a separate working directory is specified to `git_repository_init`.
+ */
+#define GIT_REPOSITORY_INIT_NO_DOTGIT_DIR 0
 
 /** @name Deprecated Revspec Constants
  *
@@ -886,14 +1140,12 @@ typedef git_trace_cb git_trace_callback;
  */
 /**@{*/
 
-#ifndef GIT_EXPERIMENTAL_SHA256
 /** Deprecated OID "raw size" definition */
-# define GIT_OID_RAWSZ    GIT_OID_SHA1_SIZE
+#define GIT_OID_RAWSZ    GIT_OID_SHA1_SIZE
 /** Deprecated OID "hex size" definition */
-# define GIT_OID_HEXSZ    GIT_OID_SHA1_HEXSIZE
+#define GIT_OID_HEXSZ    GIT_OID_SHA1_HEXSIZE
 /** Deprecated OID "hex zero" definition */
-# define GIT_OID_HEX_ZERO GIT_OID_SHA1_HEXZERO
-#endif
+#define GIT_OID_HEX_ZERO GIT_OID_SHA1_HEXZERO
 
 GIT_EXTERN(int) git_oid_iszero(const git_oid *id);
 
