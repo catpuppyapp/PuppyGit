@@ -10,7 +10,7 @@ extern "C"
 #endif
 
     /** int git_indexer_new(git_indexer **out, const char *path, unsigned int mode, git_odb *odb, git_indexer_options *opts); */
-    JNIEXPORT jint JNICALL J_MAKE_METHOD(Indexer_jniNew)(JNIEnv *env, jclass obj, jobject out, jstring path, jint mode, jlong odbPtr, jlong optsPtr);
+    JNIEXPORT jint JNICALL J_MAKE_METHOD(Indexer_jniNew)(JNIEnv *env, jclass obj, jobject out, jstring path, jlong optsPtr);
 
     /** int git_indexer_append(git_indexer *idx, const void *data, size_t size, git_indexer_progress *stats); */
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Indexer_jniAppend)(JNIEnv *env, jclass obj, jlong idxPtr, jbyteArray data, jint size, jlong statsPtr);

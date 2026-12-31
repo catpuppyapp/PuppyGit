@@ -24,7 +24,7 @@ public class Indexer extends CAutoReleasable {
      * int git_indexer_new(git_indexer **out, const char *path, unsigned int mode, git_odb *odb,
      * git_indexer_options *opts);
      */
-    static native int jniNew(AtomicLong out, String path, int mode, long odb, long opts);
+    static native int jniNew(AtomicLong out, String path, long opts);
 
     static native void jniOptionsFree(long optsPtr);
 

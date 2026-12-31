@@ -89,17 +89,19 @@ int j_git_checkout_notify_cb(git_checkout_notify_t why, const char *path, const 
     return r;
 }
 
-void j_git_checkout_progress_cb(const char *path, size_t completed_steps, size_t total_steps, void *payload)
+int j_git_checkout_progress_cb(const char *path, size_t completed_steps, size_t total_steps, void *payload)
 {
     assert(payload && "j_git_checkout_progress_cb must be called with payload");
     j_cb_payload *j_payload = (j_cb_payload *)payload;
     JNIEnv *env = getEnv();
     jstring jPath = (*env)->NewStringUTF(env, path);
-    (*env)->CallVoidMethod(env, j_payload->callback, j_payload->mid, jPath, completed_steps, total_steps);
+    int ret = (*env)->CallIntMethod(env, j_payload->callback, j_payload->mid, jPath, completed_steps, total_steps);
     if (jPath)
     {
         (*env)->DeleteLocalRef(env, jPath);
     }
+
+    return ret;
 }
 
 void j_git_checkout_perfdata_cb(const git_checkout_perfdata *perfdata, void *payload)

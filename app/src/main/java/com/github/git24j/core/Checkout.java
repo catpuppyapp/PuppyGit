@@ -347,7 +347,7 @@ public class Checkout {
 
     @FunctionalInterface
     public interface ProgressCb {
-        void accept(@CheckForNull String path, int completedSteps, int totalSteps);
+        int accept(@CheckForNull String path, int completedSteps, int totalSteps);
     }
 
     @FunctionalInterface

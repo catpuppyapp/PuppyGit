@@ -16,11 +16,11 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Indexer_jniOptionsInit)(JNIEnv *env, jclass
 }
 
 /** int git_indexer_new(git_indexer **out, const char *path, unsigned int mode, git_odb *odb, git_indexer_options *opts); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Indexer_jniNew)(JNIEnv *env, jclass obj, jobject out, jstring path, jint mode, jlong odbPtr, jlong optsPtr)
+JNIEXPORT jint JNICALL J_MAKE_METHOD(Indexer_jniNew)(JNIEnv *env, jclass obj, jobject out, jstring path, jlong optsPtr)
 {
     git_indexer *c_out;
     char *c_path = j_copy_of_jstring(env, path, true);
-    int r = git_indexer_new(&c_out, c_path, mode, (git_odb *)odbPtr, (git_indexer_options *)optsPtr);
+    int r = git_indexer_new(&c_out, c_path, (git_indexer_options *)optsPtr);
     (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
     /* git_indexer_free(c_out); */
     free(c_path);
