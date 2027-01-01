@@ -63,9 +63,6 @@ object Cons {
     val dateTimeFormatter_yyyyMMdd:DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd")
     val dateTimeFormatter_yyyyMMddHHmm:DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMddHHmm")
 
-    const val git_AllZeroOidStr = "0000000000000000000000000000000000000000"  //40个0
-    val git_AllZeroOid: Oid = Oid.of(git_AllZeroOidStr)  //40个0
-
     // special commit hash, 'LOCAL' and 'INDEX' reserved by PuppyGit , 'HEAD' reserved by Git, don't name your branch/tag to these
     const val ppgitReservedHashPrefix = "PPGIT_RESERVED_HASH:"
     const val git_LocalWorktreeCommitHash = "${ppgitReservedHashPrefix}LOCAL"  //represent `worktree`
@@ -256,13 +253,19 @@ object Cons {
     // push后显示的提交号是8位，但有的仍然是7位，
     // 可能有某种检测机制决定短提交显示几位（例如：如果提交历史超过一定数量，则增加短提交位数，我没考证过）
     val gitShortCommitHashRange = IntRange(start=0, endInclusive=7)
-    const val maxGitSha1HashStrLength = 40
+    const val maxGitShaHashStrLength = 64  // sha256，32个字节，换算成hex，一个字节两个hex字符，所以是64
     // [7,40] 位，16进制字符，小写字母，当然，小于7位也可能是hash，但小于7位根本没必要截断显示，所以这里不判断是否小于7位
     //主要用来在截断hash时判断一个字符串是否是hash，若是则截断，若不是（例如origin/main），则不截断
     //String.toRegex()会调用Regex()，然后调用Pattern.compile()生成Pattern实例，而Pattern实例是线程安全的，所以，toRegex()生成的对象也是线程安全的
-    val gitSha1HashRegex = "^[0-9a-f]{${gitShortCommitHashRange.endInclusive},$maxGitSha1HashStrLength}$".toRegex();
-    //这个也是hash regex，但限制长度为 [1,40]
-    val gitSha1HashMinLen1Regex = "^[0-9a-f]{1,$maxGitSha1HashStrLength}$".toRegex();
+    val gitHashRegex = "^[0-9a-f]{${gitShortCommitHashRange.endInclusive},$maxGitShaHashStrLength}$".toRegex();
+    //这个也是hash regex，但限制长度为 [1,maxGitShaHashStrLength]
+    val gitHashMinLen1Regex = "^[0-9a-f]{1,$maxGitShaHashStrLength}$".toRegex();
+
+    const val git_AllZeroSha1OidStr = "0000000000000000000000000000000000000000"  //40个0
+    val git_AllZeroSha1Oid: Oid = Oid.of(git_AllZeroSha1OidStr)
+    const val git_AllZeroSha256OidStr = "0000000000000000000000000000000000000000000000000000000000000000"  //64个0
+    val git_AllZeroSha256Oid: Oid = Oid.of(git_AllZeroSha256OidStr)
+
 
     const val gitWellKnownSshUserName = "git"
     //git 相关变量结束

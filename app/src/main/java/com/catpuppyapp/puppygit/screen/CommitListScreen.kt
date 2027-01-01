@@ -438,7 +438,7 @@ fun CommitListScreen(
     val nextCommitOid = mutableCustomStateOf<Oid>(
         keyTag = stateKeyTag,
         keyName = "nextCommitOid",
-        initValue = Cons.git_AllZeroOid
+        initValue = Cons.git_AllZeroSha256Oid
     )
 
     /*
@@ -447,7 +447,7 @@ fun CommitListScreen(
     val headOidOfThisScreen = mutableCustomStateOf<Oid>(
         keyTag = stateKeyTag,
         keyName = "headOidOfThisScreen",
-        initValue = Cons.git_AllZeroOid
+        initValue = Cons.git_AllZeroSha256Oid
     )
 
 
@@ -714,7 +714,7 @@ fun CommitListScreen(
                         // revwalk必须与创建它的仓库一起使用，否则会报错，报什么"signed...prefix -..."之类的错误
                         repositoryForRevWalk.value = repo
                         revwalk.value = newRevwalk
-                        nextCommitOid.value = newRevwalk.next() ?: Cons.git_AllZeroOid
+                        nextCommitOid.value = newRevwalk.next() ?: Cons.git_AllZeroSha256Oid
 
 //                    println("oldRepoInstance == repositoryForRevWalk.value:${oldRepoInstance == repositoryForRevWalk.value}")  // expect:false, output:false
                         // release memory
@@ -743,7 +743,7 @@ fun CommitListScreen(
                         )
 
                         //update state
-                        nextCommitOid.value = revwalk.value!!.next() ?: Cons.git_AllZeroOid
+                        nextCommitOid.value = revwalk.value!!.next() ?: Cons.git_AllZeroSha256Oid
                         hasMore.value = !nextCommitOid.value.isNullOrEmptyOrZero
                         loadMoreText.value = if (hasMore.value) activityContext.getString(R.string.load_more) else activityContext.getString(R.string.end_of_the_list)
 
@@ -2156,7 +2156,7 @@ fun CommitListScreen(
                                     repoId = curRepo.value.id,
                                     commit1 = curCommit.value.oidStr,
                                     commit2 = Cons.git_LocalWorktreeCommitHash,
-                                    commitForQueryParents = Cons.git_AllZeroOidStr,
+                                    commitForQueryParents = Cons.git_AllZeroSha256OidStr,
                                 )
                             }
                         }
@@ -2169,7 +2169,7 @@ fun CommitListScreen(
                                     repoId = curRepo.value.id,
                                     commit1 = curCommit.value.oidStr,
                                     commit2 = Cons.git_HeadCommitHash,
-                                    commitForQueryParents = Cons.git_AllZeroOidStr,
+                                    commitForQueryParents = Cons.git_AllZeroSha256OidStr,
                                 )
 
                                 // 解析HEAD为提交hash，再跳转到t2t页面

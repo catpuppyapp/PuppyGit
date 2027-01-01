@@ -449,6 +449,10 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniMergeheadForeach)(JNIEnv *env
     return r;
 }
 
+JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniRepoOidType)(JNIEnv *env, jclass obj)
+{
+    return (jint)git_repository_oid_type(obj);
+}
 /** int git_repository_hashfile(git_oid *out, git_repository *repo, const char *path, git_object_t type, const char *as_path); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniHashfile)(JNIEnv *env, jclass obj, jobject oid, jlong repoPtr, jstring path, jint type, jstring asPath)
 {

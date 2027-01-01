@@ -173,7 +173,7 @@ fun FileHistoryScreen(
     val nextCommitOid = mutableCustomStateOf<Oid>(
         keyTag = stateKeyTag,
         keyName = "nextCommitOid",
-        initValue = Cons.git_AllZeroOid
+        initValue = Cons.git_AllZeroSha256Oid
     )
 
     /*
@@ -182,7 +182,7 @@ fun FileHistoryScreen(
     val headOidOfThisScreen = mutableCustomStateOf<Oid>(
         keyTag = stateKeyTag,
         keyName = "headOidOfThisScreen",
-        initValue = Cons.git_AllZeroOid
+        initValue = Cons.git_AllZeroSha256Oid
     )
 
     //这个页面的滚动状态不用记住，每次点开重置也无所谓
@@ -356,7 +356,7 @@ fun FileHistoryScreen(
                         // revwalk必须与创建它的仓库一起使用，否则会报错，报什么"signed...prefix -..."之类的错误
                         repositoryForRevWalk.value = repo
                         revwalk.value = newRevwalk
-                        nextCommitOid.value = newRevwalk.next() ?: Cons.git_AllZeroOid
+                        nextCommitOid.value = newRevwalk.next() ?: Cons.git_AllZeroSha256Oid
 
 //                    println("oldRepoInstance == repositoryForRevWalk.value:${oldRepoInstance == repositoryForRevWalk.value}")  // expect:false, output:false
                         // release memory
@@ -387,7 +387,7 @@ fun FileHistoryScreen(
 
                         //update state
                         lastVersionEntryOid.value = retLastVersionEntryOid
-                        nextCommitOid.value = retNextCommitOid ?: Cons.git_AllZeroOid
+                        nextCommitOid.value = retNextCommitOid ?: Cons.git_AllZeroSha256Oid
 //                        nextCommitOid.value = revwalk.value!!.next() ?: Cons.allZeroOid
 
                         hasMore.value = !nextCommitOid.value.isNullOrEmptyOrZero

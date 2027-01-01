@@ -10,21 +10,56 @@ import java.util.Locale;
  * An Oid is a 20 bytes array (each byte coded 32bit), or a 40 hex characters string (16 bit coded)
  */
 public class Oid {
-    public static final int RAWSZ = 20;
+    // ligbit2 oid.h type struct git_oid_t
+    public enum OidT implements IBitEnum {
+        SHA1(1),
+        SHA256(2)
+        ;
+        private final int _bit;
+
+        OidT(int bit) {
+            _bit = bit;
+        }
+
+        @Override
+        public int getBit() {
+            return _bit;
+        }
+
+        public static OidT valueOf(int value) {
+            if(value == SHA1._bit) {
+                return SHA1;
+            }
+
+            return SHA256;
+        }
+    }
+
     private static final char[] HEX_ARRAY = "0123456789abcdef".toCharArray();
-    private static final String ZERO_HEX = "0000000000000000000000000000000000000000";
-    private static final byte[] ZERO_SHA = new byte[]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};  //len is 20
+
+    public static final int RAWSZSHA1 = 20;
+    public static final int RAWSZSHA256 = 32;
+    private static final byte[] ZERO_SHA1 = new byte[]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};  //len is 20
+    private static final byte[] ZERO_SHA256 = new byte[]{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};  //len is 32
 
     /** in case of short sha, only up to {@code eSize} bytes are effective */
-    private byte[] id = new byte[RAWSZ];
+    private byte[] id = new byte[RAWSZSHA256];
+
+    public OidT type;
+
+    static OidT detectType(byte[] bytes) {
+        return bytes.length == RAWSZSHA1 ? OidT.SHA1 : OidT.SHA256;
+    }
 
     Oid() {}
 
-    Oid(byte[] bytes) {
-        if (bytes.length != RAWSZ) {
-            throw new IllegalArgumentException("Invalid Oid data, length must be 20");
+    Oid(byte[] bytes, OidT type) {
+        if (bytes.length != RAWSZSHA1 && bytes.length != RAWSZSHA256) {
+            throw new IllegalArgumentException("Invalid Oid data, length must be 20 for sha1 or 32 for sha256");
         }
-        id = bytes;
+
+        this.type = type;
+        this.id = bytes;
     }
 
     @CheckForNull
@@ -32,17 +67,18 @@ public class Oid {
         if (bytes == null) {
             return null;
         }
-        return new Oid(bytes);
+
+        return new Oid(bytes, Oid.detectType(bytes));
     }
 
     public static Oid of(@Nonnull byte[] bytes) {
-        return new Oid(bytes);
+        return new Oid(bytes, Oid.detectType(bytes));
     }
 
     public static Oid of(@Nonnull String hexSha) {
         // kotlin default `String.lowercase()` use `Local.ROOT`, maybe more compatible and less err? idk, just use it
         byte[] bytes = hexStringToByteArray(hexSha.toLowerCase(Locale.ROOT));
-        return new Oid(bytes);
+        return new Oid(bytes, Oid.detectType(bytes));
     }
 
     private static String bytesToHex(byte[] bytes, int len) {
@@ -83,7 +119,7 @@ public class Oid {
     }
 
     public boolean isZero() {
-        return Arrays.equals(id, ZERO_SHA);
+        return Arrays.equals(id, type == OidT.SHA1 ? ZERO_SHA1 : ZERO_SHA256);
     }
 
     public boolean isNullOrEmptyOrZero() {

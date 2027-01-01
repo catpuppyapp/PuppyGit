@@ -120,7 +120,10 @@ object Libgit2Helper {
          * 即使返回真也不一定是有效commit，只是格式可能正确罢了，但如果返回假，一定不是有效commit
          */
         fun mayGoodCommitHash(c:String):Boolean {
-            return c.isNotBlank() && c != Cons.git_AllZeroOidStr && Cons.gitSha1HashMinLen1Regex.matches(c)
+            return c.isNotBlank() &&
+                    c != Cons.git_AllZeroSha1OidStr &&
+                    c != Cons.git_AllZeroSha256OidStr &&
+                    Cons.gitHashMinLen1Regex.matches(c);
         }
     }
 
@@ -1641,9 +1644,17 @@ object Libgit2Helper {
         diffItem.newFileOid = newFile.id.toString()
 
         //判断文件实际的修改类型
-        if(diffItem.oldFileOid == Cons.git_AllZeroOidStr && diffItem.newFileOid != Cons.git_AllZeroOidStr) {
+        if((diffItem.oldFileOid == Cons.git_AllZeroSha1OidStr &&
+            diffItem.newFileOid != Cons.git_AllZeroSha1OidStr) ||
+            (diffItem.oldFileOid == Cons.git_AllZeroSha256OidStr &&
+            diffItem.newFileOid != Cons.git_AllZeroSha256OidStr)
+        ) {
             diffItem.changeType = Cons.gitStatusNew
-        } else if(diffItem.oldFileOid != Cons.git_AllZeroOidStr && diffItem.newFileOid == Cons.git_AllZeroOidStr) {
+        } else if((diffItem.oldFileOid != Cons.git_AllZeroSha1OidStr &&
+            diffItem.newFileOid == Cons.git_AllZeroSha1OidStr) ||
+            (diffItem.oldFileOid != Cons.git_AllZeroSha256OidStr &&
+            diffItem.newFileOid == Cons.git_AllZeroSha256OidStr)
+            ) {
             diffItem.changeType = Cons.gitStatusDeleted
         } else {
             diffItem.changeType = Cons.gitStatusModified
@@ -5376,14 +5387,14 @@ object Libgit2Helper {
 
     fun getAllTags(repoId: String, repo: Repository, settings: AppSettings): List<TagDto> {
         val timeOffsetInMins = readTimeZoneOffsetInMinutesFromSettingsOrDefaultNullable(settings, null)
-
+        val zeroOid = if(repo.oidType() == Oid.OidT.SHA1) Cons.git_AllZeroSha1Oid else Cons.git_AllZeroSha256Oid;
         val tags = mutableListOf<TagDto>()
         Tag.foreach(repo) { name, oidStr ->
             val oid = try {
                 Oid.of(oidStr)
             }catch (e: Exception) {
                 MyLog.e(TAG, "tag pointed an invalid oid: $oidStr")
-                Cons.git_AllZeroOid
+                zeroOid
             }
 
             val tagDto = try {
@@ -7150,7 +7161,7 @@ object Libgit2Helper {
     }
 
     fun maybeIsHash(str:String):Boolean {
-        return Cons.gitSha1HashRegex.matches(str)
+        return Cons.gitHashRegex.matches(str)
     }
 
     fun getLeftToRightDiffCommitsText(left:String, right:String, swap:Boolean):String {
@@ -7640,7 +7651,7 @@ object Libgit2Helper {
     fun getSimpleCommitDto(repo:Repository, commitHashOrRef:String, repoId: String, settings: AppSettings): Ret<CommitDto?> {
         return try {
             //处理假hash： 全0 和 worktree 和 index
-            val commitDto = if(commitHashOrRef.let { it == Cons.git_AllZeroOidStr || it == Cons.git_LocalWorktreeCommitHash || it == Cons.git_IndexCommitHash }) {
+            val commitDto = if(commitHashOrRef.let { it == Cons.git_AllZeroSha1OidStr || it == Cons.git_AllZeroSha256OidStr || it == Cons.git_LocalWorktreeCommitHash || it == Cons.git_IndexCommitHash }) {
                 CommitDto(oidStr = commitHashOrRef, shortOidStr = commitHashOrRef)
             }else {
                 val ret = Libgit2Helper.resolveCommitByHashOrRef(repo, commitHashOrRef)

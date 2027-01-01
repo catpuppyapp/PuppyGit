@@ -178,7 +178,7 @@ fun DiffCommitsDialog(
             repoId = repoId,
             commit1 = commit1,
             commit2 = commit2,
-            commitForQueryParents = Cons.git_AllZeroOidStr,
+            commitForQueryParents = Cons.git_AllZeroSha256OidStr,
         )
 
     }

@@ -89,7 +89,7 @@ fun ShortCommitInfo(title:String, name:String, commitDto:CommitDto, msgMaxLines:
     Row { Text(stringResource(R.string.name)+": "+name) }
 
 
-    if(commitDto.oidStr.let { it != Cons.git_AllZeroOidStr && it != Cons.git_LocalWorktreeCommitHash && it != Cons.git_IndexCommitHash }) {
+    if(commitDto.oidStr.let { it != Cons.git_AllZeroSha1OidStr && it != Cons.git_AllZeroSha256OidStr && it != Cons.git_LocalWorktreeCommitHash && it != Cons.git_IndexCommitHash }) {
         RepoInfoDialogItemSpacer()
         Row { Text(stringResource(R.string.hash)+": "+commitDto.oidStr) }
         RepoInfoDialogItemSpacer()

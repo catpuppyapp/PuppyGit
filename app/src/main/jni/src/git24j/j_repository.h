@@ -110,6 +110,7 @@ extern "C"
 
     /** int git_repository_hashfile(git_oid *out, git_repository *repo, const char *path, git_object_t type, const char *as_path); */
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniHashfile)(JNIEnv *env, jclass obj, jobject oid, jlong repoPtr, jstring path, jint type, jstring asPath);
+    JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniRepoOidType)(JNIEnv *env, jclass obj);
 
     /** int git_repository_set_head(git_repository *repo, const char *refname); */
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniSetHead)(JNIEnv *env, jclass obj, jlong repoPtr, jstring refName);

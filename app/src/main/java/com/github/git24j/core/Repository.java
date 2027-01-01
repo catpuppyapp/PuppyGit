@@ -30,6 +30,7 @@ public class Repository extends CAutoCloseable {
     static native String jniGetNamespace(long repoPtr);
 
     static native int jniHashfile(Oid oid, long repoPtr, String path, int type, String asPath);
+    static native int jniRepoOidType();
 
     static native int jniHead(AtomicLong gitRef, long repoPtr);
 
@@ -234,6 +235,10 @@ public class Repository extends CAutoCloseable {
     @Nonnull
     public String getPath() {
         return jniPath(getRawPointer());
+    }
+
+    public Oid.OidT oidType() {
+        return Oid.OidT.valueOf(jniRepoOidType());
     }
 
     /**

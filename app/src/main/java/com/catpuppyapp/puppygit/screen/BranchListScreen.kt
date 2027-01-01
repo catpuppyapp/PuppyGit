@@ -1806,7 +1806,7 @@ fun BranchListScreen(
                                             repoId = curRepo.value.id,
                                             commit1 = commit1,
                                             commit2 = commit2,
-                                            commitForQueryParents = Cons.git_AllZeroOidStr,
+                                            commitForQueryParents = Cons.git_AllZeroSha256OidStr,
                                         )
                                     }
 
