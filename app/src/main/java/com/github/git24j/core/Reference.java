@@ -595,7 +595,7 @@ public class Reference extends CAutoReleasable {
      */
     @CheckForNull
     public Oid targetPeel() {
-        return Oid.ofNullable(jniTargetPeel(this.getRawPointer()));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniTargetPeel(this.getRawPointer()));
     }
 
     /**
@@ -837,7 +837,7 @@ public class Reference extends CAutoReleasable {
      */
     @CheckForNull
     public Oid target() {
-        return Oid.ofNullable(jniTarget(getRawPointer()));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniTarget(getRawPointer()));
     }
 
     /** @return target of this reference. */

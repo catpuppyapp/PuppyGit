@@ -271,7 +271,7 @@ public class Tag extends GitObject {
      */
     @CheckForNull
     public Oid targetId() {
-        return Oid.ofNullable(jniTargetId(getRawPointer()));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniTargetId(getRawPointer()));
     }
 
     /**

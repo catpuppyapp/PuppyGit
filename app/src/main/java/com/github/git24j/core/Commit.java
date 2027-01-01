@@ -478,7 +478,7 @@ public class Commit extends GitObject {
      */
     @CheckForNull
     public Oid treeId() {
-        return Oid.ofNullable(jniTreeId(getRawPointer()));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniTreeId(getRawPointer()));
     }
 
     /**
@@ -517,7 +517,7 @@ public class Commit extends GitObject {
      */
     @CheckForNull
     public Oid parentId(int n) {
-        return Oid.ofNullable(jniParentId(getRawPointer(), n));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniParentId(getRawPointer(), n));
     }
 
     /**

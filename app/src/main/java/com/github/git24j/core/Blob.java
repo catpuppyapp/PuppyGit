@@ -167,7 +167,7 @@ public class Blob extends GitObject {
     @CheckForNull
     @Override
     public Oid id() {
-        return Oid.ofNullable(jniId(getRawPointer()));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniId(getRawPointer()));
     }
 
     /** Get the repository that contains the blob. */

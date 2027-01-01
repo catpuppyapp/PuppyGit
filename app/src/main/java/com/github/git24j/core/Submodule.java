@@ -460,7 +460,7 @@ public class Submodule extends CAutoReleasable {
      */
     @CheckForNull
     public Oid headId() {
-        return Oid.ofNullable(jniHeadId(getRawPointer()));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniHeadId(getRawPointer()));
     }
 
     /**
@@ -502,7 +502,7 @@ public class Submodule extends CAutoReleasable {
      */
     @CheckForNull
     public Oid indexId() {
-        return Oid.ofNullable(jniIndexId(getRawPointer()));
+        return Oid.ofNullableBytesAndCorrectlyLen(jniIndexId(getRawPointer()));
     }
 
     /**

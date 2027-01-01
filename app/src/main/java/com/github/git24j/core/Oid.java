@@ -62,13 +62,15 @@ public class Oid {
         this.id = bytes;
     }
 
+    // must call this with correctly len of bytes,
+    // e.g. sha1, bytes.len should be 20, if bytes is sha256 oid, then the len should be 64
     @CheckForNull
-    public static Oid ofNullable(@Nullable byte[] bytes) {
+    public static Oid ofNullableBytesAndCorrectlyLen(@Nullable byte[] bytes) {
         if (bytes == null) {
             return null;
         }
 
-        return new Oid(bytes, Oid.detectType(bytes));
+        return new Oid(bytes, detectType(bytes));
     }
 
     public static Oid of(@Nonnull byte[] bytes) {
