@@ -24,16 +24,16 @@ public class Odb extends CAutoReleasable {
      * int git_odb_backend_loose(git_odb_backend **out, const char *objects_dir, int
      * compression_level, int do_fsync, unsigned int dir_mode, unsigned int file_mode);
      */
-    static native int jniBackendLoose(
-            AtomicLong out,
-            String objectsDir,
-            int compressionLevel,
-            int doFsync,
-            int dirMode,
-            int fileMode);
+//    static native int jniBackendLoose(
+//            AtomicLong out,
+//            String objectsDir,
+//            int compressionLevel,
+//            int doFsync,
+//            int dirMode,
+//            int fileMode);
 
     /** int git_odb_backend_one_pack(git_odb_backend **out, const char *index_file); */
-    static native int jniBackendOnePack(AtomicLong out, String objectsDir);
+//    static native int jniBackendOnePack(AtomicLong out, String objectsDir);
 
     /** int git_odb_exists(git_odb *db, const git_oid *id); */
     static native int jniExists(long db, Oid id);
@@ -241,24 +241,24 @@ public class Odb extends CAutoReleasable {
      * @param fileMode permissions to use creating a file or 0 for defaults
      * @throws GitException git errors
      */
-    @Nonnull
-    public static OdbBackend backendLoose(
-            @Nonnull String objectsDir,
-            int compressionLevel,
-            boolean doFsync,
-            int dirMode,
-            int fileMode) {
-        OdbBackend out = new OdbBackend(false, 0);
-        Error.throwIfNeeded(
-                jniBackendLoose(
-                        out._rawPtr,
-                        objectsDir.toString(),
-                        compressionLevel,
-                        doFsync ? 1 : 0,
-                        dirMode,
-                        fileMode));
-        return out;
-    }
+//    @Nonnull
+//    public static OdbBackend backendLoose(
+//            @Nonnull String objectsDir,
+//            int compressionLevel,
+//            boolean doFsync,
+//            int dirMode,
+//            int fileMode) {
+//        OdbBackend out = new OdbBackend(false, 0);
+//        Error.throwIfNeeded(
+//                jniBackendLoose(
+//                        out._rawPtr,
+//                        objectsDir.toString(),
+//                        compressionLevel,
+//                        doFsync ? 1 : 0,
+//                        dirMode,
+//                        fileMode));
+//        return out;
+//    }
 
     /**
      * Create a backend out of a single packfile
@@ -269,12 +269,12 @@ public class Odb extends CAutoReleasable {
      * @param indexFile path to the packfile's .idx file
      * @throws GitException git errors
      */
-    @Nonnull
-    public static OdbBackend backendOnePack(@Nonnull String indexFile) {
-        OdbBackend out = new OdbBackend(false, 0);
-        Error.throwIfNeeded(jniBackendOnePack(out._rawPtr, indexFile));
-        return out;
-    }
+//    @Nonnull
+//    public static OdbBackend backendOnePack(@Nonnull String indexFile) {
+//        OdbBackend out = new OdbBackend(false, 0);
+//        Error.throwIfNeeded(jniBackendOnePack(out._rawPtr, indexFile));
+//        return out;
+//    }
 
     /**
      * Add an on-disk alternate to an existing Object DB.

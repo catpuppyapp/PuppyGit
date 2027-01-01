@@ -57,32 +57,32 @@ public class Indexer extends CAutoReleasable {
         super(isWeak, rawPtr);
     }
 
-    /**
-     * Create a new indexer instance
-     *
-     * @return the indexer instance
-     * @param path to the directory where the packfile should be stored
-     * @param mode permissions to use creating packfile or 0 for defaults
-     * @param odb object database from which to read base objects when fixing thin packs. Pass NULL
-     *     if no thin pack is expected (an error will be returned if there are bases missing)
-     * @param opts Optional structure containing additional options. See `git_indexer_options`
-     *     above.
-     * @throws GitException git2 exception
-     */
-    @Nonnull
-    public static Indexer create(
-            @Nonnull String path, int mode, @Nonnull Odb odb, @Nullable Options opts) {
-        Indexer out = new Indexer(false, 0);
-        int e =
-                jniNew(
-                        out._rawPtr,
-                        path,
-                        mode,
-                        odb.getRawPointer(),
-                        opts == null ? 0 : opts.getRawPointer());
-        Error.throwIfNeeded(e);
-        return out;
-    }
+//    /**
+//     * Create a new indexer instance
+//     *
+//     * @return the indexer instance
+//     * @param path to the directory where the packfile should be stored
+//     * @param mode permissions to use creating packfile or 0 for defaults
+//     * @param odb object database from which to read base objects when fixing thin packs. Pass NULL
+//     *     if no thin pack is expected (an error will be returned if there are bases missing)
+//     * @param opts Optional structure containing additional options. See `git_indexer_options`
+//     *     above.
+//     * @throws GitException git2 exception
+//     */
+//    @Nonnull
+//    public static Indexer create(
+//            @Nonnull String path, int mode, @Nonnull Odb odb, @Nullable Options opts) {
+//        Indexer out = new Indexer(false, 0);
+//        int e =
+//                jniNew(
+//                        out._rawPtr,
+//                        path,
+//                        mode,
+//                        odb.getRawPointer(),
+//                        opts == null ? 0 : opts.getRawPointer());
+//        Error.throwIfNeeded(e);
+//        return out;
+//    }
 
     @Override
     protected void freeOnce(long cPtr) {

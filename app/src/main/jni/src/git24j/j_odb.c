@@ -377,37 +377,37 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniGetBackend)(JNIEnv *env, jclass obj,
 }
 
 /** int git_odb_backend_pack(git_odb_backend **out, const char *objects_dir); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniBackendPack)(JNIEnv *env, jclass obj, jobject out, jstring objects_dir)
-{
-    git_odb_backend *c_out = 0;
-    char *c_objects_dir = j_copy_of_jstring(env, objects_dir, true);
-    int r = git_odb_backend_pack(&c_out, c_objects_dir);
-    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
-    /* git_odb_backend_free(c_out); */
-    free(c_objects_dir);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniBackendPack)(JNIEnv *env, jclass obj, jobject out, jstring objects_dir)
+//{
+//    git_odb_backend *c_out = 0;
+//    char *c_objects_dir = j_copy_of_jstring(env, objects_dir, true);
+//    int r = git_odb_backend_pack(&c_out, c_objects_dir);
+//    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
+//    /* git_odb_backend_free(c_out); */
+//    free(c_objects_dir);
+//    return r;
+//}
 
 /** int git_odb_backend_loose(git_odb_backend **out, const char *objects_dir, int compression_level, int do_fsync, unsigned int dir_mode, unsigned int file_mode); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniBackendLoose)(JNIEnv *env, jclass obj, jobject out, jstring objects_dir, jint compression_level, jint do_fsync, jint dirMode, jint fileMode)
-{
-    git_odb_backend *c_out = 0;
-    char *c_objects_dir = j_copy_of_jstring(env, objects_dir, true);
-    int r = git_odb_backend_loose(&c_out, c_objects_dir, compression_level, do_fsync, dirMode, fileMode);
-    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
-    /* git_odb_backend_free(c_out); */
-    free(c_objects_dir);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniBackendLoose)(JNIEnv *env, jclass obj, jobject out, jstring objects_dir, jint compression_level, jint do_fsync, jint dirMode, jint fileMode)
+//{
+//    git_odb_backend *c_out = 0;
+//    char *c_objects_dir = j_copy_of_jstring(env, objects_dir, true);
+//    int r = git_odb_backend_loose(&c_out, c_objects_dir, compression_level, do_fsync, dirMode, fileMode);
+//    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
+//    /* git_odb_backend_free(c_out); */
+//    free(c_objects_dir);
+//    return r;
+//}
 
 /** int git_odb_backend_one_pack(git_odb_backend **out, const char *index_file); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniBackendOnePack)(JNIEnv *env, jclass obj, jobject out, jstring index_file)
-{
-    git_odb_backend *c_out = 0;
-    char *c_index_file = j_copy_of_jstring(env, index_file, true);
-    int r = git_odb_backend_one_pack(&c_out, c_index_file);
-    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
-    /* git_odb_backend_free(c_out); */
-    free(c_index_file);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniBackendOnePack)(JNIEnv *env, jclass obj, jobject out, jstring index_file)
+//{
+//    git_odb_backend *c_out = 0;
+//    char *c_index_file = j_copy_of_jstring(env, index_file, true);
+//    int r = git_odb_backend_one_pack(&c_out, c_index_file);
+//    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
+//    /* git_odb_backend_free(c_out); */
+//    free(c_index_file);
+//    return r;
+//}
