@@ -1,1 +1,2 @@
 - update translations
+- supports sha256 repo (thx libgit2!)

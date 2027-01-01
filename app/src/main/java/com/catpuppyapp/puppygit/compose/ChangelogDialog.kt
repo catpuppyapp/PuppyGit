@@ -17,7 +17,9 @@ private const val hahaNoteLink = "https://github.com/catpuppyapp/HahaNote-Releas
 
 private val changelog = """
 - update translations
+- supports sha256 repo (thx libgit2!)
 - 更新翻译
+- 支持sha256仓库 (thx libgit2!)
 """.trimIndent()
 
 

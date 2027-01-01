@@ -3,7 +3,9 @@
 ---
 1.1.6.2v139 - 20261227:
 - update translations
+- supports sha256 repo (thx libgit2!)
 - 更新翻译
+- 支持sha256仓库 (thx libgit2!)
 
 ---
 1.1.6.1v138 - 20261217:
