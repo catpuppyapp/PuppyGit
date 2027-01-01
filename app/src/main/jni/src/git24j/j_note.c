@@ -89,7 +89,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Note_jniRead)(JNIEnv *env, jclass obj, jobj
     git_note *c_out = 0;
     char *c_notes_ref = j_copy_of_jstring(env, notes_ref, true);
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     int r = git_note_read(&c_out, (git_repository *)repoPtr, c_notes_ref, &c_oid);
     (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
     /* git_note_free(c_out); */
@@ -102,7 +102,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Note_jniCommitRead)(JNIEnv *env, jclass obj
 {
     git_note *c_out = 0;
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     int r = git_note_commit_read(&c_out, (git_repository *)repoPtr, (git_commit *)notesCommitPtr, &c_oid);
     (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
     /* git_note_free(c_out); */
@@ -143,7 +143,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Note_jniCreate)(JNIEnv *env, jclass obj, jo
     git_oid c_out;
     char *c_notes_ref = j_copy_of_jstring(env, notes_ref, true);
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     char *c_note = j_copy_of_jstring(env, note, true);
     int r = git_note_create(&c_out, (git_repository *)repoPtr, c_notes_ref, (git_signature *)authorPtr, (git_signature *)committerPtr, &c_oid, c_note, force);
     j_git_oid_to_java(env, &c_out, out);
@@ -158,7 +158,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Note_jniCommitCreate)(JNIEnv *env, jclass o
     git_oid c_notes_commit_out;
     git_oid c_notes_blob_out;
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     char *c_note = j_copy_of_jstring(env, note, true);
     int r = git_note_commit_create(&c_notes_commit_out, &c_notes_blob_out, (git_repository *)repoPtr, (git_commit *)parentPtr, (git_signature *)authorPtr, (git_signature *)committerPtr, &c_oid, c_note, allow_note_overwrite);
     j_git_oid_to_java(env, &c_notes_commit_out, notes_commit_out);
@@ -172,7 +172,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Note_jniRemove)(JNIEnv *env, jclass obj, jl
 {
     char *c_notes_ref = j_copy_of_jstring(env, notes_ref, true);
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     int r = git_note_remove((git_repository *)repoPtr, c_notes_ref, (git_signature *)authorPtr, (git_signature *)committerPtr, &c_oid);
     free(c_notes_ref);
     return r;
@@ -183,7 +183,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Note_jniCommitRemove)(JNIEnv *env, jclass o
 {
     git_oid c_notes_commit_out;
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     int r = git_note_commit_remove(&c_notes_commit_out, (git_repository *)repoPtr, (git_commit *)notesCommitPtr, (git_signature *)authorPtr, (git_signature *)committerPtr, &c_oid);
     j_git_oid_to_java(env, &c_notes_commit_out, notes_commit_out);
     return r;

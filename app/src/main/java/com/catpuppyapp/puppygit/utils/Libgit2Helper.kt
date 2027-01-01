@@ -3948,7 +3948,7 @@ object Libgit2Helper {
 //                        }
                     // test code block end
 
-                    val (ahead, behind) = getAheadBehind(repo, Oid.of(upstream.localOid), Oid.of(upstream.remoteOid))
+                    val (ahead, behind) = getAheadBehind(repo, Oid.of(upstream.localOid, repo.oidType()), Oid.of(upstream.remoteOid, repo.oidType()))
                     bnat.ahead = ahead
                     bnat.behind = behind
                 }
@@ -4390,7 +4390,7 @@ object Libgit2Helper {
         //后面如果出错会返回这个dto
         val errReturnDto = CommitDto(oidStr = commitOidStr, shortOidStr = getShortOidStrByFull(commitOidStr))
 
-        val commitOid = runCatching { Oid.of(commitOidStr) }.getOrNull()
+        val commitOid = runCatching { Oid.of(commitOidStr, repo.oidType()) }.getOrNull()
         if(commitOid == null || commitOid.isNullOrEmptyOrZero) {
             return errReturnDto
         }
@@ -4419,7 +4419,7 @@ object Libgit2Helper {
         //后面如果出错会返回这个dto
         val errReturnDto = CommitDto(oidStr = commitOidStr, shortOidStr = getShortOidStrByFull(commitOidStr))
 
-        val commitOid = runCatching { Oid.of(commitOidStr) }.getOrNull()
+        val commitOid = runCatching { Oid.of(commitOidStr, repo.oidType()) }.getOrNull()
         if(commitOid == null || commitOid.isNullOrEmptyOrZero) {
             return errReturnDto
         }
@@ -5391,7 +5391,7 @@ object Libgit2Helper {
         val tags = mutableListOf<TagDto>()
         Tag.foreach(repo) { name, oidStr ->
             val oid = try {
-                Oid.of(oidStr)
+                Oid.of(oidStr, repo.oidType())
             }catch (e: Exception) {
                 MyLog.e(TAG, "tag pointed an invalid oid: $oidStr")
                 zeroOid

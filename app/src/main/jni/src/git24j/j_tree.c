@@ -49,7 +49,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Tree_jniLookup)(JNIEnv *env, jclass obj, jo
 {
     git_tree *c_out = 0;
     git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
+    j_git_oid_from_java(env, id, &c_id, repoPtr);
     int r = git_tree_lookup(&c_out, (git_repository *)repoPtr, &c_id);
     (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (long)c_out);
     /* git_tree_free(c_out); */
@@ -86,13 +86,13 @@ JNIEXPORT jlong JNICALL J_MAKE_METHOD(Tree_jniEntryByindex)(JNIEnv *env, jclass 
 }
 
 /** const git_tree_entry * git_tree_entry_byid(const git_tree *tree, const git_oid *id); */
-JNIEXPORT jlong JNICALL J_MAKE_METHOD(Tree_jniEntryByid)(JNIEnv *env, jclass obj, jlong treePtr, jobject id)
-{
-    git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
-    const git_tree_entry *r = git_tree_entry_byid((git_tree *)treePtr, &c_id);
-    return (jlong)r;
-}
+//JNIEXPORT jlong JNICALL J_MAKE_METHOD(Tree_jniEntryByid)(JNIEnv *env, jclass obj, jlong treePtr, jobject id)
+//{
+//    git_oid c_id;
+//    j_git_oid_from_java(env, id, &c_id, repoPtr);
+//    const git_tree_entry *r = git_tree_entry_byid((git_tree *)treePtr, &c_id);
+//    return (jlong)r;
+//}
 
 /** int git_tree_entry_bypath(git_tree_entry **out, const git_tree *root, const char *path); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Tree_jniEntryBypath)(JNIEnv *env, jclass obj, jobject out, jlong rootPtr, jstring path)
@@ -210,15 +210,15 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Tree_jniCreateUpdated)(JNIEnv *env, jclass 
 }
 
 /** create new git_tree_update object, return pointer as long, user must free the struct later. */
-JNIEXPORT jlong JNICALL J_MAKE_METHOD(Tree_jniUpdateNew)(JNIEnv *env, jclass obj, jint updateType, jobject oid, jint filemodeType, jstring path)
-{
-    git_tree_update *update = (git_tree_update *)malloc(sizeof(git_tree_update));
-    update->action = (git_tree_update_t)updateType;
-    update->filemode = (git_filemode_t)filemodeType;
-    j_git_oid_from_java(env, oid, &update->id);
-    update->path = j_copy_of_jstring(env, path, true);
-    return (jlong)update;
-}
+//JNIEXPORT jlong JNICALL J_MAKE_METHOD(Tree_jniUpdateNew)(JNIEnv *env, jclass obj, jint updateType, jobject oid, jint filemodeType, jstring path)
+//{
+//    git_tree_update *update = (git_tree_update *)malloc(sizeof(git_tree_update));
+//    update->action = (git_tree_update_t)updateType;
+//    update->filemode = (git_filemode_t)filemodeType;
+//    j_git_oid_from_java(env, oid, &update->id, repoPtr);
+//    update->path = j_copy_of_jstring(env, path, true);
+//    return (jlong)update;
+//}
 
 JNIEXPORT void JNICALL J_MAKE_METHOD(Tree_jniUpdateFree)(JNIEnv *env, jclass obj, jlong updatePtr)
 {
@@ -281,17 +281,17 @@ JNIEXPORT jlong JNICALL J_MAKE_METHOD(Tree_jniBuilderGet)(JNIEnv *env, jclass ob
 }
 
 /** int git_treebuilder_insert(const git_tree_entry **out, git_treebuilder *bld, const char *filename, const git_oid *id, git_filemode_t filemode); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Tree_jniBuilderInsert)(JNIEnv *env, jclass obj, jobject out, jlong bldPtr, jstring filename, jobject id, jint filemode)
-{
-    const git_tree_entry *c_out = 0;
-    char *c_filename = j_copy_of_jstring(env, filename, true);
-    git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
-    int r = git_treebuilder_insert(&c_out, (git_treebuilder *)bldPtr, c_filename, &c_id, filemode);
-    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (long)c_out);
-    free(c_filename);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Tree_jniBuilderInsert)(JNIEnv *env, jclass obj, jobject out, jlong bldPtr, jstring filename, jobject id, jint filemode)
+//{
+//    const git_tree_entry *c_out = 0;
+//    char *c_filename = j_copy_of_jstring(env, filename, true);
+//    git_oid c_id;
+//    j_git_oid_from_java(env, id, &c_id, repoPtr);
+//    int r = git_treebuilder_insert(&c_out, (git_treebuilder *)bldPtr, c_filename, &c_id, filemode);
+//    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (long)c_out);
+//    free(c_filename);
+//    return r;
+//}
 
 /** int git_treebuilder_remove(git_tree_builder *bld, const char *filename); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Tree_jniBuilderRemove)(JNIEnv *env, jclass obj, jlong bldPtr, jstring filename)

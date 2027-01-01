@@ -117,7 +117,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Reference_jniCreate)(JNIEnv *env, jclass ob
 {
     git_reference *c_out = 0;
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     char *c_name = j_copy_of_jstring(env, name, false);
     char *log_message = j_copy_of_jstring(env, logMessage, true);
     int e = git_reference_create(&c_out, (git_repository *)repoPtr, c_name, &c_oid, force, log_message);
@@ -133,12 +133,12 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Reference_jniCreateMatching)(JNIEnv *env, j
     char *c_name = j_copy_of_jstring(env, name, false);
     char *log_message = j_copy_of_jstring(env, logMessage, true);
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     git_oid *current_id = NULL;
     if (currentId != NULL)
     {
         current_id = (git_oid *)malloc(sizeof(git_oid));
-        j_git_oid_from_java(env, currentId, current_id);
+        j_git_oid_from_java(env, currentId, current_id, repoPtr);
     }
 
     // int e = git_reference_create_matching(&c_out, (git_repository *)repoPtr, c_name, &c_oid, force, &current_id, log_message);
@@ -204,11 +204,11 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Reference_jniSymbolicSetTarget)(JNIEnv *env
     return e;
 }
 /**int git_reference_set_target(git_reference **out, git_reference *ref, const git_oid *id, const char *log_message); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Reference_jniSetTarget)(JNIEnv *env, jclass obj, jobject outRef, jlong refPtr, jobject oid, jstring logMessage)
+JNIEXPORT jint JNICALL J_MAKE_METHOD(Reference_jniSetTarget)(JNIEnv *env, jclass obj, jobject outRef, jlong refPtr, jobject oid, jstring logMessage, jint oidType)
 {
     git_reference *c_out = 0;
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java_specify_oid_type(env, oid, &c_oid, oidType);
     char *log_message = j_copy_of_jstring(env, logMessage, true);
     int e = git_reference_set_target(&c_out, (git_reference *)refPtr, &c_oid, log_message);
     (*env)->CallVoidMethod(env, outRef, jniConstants->midAtomicLongSet, (jlong)c_out);

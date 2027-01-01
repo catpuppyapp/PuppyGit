@@ -62,70 +62,70 @@ JNIEXPORT void JNICALL J_MAKE_METHOD(Odb_jniFree)(JNIEnv *env, jclass obj, jlong
 }
 
 /** int git_odb_read(git_odb_object **out, git_odb *db, const git_oid *id); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniRead)(JNIEnv *env, jclass obj, jobject out, jlong dbPtr, jobject id)
-{
-    git_odb_object *c_out = 0;
-    git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
-    int r = git_odb_read(&c_out, (git_odb *)dbPtr, &c_id);
-    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
-    /* git_odb_object_free(c_out); */
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniRead)(JNIEnv *env, jclass obj, jobject out, jlong dbPtr, jobject id)
+//{
+//    git_odb_object *c_out = 0;
+//    git_oid c_id;
+//    j_git_oid_from_java(env, id, &c_id, repoPtr);
+//    int r = git_odb_read(&c_out, (git_odb *)dbPtr, &c_id);
+//    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
+//    /* git_odb_object_free(c_out); */
+//    return r;
+//}
 
 /** int git_odb_read_prefix(git_odb_object **out, git_odb *db, const git_oid *short_id, size_t len); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniReadPrefix)(JNIEnv *env, jclass obj, jobject out, jlong dbPtr, jstring shortId)
-{
-    git_odb_object *c_out = 0;
-    git_oid c_short_id;
-    int short_id_len;
-    int e = j_git_short_id_from_java(env, shortId, &c_short_id, &short_id_len);
-    if (e != 0)
-    {
-        return e;
-    }
-    int r = git_odb_read_prefix(&c_out, (git_odb *)dbPtr, &c_short_id, short_id_len);
-    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniReadPrefix)(JNIEnv *env, jclass obj, jobject out, jlong dbPtr, jstring shortId)
+//{
+//    git_odb_object *c_out = 0;
+//    git_oid c_short_id;
+//    int short_id_len;
+//    int e = j_git_short_id_from_java(env, shortId, &c_short_id, &short_id_len);
+//    if (e != 0)
+//    {
+//        return e;
+//    }
+//    int r = git_odb_read_prefix(&c_out, (git_odb *)dbPtr, &c_short_id, short_id_len);
+//    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
+//    return r;
+//}
 
 /** int git_odb_read_header(size_t *len_out, git_object_t *type_out, git_odb *db, const git_oid *id); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniReadHeader)(JNIEnv *env, jclass obj, jobject lenOut, jobject typeOut, jlong dbPtr, jobject id)
-{
-    size_t c_len_out;
-    git_object_t c_type_out;
-    git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
-    int r = git_odb_read_header(&c_len_out, &c_type_out, (git_odb *)dbPtr, &c_id);
-    (*env)->CallVoidMethod(env, lenOut, jniConstants->midAtomicIntSet, c_len_out);
-    (*env)->CallVoidMethod(env, typeOut, jniConstants->midAtomicIntSet, c_type_out);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniReadHeader)(JNIEnv *env, jclass obj, jobject lenOut, jobject typeOut, jlong dbPtr, jobject id)
+//{
+//    size_t c_len_out;
+//    git_object_t c_type_out;
+//    git_oid c_id;
+//    j_git_oid_from_java(env, id, &c_id, repoPtr);
+//    int r = git_odb_read_header(&c_len_out, &c_type_out, (git_odb *)dbPtr, &c_id);
+//    (*env)->CallVoidMethod(env, lenOut, jniConstants->midAtomicIntSet, c_len_out);
+//    (*env)->CallVoidMethod(env, typeOut, jniConstants->midAtomicIntSet, c_type_out);
+//    return r;
+//}
 
 /** int git_odb_exists(git_odb *db, const git_oid *id); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniExists)(JNIEnv *env, jclass obj, jlong dbPtr, jobject id)
-{
-    git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
-    int r = git_odb_exists((git_odb *)dbPtr, &c_id);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniExists)(JNIEnv *env, jclass obj, jlong dbPtr, jobject id)
+//{
+//    git_oid c_id;
+//    j_git_oid_from_java(env, id, &c_id);
+//    int r = git_odb_exists((git_odb *)dbPtr, &c_id);
+//    return r;
+//}
 
 /** int git_odb_exists_prefix(git_oid *out, git_odb *db, const git_oid *short_id, size_t len); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniExistsPrefix)(JNIEnv *env, jclass obj, jobject out, jlong dbPtr, jstring shortId)
-{
-    git_oid c_out;
-    git_oid c_short_id;
-    int short_id_len;
-    int e = j_git_short_id_from_java(env, shortId, &c_short_id, &short_id_len);
-    if (e != 0)
-    {
-        return e;
-    }
-    int r = git_odb_exists_prefix(&c_out, (git_odb *)dbPtr, &c_short_id, short_id_len);
-    j_git_oid_to_java(env, &c_out, out);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniExistsPrefix)(JNIEnv *env, jclass obj, jobject out, jlong dbPtr, jstring shortId)
+//{
+//    git_oid c_out;
+//    git_oid c_short_id;
+//    int short_id_len;
+//    int e = j_git_short_id_from_java(env, shortId, &c_short_id, &short_id_len);
+//    if (e != 0)
+//    {
+//        return e;
+//    }
+//    int r = git_odb_exists_prefix(&c_out, (git_odb *)dbPtr, &c_short_id, short_id_len);
+//    j_git_oid_to_java(env, &c_out, out);
+//    return r;
+//}
 
 /** int git_odb_expand_ids(git_odb *db, git_odb_expand_id *ids, size_t count); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniExpandIds)(JNIEnv *env, jclass obj, jlong dbPtr, jlong idsPtr, jint count)
@@ -142,45 +142,45 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniExpandIds)(JNIEnv *env, jclass obj, 
 }
 
 /** create an array of git_odb_expand_id objects from java oid array (Oid []). */
-JNIEXPORT jlong JNICALL J_MAKE_METHOD(Odb_jniExpandIdsNew)(JNIEnv *env, jclass obj, jobjectArray shortIds, jint type)
-{
-    jsize len = (*env)->GetArrayLength(env, shortIds);
-    git_odb_expand_id *expand_ids = (git_odb_expand_id *)malloc(sizeof(git_odb_expand_id) * len);
-    expand_ids->type = type;
-    for (jsize i = 0; i < len; i++)
-    {
-        jstring oidStr = (jstring)(*env)->GetObjectArrayElement(env, shortIds, i);
-        if (oidStr == NULL) {
-            // 检测java side是否有异常（比如索引越界）
-            if ((*env)->ExceptionCheck(env)) {
-                (*env)->ExceptionDescribe(env); // 打印异常
-                free(expand_ids);
-                // 返回空指针
-                // 注意：虽然一般出错都返回负数，但这里不行，
-                // 因为c指针一般都是无符号类型（正数或0），
-                // 但java里没有无符号类型，
-                // 所以c的无符号long传给java时，
-                // java读取到的可能会是负数，但底层存储的2进制数据不会变
-                // 若在此返回负数代表错误，会和正常的指针混淆
-                return (jlong)NULL;
-            }
-
-            // 数组元素为 null 但java没异常，继续循环
-            continue;
-        }
-
-        int short_id_len;
-        j_git_short_id_from_java(env, oidStr, &(expand_ids[i].id), &short_id_len);
-        if (i == 0 || expand_ids->length > short_id_len)
-        {
-            expand_ids->length = short_id_len;
-        }
-
-        // fix issue #145: https://github.com/catpuppyapp/PuppyGit/issues/145
-        (*env)->DeleteLocalRef(env, oidStr);
-    }
-    return (jlong)expand_ids;
-}
+//JNIEXPORT jlong JNICALL J_MAKE_METHOD(Odb_jniExpandIdsNew)(JNIEnv *env, jclass obj, jobjectArray shortIds, jint type)
+//{
+//    jsize len = (*env)->GetArrayLength(env, shortIds);
+//    git_odb_expand_id *expand_ids = (git_odb_expand_id *)malloc(sizeof(git_odb_expand_id) * len);
+//    expand_ids->type = type;
+//    for (jsize i = 0; i < len; i++)
+//    {
+//        jstring oidStr = (jstring)(*env)->GetObjectArrayElement(env, shortIds, i);
+//        if (oidStr == NULL) {
+//            // 检测java side是否有异常（比如索引越界）
+//            if ((*env)->ExceptionCheck(env)) {
+//                (*env)->ExceptionDescribe(env); // 打印异常
+//                free(expand_ids);
+//                // 返回空指针
+//                // 注意：虽然一般出错都返回负数，但这里不行，
+//                // 因为c指针一般都是无符号类型（正数或0），
+//                // 但java里没有无符号类型，
+//                // 所以c的无符号long传给java时，
+//                // java读取到的可能会是负数，但底层存储的2进制数据不会变
+//                // 若在此返回负数代表错误，会和正常的指针混淆
+//                return (jlong)NULL;
+//            }
+//
+//            // 数组元素为 null 但java没异常，继续循环
+//            continue;
+//        }
+//
+//        int short_id_len;
+//        j_git_short_id_from_java(env, oidStr, &(expand_ids[i].id), &short_id_len);
+//        if (i == 0 || expand_ids->length > short_id_len)
+//        {
+//            expand_ids->length = short_id_len;
+//        }
+//
+//        // fix issue #145: https://github.com/catpuppyapp/PuppyGit/issues/145
+//        (*env)->DeleteLocalRef(env, oidStr);
+//    }
+//    return (jlong)expand_ids;
+//}
 
 JNIEXPORT jbyteArray JNICALL J_MAKE_METHOD(Odb_jniExpandIdsGetId)(JNIEnv *env, jclass obj, jlong expandIdsPtr, jint idx)
 {
@@ -256,20 +256,20 @@ JNIEXPORT void JNICALL J_MAKE_METHOD(Odb_jniStreamFree)(JNIEnv *env, jclass obj,
 }
 
 /** int git_odb_open_rstream(git_odb_stream **out, size_t *len, git_object_t *type, git_odb *db, const git_oid *oid); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniOpenRstream)(JNIEnv *env, jclass obj, jobject out, jobject len, jobject outType, jlong dbPtr, jobject oid)
-{
-    git_odb_stream *c_out = 0;
-    size_t c_len;
-    git_oid c_oid;
-    git_object_t c_type;
-    j_git_oid_from_java(env, oid, &c_oid);
-    int r = git_odb_open_rstream(&c_out, &c_len, &c_type, (git_odb *)dbPtr, &c_oid);
-    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
-    /* git_odb_stream_free(c_out); */
-    (*env)->CallVoidMethod(env, outType, jniConstants->midAtomicIntSet, c_type);
-    (*env)->CallVoidMethod(env, len, jniConstants->midAtomicIntSet, c_len);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniOpenRstream)(JNIEnv *env, jclass obj, jobject out, jobject len, jobject outType, jlong dbPtr, jobject oid)
+//{
+//    git_odb_stream *c_out = 0;
+//    size_t c_len;
+//    git_oid c_oid;
+//    git_object_t c_type;
+//    j_git_oid_from_java(env, oid, &c_oid);
+//    int r = git_odb_open_rstream(&c_out, &c_len, &c_type, (git_odb *)dbPtr, &c_oid);
+//    (*env)->CallVoidMethod(env, out, jniConstants->midAtomicLongSet, (jlong)c_out);
+//    /* git_odb_stream_free(c_out); */
+//    (*env)->CallVoidMethod(env, outType, jniConstants->midAtomicIntSet, c_type);
+//    (*env)->CallVoidMethod(env, len, jniConstants->midAtomicIntSet, c_len);
+//    return r;
+//}
 
 /** int git_odb_hash(git_oid *out, const void *data, size_t len, git_object_t type); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Odb_jniHash)(JNIEnv *env, jclass obj, jobject out, jbyteArray data, jint len, jint type)

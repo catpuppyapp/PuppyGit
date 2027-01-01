@@ -36,7 +36,7 @@ public class Transaction extends CAutoReleasable {
      * int git_transaction_set_target(git_transaction *tx, const char *refname, const git_oid
      * *target, const git_signature *sig, const char *msg);
      */
-    static native int jniSetTarget(long tx, String refname, Oid target, long sig, String msg);
+//    static native int jniSetTarget(long tx, String refname, Oid target, long sig, String msg);
 
     protected Transaction(boolean isWeak, long rawPtr) {
         super(isWeak, rawPtr);
@@ -58,14 +58,14 @@ public class Transaction extends CAutoReleasable {
         Error.throwIfNeeded(jniLockRef(getRawPointer(), refname));
     }
 
-    public void setTarget(
-            @Nonnull String refname,
-            @Nonnull Oid target,
-            @Nonnull Signature signature,
-            @Nonnull String message) {
-        Error.throwIfNeeded(
-                jniSetTarget(getRawPointer(), refname, target, signature.getRawPointer(), message));
-    }
+//    public void setTarget(
+//            @Nonnull String refname,
+//            @Nonnull Oid target,
+//            @Nonnull Signature signature,
+//            @Nonnull String message) {
+//        Error.throwIfNeeded(
+//                jniSetTarget(getRawPointer(), refname, target, signature.getRawPointer(), message));
+//    }
 
     public void setSymbolicTarget(
             @Nonnull String refname,

@@ -17,7 +17,7 @@ extern "C"
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniLockRef)(JNIEnv *env, jclass obj, jlong txPtr, jstring refname);
 
     /** int git_transaction_set_target(git_transaction *tx, const char *refname, const git_oid *target, const git_signature *sig, const char *msg); */
-    JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniSetTarget)(JNIEnv *env, jclass obj, jlong txPtr, jstring refname, jobject target, jlong sigPtr, jstring msg);
+//    JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniSetTarget)(JNIEnv *env, jclass obj, jlong txPtr, jstring refname, jobject target, jlong sigPtr, jstring msg);
 
     /** int git_transaction_set_symbolic_target(git_transaction *tx, const char *refname, const char *target, const git_signature *sig, const char *msg); */
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniSetSymbolicTarget)(JNIEnv *env, jclass obj, jlong txPtr, jstring refname, jstring target, jlong sigPtr, jstring msg);

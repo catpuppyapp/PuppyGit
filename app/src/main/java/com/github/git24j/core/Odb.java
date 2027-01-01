@@ -41,7 +41,7 @@ public class Odb extends CAutoReleasable {
     /**
      * int git_odb_exists_prefix(git_oid *out, git_odb *db, const git_oid *short_id, size_t len);
      */
-    static native int jniExistsPrefix(Oid out, long db, String shortId);
+//    static native int jniExistsPrefix(Oid out, long db, String shortId);
 
     /** int git_odb_expand_ids(git_odb *db, git_odb_expand_id *ids, size_t count); */
     static native int jniExpandIds(long db, long ids, int count);
@@ -52,7 +52,7 @@ public class Odb extends CAutoReleasable {
 
     static native int jniExpandIdsGetType(long expandIdsPtr, int idx);
 
-    static native long jniExpandIdsNew(String[] shortIds, int type);
+//    static native long jniExpandIdsNew(String[] shortIds, int type);
 
     /** void git_odb_free(git_odb *db); */
     static native void jniFree(long db);
@@ -121,7 +121,7 @@ public class Odb extends CAutoReleasable {
      * int git_odb_read_prefix(git_odb_object **out, git_odb *db, const git_oid *short_id, size_t
      * len);
      */
-    static native int jniReadPrefix(AtomicLong out, long db, String shortId);
+//    static native int jniReadPrefix(AtomicLong out, long db, String shortId);
 
     /** int git_odb_refresh(const git_odb *db); */
     static native int jniRefresh(long db);
@@ -332,16 +332,16 @@ public class Odb extends CAutoReleasable {
      * @return - 0 if the object was read; - GIT_ENOTFOUND if the object is not in the database. -
      *     GIT_EAMBIGUOUS if the prefix is ambiguous (several objects match the prefix)
      */
-    @Nullable
-    public OdbObject readPrefix(String shortId) {
-        OdbObject out = new OdbObject(false, 0);
-        int e = jniReadPrefix(out._rawPtr, getRawPointer(), shortId);
-        if (e == ENOTFOUND.getCode()) {
-            return null;
-        }
-        Error.throwIfNeeded(e);
-        return out;
-    }
+//    @Nullable
+//    public OdbObject readPrefix(String shortId) {
+//        OdbObject out = new OdbObject(false, 0);
+//        int e = jniReadPrefix(out._rawPtr, getRawPointer(), shortId);
+//        if (e == ENOTFOUND.getCode()) {
+//            return null;
+//        }
+//        Error.throwIfNeeded(e);
+//        return out;
+//    }
 
     /**
      * Read the header of an object from the database, without reading its full contents.
@@ -385,16 +385,16 @@ public class Odb extends CAutoReleasable {
      * @param shortId A prefix of the id of the object to read.
      * @throws GitException GIT_EAMBIGUOUS if multiple or other read errors
      */
-    @Nullable
-    public Oid existsPrefix(@Nonnull String shortId) {
-        Oid fullId = new Oid();
-        int e = jniExistsPrefix(fullId, getRawPointer(), shortId);
-        if (e == ENOTFOUND.getCode()) {
-            return null;
-        }
-        Error.throwIfNeeded(e);
-        return fullId;
-    }
+//    @Nullable
+//    public Oid existsPrefix(@Nonnull String shortId) {
+//        Oid fullId = new Oid();
+//        int e = jniExistsPrefix(fullId, getRawPointer(), shortId);
+//        if (e == ENOTFOUND.getCode()) {
+//            return null;
+//        }
+//        Error.throwIfNeeded(e);
+//        return fullId;
+//    }
 
     /**
      * Determine if one or more objects can be found in the object database by their abbreviated
@@ -412,19 +412,19 @@ public class Odb extends CAutoReleasable {
      * @apiNote Use with caution, {@code git_odb_expand_ids} failed to expand all ids, see unit
      *     tests for more details.
      */
-    @Nonnull
-    public List<Oid> expandIds(@Nonnull List<String> shortIds, @Nonnull GitObject.Type type) {
-        int idsCount = shortIds.size();
-        long cIdArr = jniExpandIdsNew(shortIds.toArray(new String[0]), type.getBit());
-        Error.throwIfNeeded(jniExpandIds(getRawPointer(), cIdArr, idsCount));
-        List<Oid> expandIds = new ArrayList<>(idsCount);
-        for (int i = 0; i < idsCount; i++) {
-            Oid oid = Oid.of(jniExpandIdsGetId(cIdArr, i));
-            expandIds.add(oid);
-        }
-        // FIXME: free expand IDs
-        return expandIds;
-    }
+//    @Nonnull
+//    public List<Oid> expandIds(@Nonnull List<String> shortIds, @Nonnull GitObject.Type type) {
+//        int idsCount = shortIds.size();
+//        long cIdArr = jniExpandIdsNew(shortIds.toArray(new String[0]), type.getBit());
+//        Error.throwIfNeeded(jniExpandIds(getRawPointer(), cIdArr, idsCount));
+//        List<Oid> expandIds = new ArrayList<>(idsCount);
+//        for (int i = 0; i < idsCount; i++) {
+//            Oid oid = Oid.of(jniExpandIdsGetId(cIdArr, i));
+//            expandIds.add(oid);
+//        }
+//        // FIXME: free expand IDs
+//        return expandIds;
+//    }
 
     /**
      * Refresh the object database to load newly added files.

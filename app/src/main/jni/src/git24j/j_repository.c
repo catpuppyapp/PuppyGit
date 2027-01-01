@@ -401,7 +401,7 @@ int j_fetchhead_foreach_cb(const char *ref_name, const char *remote_url, const g
     /* assert(payload && "jni callback cannot be null"); */
     j_cb_payload *j_payload = (j_cb_payload *)payload;
     jstring j_remoteUrl = (*env)->NewStringUTF(env, remote_url);
-    jbyteArray j_oidBytes = j_byte_array_from_c(env, oid->id, GIT_OID_RAWSZ);
+    jbyteArray j_oidBytes = j_byte_array_from_c(env, oid->id, oid->type == GIT_OID_SHA1 ? GIT_OID_SHA1_SIZE : GIT_OID_SHA256_SIZE);
     int r = (*env)->CallIntMethod(env, j_payload->callback, j_payload->mid, j_remoteUrl, j_oidBytes, (jint)is_merge);
     (*env)->DeleteLocalRef(env, j_remoteUrl);
     (*env)->DeleteLocalRef(env, j_oidBytes);
@@ -413,7 +413,7 @@ int j_mergehead_foreach_cb(const git_oid *oid, void *payload)
     assert(payload && "j_mergehead_foreach_cb must be called with paylaod");
     j_cb_payload *j_payload = (j_cb_payload *)payload;
     JNIEnv *env = getEnv();
-    jbyteArray bytes = j_byte_array_from_c(env, oid->id, GIT_OID_RAWSZ);
+    jbyteArray bytes = j_byte_array_from_c(env, oid->id, oid->type == GIT_OID_SHA1_SIZE ? GIT_OID_SHA1_SIZE : GIT_OID_SHA256_SIZE);
     int r = (*env)->CallIntMethod(env, j_payload->callback, j_payload->mid, bytes);
     (*env)->DeleteLocalRef(env, bytes);
     return r;
@@ -479,7 +479,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniSetHead)(JNIEnv *env, jclass 
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniSetHeadDetached)(JNIEnv *env, jclass obj, jlong repoPtr, jobject oid)
 {
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     return git_repository_set_head_detached((git_repository *)repoPtr, &c_oid);
 }
 

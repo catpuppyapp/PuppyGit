@@ -127,7 +127,7 @@ public class Index extends CAutoReleasable {
     static native void jniEntrySetGid(long entryPtr, int gid);
 
     /** git_oid id */
-    static native void jniEntrySetId(long entryPtr, Oid id);
+//    static native void jniEntrySetId(long entryPtr, Oid id);
 
     /** uint32_t ino */
     static native void jniEntrySetIno(long entryPtr, int ino);
@@ -899,9 +899,9 @@ public class Index extends CAutoReleasable {
             return Oid.of(raw);
         }
 
-        public void setId(@Nonnull Oid id) {
-            jniEntrySetId(getRawPointer(), id);
-        }
+//        public void setId(@Nonnull Oid id) {
+//            jniEntrySetId(getRawPointer(), id);
+//        }
 
         public int getFlags() {
             return jniEntryGetFlags(getRawPointer());

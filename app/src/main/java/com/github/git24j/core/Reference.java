@@ -87,7 +87,7 @@ public class Reference extends CAutoReleasable {
 
     static native int jniResolve(AtomicLong outRef, long refPtr);
 
-    static native int jniSetTarget(AtomicLong outRef, long refPtr, Oid oid, String logMessage);
+    static native int jniSetTarget(AtomicLong outRef, long refPtr, Oid oid, String logMessage, int oidType);
 
     static native String jniShorthand(long refPtr);
 
@@ -705,7 +705,7 @@ public class Reference extends CAutoReleasable {
     @Nonnull
     public Reference setTarget(@Nonnull Oid oid, @Nonnull String logMessage) {
         AtomicLong outRef = new AtomicLong();
-        Error.throwIfNeeded(jniSetTarget(outRef, getRawPointer(), oid, logMessage));
+        Error.throwIfNeeded(jniSetTarget(outRef, getRawPointer(), oid, logMessage, oid.getTypeValue()));
         return new Reference(false, outRef.get());
     }
 

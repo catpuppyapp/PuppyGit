@@ -2407,7 +2407,7 @@ fun CommitListScreen(
                             if(found) {
                                 // filter by path
                                 if(needFilterByPath && repo!=null) {
-                                    val tree = Libgit2Helper.resolveTreeByTreeId(repo, Oid.of(it.treeOidStr))
+                                    val tree = Libgit2Helper.resolveTreeByTreeId(repo, Oid.of(it.treeOidStr, repo.oidType()))
                                     if(tree != null) {
                                         found = Libgit2Helper.isTreeIncludedPaths(tree, pathList, filterByEntryName.value)
                                     }

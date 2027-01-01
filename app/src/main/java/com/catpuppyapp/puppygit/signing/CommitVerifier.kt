@@ -14,7 +14,7 @@ object CommitVerifier {
      * @return a text for the user: status, key id and user id of the signing key
      */
     fun verify(context: Context, repo: Repository, commitOidStr: String): String {
-        val commit = Commit.lookup(repo, Oid.of(commitOidStr))
+        val commit = Commit.lookup(repo, Oid.of(commitOidStr, repo.oidType()))
 
         // other encodings can not be restored byte by byte, would report a good signature as bad
         if (!isUtf8Encoding(commit.messageEncoding())) {

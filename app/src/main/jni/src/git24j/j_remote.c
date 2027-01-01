@@ -1020,15 +1020,15 @@ JNIEXPORT void JNICALL J_MAKE_METHOD(Remote_jniPushUpdateSetDstRefname)(JNIEnv *
 }
 
 /** git_oid src*/
-JNIEXPORT void JNICALL J_MAKE_METHOD(Remote_jniPushUpdateSetSrc)(JNIEnv *env, jclass obj, jlong pushUpdatePtr, jobject src)
-{
-    git_push_update *ptr = (git_push_update *)pushUpdatePtr;
-    j_git_oid_from_java(env, src, &ptr->src);
-}
+//JNIEXPORT void JNICALL J_MAKE_METHOD(Remote_jniPushUpdateSetSrc)(JNIEnv *env, jclass obj, jlong pushUpdatePtr, jobject src)
+//{
+//    git_push_update *ptr = (git_push_update *)pushUpdatePtr;
+//    j_git_oid_from_java(env, src, &ptr->src);
+//}
 
 /** git_oid dst*/
-JNIEXPORT void JNICALL J_MAKE_METHOD(Remote_jniPushUpdateSetDst)(JNIEnv *env, jclass obj, jlong pushUpdatePtr, jobject dst)
-{
-    git_push_update *ptr = (git_push_update *)pushUpdatePtr;
-    j_git_oid_from_java(env, dst, &ptr->dst);
-}
+//JNIEXPORT void JNICALL J_MAKE_METHOD(Remote_jniPushUpdateSetDst)(JNIEnv *env, jclass obj, jlong pushUpdatePtr, jobject dst)
+//{
+//    git_push_update *ptr = (git_push_update *)pushUpdatePtr;
+//    j_git_oid_from_java(env, dst, &ptr->dst);
+//}

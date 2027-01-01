@@ -30,8 +30,7 @@ public class Tree extends GitObject {
      * int git_tree_builder_insert(const git_tree_entry **out, git_tree_builder *bld, const char
      * *filename, const git_oid *id, git_filemode_t filemode);
      */
-    static native int jniBuilderInsert(
-            AtomicLong out, long bld, String filename, Oid id, int filemode);
+//    static native int jniBuilderInsert(AtomicLong out, long bld, String filename, Oid id, int filemode);
 
     /**
      * int git_tree_builder_new(git_tree_builder **out, git_repository *repo, const git_tree
@@ -60,7 +59,7 @@ public class Tree extends GitObject {
     static native int jniDup(AtomicLong out, long source);
 
     /** const git_tree_entry * git_tree_entry_byid(const git_tree *tree, const git_oid *id); */
-    static native long jniEntryByid(long tree, Oid id);
+//    static native long jniEntryByid(long tree, Oid id);
 
     /** const git_tree_entry * git_tree_entry_byindex(const git_tree *tree, size_t idx); */
     static native long jniEntryByindex(long tree, int idx);
@@ -106,7 +105,7 @@ public class Tree extends GitObject {
 
     static native void jniUpdateFree(long updatePtr);
 
-    static native long jniUpdateNew(int updateType, Oid oid, int filemodeType, String path);
+//    static native long jniUpdateNew(int updateType, Oid oid, int filemodeType, String path);
 
     /**
      * int git_tree_walk(const git_tree *tree, git_treewalk_mode mode, git_treewalk_cb callback,
@@ -216,11 +215,11 @@ public class Tree extends GitObject {
      * @param id the sha being looked for
      * @return the tree entry; empty if not found
      */
-    @Nullable
-    public Entry entryById(@Nonnull Oid id) {
-        long ptr = jniEntryByid(getRawPointer(), id);
-        return ptr == 0 ? null : new Entry(true, ptr);
-    }
+//    @Nullable
+//    public Entry entryById(@Nonnull Oid id) {
+//        long ptr = jniEntryByid(getRawPointer(), id);
+//        return ptr == 0 ? null : new Entry(true, ptr);
+//    }
 
     /**
      * Retrieve a tree entry contained in a tree or in any of its subtrees, given its relative path.
@@ -399,15 +398,15 @@ public class Tree extends GitObject {
         }
 
         /** Create an Update object. In case of removal, only Path will looked at */
-        @Nonnull
-        public static Update create(
-                @Nonnull UpdateT updateType,
-                @Nullable Oid oid,
-                @Nonnull FileMode fileModeType,
-                @Nonnull String path) {
-            long ptr = jniUpdateNew(updateType.ordinal(), oid, fileModeType.getBit(), path);
-            return new Update(false, ptr);
-        }
+//        @Nonnull
+//        public static Update create(
+//                @Nonnull UpdateT updateType,
+//                @Nullable Oid oid,
+//                @Nonnull FileMode fileModeType,
+//                @Nonnull String path) {
+//            long ptr = jniUpdateNew(updateType.ordinal(), oid, fileModeType.getBit(), path);
+//            return new Update(false, ptr);
+//        }
 
         @Override
         protected void freeOnce(long cPtr) {
@@ -491,15 +490,15 @@ public class Tree extends GitObject {
          * @return added entry
          * @throws GitException git errors
          */
-        @Nonnull
-        public Entry insert(
-                @Nonnull String filename, @Nonnull Oid oid, @Nonnull FileMode filemode) {
-            Entry out = new Entry(true, 0);
-            Error.throwIfNeeded(
-                    jniBuilderInsert(
-                            out._rawPtr, this.getRawPointer(), filename, oid, filemode.getBit()));
-            return out;
-        }
+//        @Nonnull
+//        public Entry insert(
+//                @Nonnull String filename, @Nonnull Oid oid, @Nonnull FileMode filemode) {
+//            Entry out = new Entry(true, 0);
+//            Error.throwIfNeeded(
+//                    jniBuilderInsert(
+//                            out._rawPtr, this.getRawPointer(), filename, oid, filemode.getBit()));
+//            return out;
+//        }
 
         /**
          * Remove an entry from the builder by its filename

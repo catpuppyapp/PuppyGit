@@ -262,9 +262,9 @@ object Cons {
     val gitHashMinLen1Regex = "^[0-9a-f]{1,$maxGitShaHashStrLength}$".toRegex();
 
     const val git_AllZeroSha1OidStr = "0000000000000000000000000000000000000000"  //40个0
-    val git_AllZeroSha1Oid: Oid = Oid.of(git_AllZeroSha1OidStr)
+    val git_AllZeroSha1Oid: Oid = Oid.of(git_AllZeroSha1OidStr, Oid.OidT.SHA1)
     const val git_AllZeroSha256OidStr = "0000000000000000000000000000000000000000000000000000000000000000"  //64个0
-    val git_AllZeroSha256Oid: Oid = Oid.of(git_AllZeroSha256OidStr)
+    val git_AllZeroSha256Oid: Oid = Oid.of(git_AllZeroSha256OidStr, Oid.OidT.SHA256)
 
 
     const val gitWellKnownSshUserName = "git"

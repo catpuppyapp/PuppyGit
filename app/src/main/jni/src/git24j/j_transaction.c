@@ -29,17 +29,17 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniLockRef)(JNIEnv *env, jclass
 }
 
 /** int git_transaction_set_target(git_transaction *tx, const char *refname, const git_oid *target, const git_signature *sig, const char *msg); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniSetTarget)(JNIEnv *env, jclass obj, jlong txPtr, jstring refname, jobject target, jlong sigPtr, jstring msg)
-{
-    char *c_refname = j_copy_of_jstring(env, refname, true);
-    git_oid c_target;
-    j_git_oid_from_java(env, target, &c_target);
-    char *c_msg = j_copy_of_jstring(env, msg, true);
-    int r = git_transaction_set_target((git_transaction *)txPtr, c_refname, &c_target, (git_signature *)sigPtr, c_msg);
-    free(c_refname);
-    free(c_msg);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniSetTarget)(JNIEnv *env, jclass obj, jlong txPtr, jstring refname, jobject target, jlong sigPtr, jstring msg)
+//{
+//    char *c_refname = j_copy_of_jstring(env, refname, true);
+//    git_oid c_target;
+//    j_git_oid_from_java(env, target, &c_target);
+//    char *c_msg = j_copy_of_jstring(env, msg, true);
+//    int r = git_transaction_set_target((git_transaction *)txPtr, c_refname, &c_target, (git_signature *)sigPtr, c_msg);
+//    free(c_refname);
+//    free(c_msg);
+//    return r;
+//}
 
 /** int git_transaction_set_symbolic_target(git_transaction *tx, const char *refname, const char *target, const git_signature *sig, const char *msg); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Transaction_jniSetSymbolicTarget)(JNIEnv *env, jclass obj, jlong txPtr, jstring refname, jstring target, jlong sigPtr, jstring msg)

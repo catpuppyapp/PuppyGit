@@ -45,6 +45,8 @@ extern "C"
         jclass clzOid;
         jmethodID midSetId;
         jmethodID midGetId;
+        jmethodID midGetTypeValue;
+        jmethodID midSetTypeByValue;
     } j_oid_constants;
 
     typedef struct
@@ -122,7 +124,7 @@ extern "C"
     jstring j_git_buf_to_jstring(JNIEnv *env, const git_buf *c_buf);
 
     /** copy values of java Index.Entry object to git_index_entry struct. */
-    void index_entry_from_java(JNIEnv *env, git_index_entry *c_entry, jobject entry);
+//    void index_entry_from_java(JNIEnv *env, git_index_entry *c_entry, jobject entry);
 
     /**
      * Create jni jbyteArray from c unsigned char array.
@@ -150,16 +152,18 @@ extern "C"
     void j_git_oid_to_java(JNIEnv *env, const git_oid *c_oid, jobject oid);
 
     /** Copy git_oid bytes (all 20 bytes) to java and set effective size*/
-    void j_git_short_id_to_java(JNIEnv *env, const git_oid *c_oid, jobject oid, int effectiveSize);
+//    void j_git_short_id_to_java(JNIEnv *env, const git_oid *c_oid, jobject oid, int effectiveSize, jlong repoPtr);
 
     /** convert short id (java string) to git_oid and get effective oid len*/
-    int j_git_short_id_from_java(JNIEnv *env, jstring oidStr, git_oid *c_oid, int *out_len);
+    int j_git_short_id_from_java(JNIEnv *env, jstring oidStr, git_oid *c_oid, int *out_len, jlong repoPtr);
+
+    void j_git_oid_from_java_specify_oid_type(JNIEnv *env, jobject oid, git_oid *c_oid, git_oid_t oidType);
 
     /** Copy value of java Oid to git_oid struct in c. */
-    void j_git_oid_from_java(JNIEnv *env, jobject oid, git_oid *c_oid);
+    void j_git_oid_from_java(JNIEnv *env, jobject oid, git_oid *c_oid, jlong repoPtr);
 
     /** copy gitarray values to java OidArray */
-    void j_git_oidarray_to_java(JNIEnv *env, jobject outOidArr, const git_oidarray *c_arr);
+    void j_git_oidarray_to_java(JNIEnv *env, jobject outOidArr, const git_oidarray *c_arr, git_oid_t oidType);
 
     /** create byte[] that can be accessed directly by java. */
     jbyteArray j_git_oid_to_bytearray(JNIEnv *env, const git_oid *c_oid);

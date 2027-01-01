@@ -16,7 +16,7 @@ extern "C"
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniWrite)(JNIEnv *env, jclass obj, jlong reflogPtr);
 
     /** int git_reflog_append(git_reflog *reflog, const git_oid *id, const git_signature *committer, const char *msg); */
-    JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniAppend)(JNIEnv *env, jclass obj, jlong reflogPtr, jobject id, jlong committerPtr, jstring msg);
+//    JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniAppend)(JNIEnv *env, jclass obj, jlong reflogPtr, jobject id, jlong committerPtr, jstring msg);
 
     /** int git_reflog_rename(git_repository *repo, const char *old_name, const char *name); */
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniRename)(JNIEnv *env, jclass obj, jlong repoPtr, jstring old_name, jstring name);

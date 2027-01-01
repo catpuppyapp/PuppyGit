@@ -38,7 +38,7 @@ object CommitResigner {
         val head = Reference.lookup(repo, HEAD)
         val refName = head?.symbolicTarget() ?: HEAD
         val headOid = Reference.lookup(repo, refName)?.target() ?: throw error(R.string.sign_commit_not_in_branch)
-        val target = Commit.lookup(repo, Oid.of(targetOidStr))
+        val target = Commit.lookup(repo, Oid.of(targetOidStr, repo.oidType()))
 
         val walk = Revwalk.create(repo)
         // parents first then children, replay the commit history

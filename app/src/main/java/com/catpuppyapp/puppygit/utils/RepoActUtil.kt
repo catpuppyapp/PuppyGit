@@ -573,7 +573,7 @@ object RepoActUtil {
                 // 所以如果未勾选force则在推送前检查下是否领先或落后才绝对是否执行推送，以避免无意义的推送被执行，
                 // 但在UI上的推送操作并不需要做此判断，直接执行推送即可
                 if (!force && upstream.isPublished) {
-                    val (ahead, behind) = Libgit2Helper.getAheadBehind(gitRepo, Oid.of(upstream.localOid), Oid.of(upstream.remoteOid))
+                    val (ahead, behind) = Libgit2Helper.getAheadBehind(gitRepo, Oid.of(upstream.localOid, gitRepo.oidType()), Oid.of(upstream.remoteOid, gitRepo.oidType()))
 
                     //非force push的情况下，如果本地落后远程，必然推送失败，所以就不用推了，直接报错
                     if (behind > 0) {  //本地落后远程（远程领先本地）

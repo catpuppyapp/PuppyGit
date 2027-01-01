@@ -73,6 +73,8 @@ void git24j_init(JNIEnv *env)
     jniConstants->oid.clzOid = clz;
     jniConstants->oid.midSetId = (*env)->GetMethodID(env, clz, "setId", "([B)V");
     jniConstants->oid.midGetId = (*env)->GetMethodID(env, clz, "getId", "()[B");
+    jniConstants->oid.midGetTypeValue = (*env)->GetMethodID(env, clz, "getTypeValue", "()I");
+    jniConstants->oid.midSetTypeByValue = (*env)->GetMethodID(env, clz, "setTypeByValue", "(I)V");
 
     /* Buf class */
     clz = j_find_and_hold_clz(env, J_CLZ_PREFIX "Buf");

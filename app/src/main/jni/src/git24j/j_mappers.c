@@ -171,34 +171,34 @@ char *j_get_string_field(JNIEnv *env, jclass jclz, jobject obj, const char *fiel
 }
 
 /** copy values of java Index.Entry object to git_index_entry struct. */
-void index_entry_from_java(JNIEnv *env, git_index_entry *c_entry, jobject entry)
-{
-    if (entry == NULL)
-    {
-        return;
-    }
-
-    assert(c_entry);
-    jclass jclz = (*env)->GetObjectClass(env, entry);
-    assert(jclz && "Could not find Entry class from given entry object");
-    c_entry->ctime.seconds = j_get_int_field(env, jclz, entry, "ctimeSec");
-    c_entry->ctime.nanoseconds = j_get_int_field(env, jclz, entry, "ctimeNanoSec");
-    c_entry->mtime.seconds = j_get_int_field(env, jclz, entry, "mtimeSec");
-    c_entry->mtime.nanoseconds = j_get_int_field(env, jclz, entry, "mtimeNanoSec");
-    c_entry->dev = j_get_int_field(env, jclz, entry, "dev");
-    c_entry->mode = j_get_int_field(env, jclz, entry, "mode");
-    c_entry->uid = j_get_int_field(env, jclz, entry, "uid");
-    c_entry->gid = j_get_int_field(env, jclz, entry, "gid");
-    char *oid = j_get_string_field(env, jclz, entry, "oid");
-    git_oid_fromstr(&(c_entry->id), oid);
-    free(oid);
-    c_entry->file_size = j_get_int_field(env, jclz, entry, "fileSize");
-    c_entry->flags = j_get_int_field(env, jclz, entry, "flags");
-    c_entry->flags_extended = j_get_int_field(env, jclz, entry, "flagsExtended");
-    free((void *)c_entry->path);
-    c_entry->path = j_get_string_field(env, jclz, entry, "path");
-    (*env)->DeleteLocalRef(env, jclz);
-}
+//void index_entry_from_java(JNIEnv *env, git_index_entry *c_entry, jobject entry)
+//{
+//    if (entry == NULL)
+//    {
+//        return;
+//    }
+//
+//    assert(c_entry);
+//    jclass jclz = (*env)->GetObjectClass(env, entry);
+//    assert(jclz && "Could not find Entry class from given entry object");
+//    c_entry->ctime.seconds = j_get_int_field(env, jclz, entry, "ctimeSec");
+//    c_entry->ctime.nanoseconds = j_get_int_field(env, jclz, entry, "ctimeNanoSec");
+//    c_entry->mtime.seconds = j_get_int_field(env, jclz, entry, "mtimeSec");
+//    c_entry->mtime.nanoseconds = j_get_int_field(env, jclz, entry, "mtimeNanoSec");
+//    c_entry->dev = j_get_int_field(env, jclz, entry, "dev");
+//    c_entry->mode = j_get_int_field(env, jclz, entry, "mode");
+//    c_entry->uid = j_get_int_field(env, jclz, entry, "uid");
+//    c_entry->gid = j_get_int_field(env, jclz, entry, "gid");
+//    char *oid = j_get_string_field(env, jclz, entry, "oid");
+//    git_oid_from_string(&(c_entry->id), oid);
+//    free(oid);
+//    c_entry->file_size = j_get_int_field(env, jclz, entry, "fileSize");
+//    c_entry->flags = j_get_int_field(env, jclz, entry, "flags");
+//    c_entry->flags_extended = j_get_int_field(env, jclz, entry, "flagsExtended");
+//    free((void *)c_entry->path);
+//    c_entry->path = j_get_string_field(env, jclz, entry, "path");
+//    (*env)->DeleteLocalRef(env, jclz);
+//}
 
 /** create jni jbyteArray from c unsigned char array. */
 jbyteArray j_byte_array_from_c(JNIEnv *env, const unsigned char *buf, int len)
@@ -264,22 +264,23 @@ unsigned char *j_unsigned_chars_from_java(JNIEnv *env, jbyteArray array, int *ou
 void j_git_oid_to_java(JNIEnv *env, const git_oid *c_oid, jobject oid)
 {
     assert(oid && "receiving object must not be null");
-    jbyteArray raw = j_byte_array_from_c(env, c_oid->id, GIT_OID_RAWSZ);
+    jbyteArray raw = j_byte_array_from_c(env, c_oid->id, c_oid->type == GIT_OID_SHA1 ? GIT_OID_SHA1_SIZE : GIT_OID_SHA256_SIZE);
     (*env)->CallVoidMethod(env, oid, jniConstants->oid.midSetId, raw);
+    (*env)->CallVoidMethod(env, oid, jniConstants->oid.midSetTypeByValue, c_oid->type);
     (*env)->DeleteLocalRef(env, raw);
 }
 
 /** Copy git_oid bytes (all 20 bytes) to java and set effective size*/
-void j_git_short_id_to_java(JNIEnv *env, const git_oid *c_oid, jobject oid, int effectiveSize)
-{
-    assert(oid && "receiving object must not be null");
-    jbyteArray raw = j_byte_array_from_c(env, c_oid->id, GIT_OID_RAWSZ);
-    (*env)->CallVoidMethod(env, oid, jniConstants->oid.midSetId, raw);
-    (*env)->DeleteLocalRef(env, raw);
-}
+//void j_git_short_id_to_java(JNIEnv *env, const git_oid *c_oid, jobject oid, int effectiveSize)
+//{
+//    assert(oid && "receiving object must not be null");
+//    jbyteArray raw = j_byte_array_from_c(env, c_oid->id, GIT_OID_RAWSZ);
+//    (*env)->CallVoidMethod(env, oid, jniConstants->oid.midSetId, raw);
+//    (*env)->DeleteLocalRef(env, raw);
+//}
 
 /** convert short id (java string) to git_oid and get effective oid len*/
-int j_git_short_id_from_java(JNIEnv *env, jstring oidStr, git_oid *c_oid, int *out_len)
+int j_git_short_id_from_java(JNIEnv *env, jstring oidStr, git_oid *c_oid, int *out_len, jlong repoPtr)
 {
     assert(c_oid && "receiving oid must not be null");
     assert(out_len && "receiving oid length must not be null");
@@ -288,9 +289,10 @@ int j_git_short_id_from_java(JNIEnv *env, jstring oidStr, git_oid *c_oid, int *o
         *out_len = 0;
         return 0;
     }
+    git_oid_t oidType = git_repository_oid_type((git_repository *)repoPtr);
     jsize oidLen = (*env)->GetStringLength(env, oidStr);
     const char *oid_str = (*env)->GetStringUTFChars(env, oidStr, 0);
-    int e = git_oid_fromstrn(c_oid, oid_str, (size_t)oidLen);
+    int e = git_oid_from_prefix(c_oid, oid_str, (size_t)oidLen, oidType);
     *out_len = oidLen;
     return e;
 }
@@ -303,27 +305,33 @@ jbyteArray j_git_oid_to_bytearray(JNIEnv *env, const git_oid *c_oid)
         return NULL;
     }
 
-    return j_byte_array_from_c(env, c_oid->id, GIT_OID_RAWSZ);
+    return j_byte_array_from_c(env, c_oid->id, c_oid->type == GIT_OID_SHA1 ? GIT_OID_SHA1_SIZE : GIT_OID_SHA256_SIZE);
 }
 
 /** Copy value of java Oid to git_oid struct in c. */
-void j_git_oid_from_java(JNIEnv *env, jobject oid, git_oid *c_oid)
+void j_git_oid_from_java_specify_oid_type(JNIEnv *env, jobject oid, git_oid *c_oid, git_oid_t oidType)
 {
     if (oid == NULL)
     {
-        git_oid_fromstr(c_oid, "");
+        *c_oid = (git_oid)GIT_OID_SHA256_ZERO;
         return;
     }
     assert(c_oid && "receiving oid must not be null");
     jobjectArray jBytes = (*env)->CallObjectMethod(env, oid, jniConstants->oid.midGetId);
     int out_len;
     unsigned char *c_bytes = j_unsigned_chars_from_java(env, jBytes, &out_len);
-    git_oid_fromraw(c_oid, c_bytes);
+    git_oid_from_raw(c_oid, c_bytes, oidType);
     free(c_bytes);
     (*env)->DeleteLocalRef(env, jBytes);
 }
 
-void j_git_oidarray_to_java(JNIEnv *env, jobject outOidArr, const git_oidarray *c_arr)
+void j_git_oid_from_java(JNIEnv *env, jobject oid, git_oid *c_oid, jlong repoPtr)
+{
+    git_oid_t oidType = git_repository_oid_type((git_repository *)repoPtr);
+    return j_git_oid_from_java_specify_oid_type(env, oid, c_oid, oidType);
+}
+
+void j_git_oidarray_to_java(JNIEnv *env, jobject outOidArr, const git_oidarray *c_arr, git_oid_t oidType)
 {
     assert(c_arr && outOidArr && "null input or receiver is not allowed in j_git_oidarray_to_java ");
     jclass clz = (*env)->GetObjectClass(env, outOidArr);
@@ -331,7 +339,7 @@ void j_git_oidarray_to_java(JNIEnv *env, jobject outOidArr, const git_oidarray *
     jmethodID setter = (*env)->GetMethodID(env, clz, "add", "([B)V");
     for (size_t i = 0; i < c_arr->count; i++)
     {
-        jbyteArray raw = j_byte_array_from_c(env, c_arr->ids[i].id, GIT_OID_RAWSZ);
+        jbyteArray raw = j_byte_array_from_c(env, c_arr->ids[i].id, oidType == GIT_OID_SHA1 ? GIT_OID_SHA1_SIZE : GIT_OID_SHA256_SIZE);
         (*env)->CallVoidMethod(env, outOidArr, setter, raw);
         (*env)->DeleteLocalRef(env, raw);
     }

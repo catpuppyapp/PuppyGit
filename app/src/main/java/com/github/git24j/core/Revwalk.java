@@ -21,10 +21,10 @@ public class Revwalk extends CAutoReleasable {
     static native void jniFreeHideCb(long payloadPtr);
 
     /** int git_revwalk_hide(git_revwalk *walk, const git_oid *commit_id); */
-    static native int jniHide(long walk, Oid commitId);
+    static native int jniHide(long walk, Oid commitId, int oidType);
 
     /** int git_revwalk_hide_glob(git_revwalk *walk, const char *glob); */
-    static native int jniHideGlob(long walk, String glob);
+//    static native int jniHideGlob(long walk, String glob);
 
     /** int git_revwalk_hide_head(git_revwalk *walk); */
     static native int jniHideHead(long walk);
@@ -39,7 +39,7 @@ public class Revwalk extends CAutoReleasable {
     static native int jniNext(Oid out, long walk);
 
     /** int git_revwalk_push(git_revwalk *walk, const git_oid *id); */
-    static native int jniPush(long walk, Oid id);
+    static native int jniPush(long walk, Oid id, int oidType);
 
     /** int git_revwalk_push_glob(git_revwalk *walk, const char *glob); */
     static native int jniPushGlob(long walk, String glob);
@@ -109,7 +109,7 @@ public class Revwalk extends CAutoReleasable {
      * @throws GitException git errors
      */
     public void hide(@Nonnull Oid commitId) {
-        Error.throwIfNeeded(jniHide(getRawPointer(), commitId));
+        Error.throwIfNeeded(jniHide(getRawPointer(), commitId, commitId.getTypeValue()));
     }
 
     /**
@@ -126,9 +126,9 @@ public class Revwalk extends CAutoReleasable {
      * @param glob the glob pattern references should match
      * @throws GitException git errors
      */
-    public void hideGlob(@Nonnull String glob) {
-        Error.throwIfNeeded(jniHideGlob(getRawPointer(), glob));
-    }
+//    public void hideGlob(@Nonnull String glob) {
+//        Error.throwIfNeeded(jniHideGlob(getRawPointer(), glob));
+//    }
 
     /**
      * Hide the repository's HEAD
@@ -191,7 +191,7 @@ public class Revwalk extends CAutoReleasable {
      * @throws GitException git errors
      */
     public void push(@Nonnull Oid id) {
-        Error.throwIfNeeded(jniPush(getRawPointer(), id));
+        Error.throwIfNeeded(jniPush(getRawPointer(), id, id.getTypeValue()));
     }
 
     /**

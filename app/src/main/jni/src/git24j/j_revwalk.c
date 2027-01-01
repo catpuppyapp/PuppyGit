@@ -56,22 +56,22 @@ JNIEXPORT void JNICALL J_MAKE_METHOD(Revwalk_jniFree)(JNIEnv *env, jclass obj, j
 }
 
 /** int git_revwalk_hide(git_revwalk *walk, const git_oid *commit_id); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniHide)(JNIEnv *env, jclass obj, jlong walkPtr, jobject commitId)
+JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniHide)(JNIEnv *env, jclass obj, jlong walkPtr, jobject commitId, jint oidType)
 {
     git_oid c_commit_id;
-    j_git_oid_from_java(env, commitId, &c_commit_id);
+    j_git_oid_from_java_specify_oid_type(env, commitId, &c_commit_id, oidType);
     int r = git_revwalk_hide((git_revwalk *)walkPtr, &c_commit_id);
     return r;
 }
 
 /** int git_revwalk_hide_glob(git_revwalk *walk, const char *glob); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniHideGlob)(JNIEnv *env, jclass obj, jlong walkPtr, jstring glob)
-{
-    char *c_glob = j_copy_of_jstring(env, glob, true);
-    int r = git_revwalk_hide_glob((git_revwalk *)walkPtr, c_glob);
-    free(c_glob);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniHideGlob)(JNIEnv *env, jclass obj, jlong walkPtr, jstring glob)
+//{
+//    char *c_glob = j_copy_of_jstring(env, glob, true);
+//    int r = git_revwalk_hide_glob((git_revwalk *)walkPtr, c_glob);
+//    free(c_glob);
+//    return r;
+//}
 
 /** int git_revwalk_hide_head(git_revwalk *walk); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniHideHead)(JNIEnv *env, jclass obj, jlong walkPtr)
@@ -108,10 +108,10 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniNext)(JNIEnv *env, jclass obj, j
 }
 
 /** int git_revwalk_push(git_revwalk *walk, const git_oid *id); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniPush)(JNIEnv *env, jclass obj, jlong walkPtr, jobject id)
+JNIEXPORT jint JNICALL J_MAKE_METHOD(Revwalk_jniPush)(JNIEnv *env, jclass obj, jlong walkPtr, jobject id, jint oidType)
 {
     git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
+    j_git_oid_from_java_specify_oid_type(env, id, &c_id, oidType);
     int r = git_revwalk_push((git_revwalk *)walkPtr, &c_id);
     return r;
 }

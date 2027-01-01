@@ -15,9 +15,9 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Graph_jniAheadBehind)(JNIEnv *env, jclass o
     size_t c_ahead;
     size_t c_behind;
     git_oid c_local;
-    j_git_oid_from_java(env, local, &c_local);
+    j_git_oid_from_java(env, local, &c_local, repoPtr);
     git_oid c_upstream;
-    j_git_oid_from_java(env, upstream, &c_upstream);
+    j_git_oid_from_java(env, upstream, &c_upstream, repoPtr);
     int r = git_graph_ahead_behind(&c_ahead, &c_behind, (git_repository *)repoPtr, &c_local, &c_upstream);
     (*env)->CallVoidMethod(env, ahead, jniConstants->midAtomicIntSet, c_ahead);
     (*env)->CallVoidMethod(env, behind, jniConstants->midAtomicIntSet, c_behind);
@@ -28,9 +28,9 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Graph_jniAheadBehind)(JNIEnv *env, jclass o
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Graph_jniDescendantOf)(JNIEnv *env, jclass obj, jlong repoPtr, jobject commit, jobject ancestor)
 {
     git_oid c_commit;
-    j_git_oid_from_java(env, commit, &c_commit);
+    j_git_oid_from_java(env, commit, &c_commit, repoPtr);
     git_oid c_ancestor;
-    j_git_oid_from_java(env, ancestor, &c_ancestor);
+    j_git_oid_from_java(env, ancestor, &c_ancestor, repoPtr);
     int r = git_graph_descendant_of((git_repository *)repoPtr, &c_commit, &c_ancestor);
     return r;
 }

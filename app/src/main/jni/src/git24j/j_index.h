@@ -178,7 +178,7 @@ extern "C"
     /** uint32_t file_size*/
     JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetFileSize)(JNIEnv *env, jclass obj, jlong entryPtr, jint fileSize);
     /** git_oid id*/
-    JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetId)(JNIEnv *env, jclass obj, jlong entryPtr, jobject id);
+//    JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetId)(JNIEnv *env, jclass obj, jlong entryPtr, jobject id);
     /** uint16_t flags*/
     JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetFlags)(JNIEnv *env, jclass obj, jlong entryPtr, jint flags);
     /** uint16_t flags_extended*/

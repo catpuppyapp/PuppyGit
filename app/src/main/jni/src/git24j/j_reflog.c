@@ -29,15 +29,15 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniWrite)(JNIEnv *env, jclass obj, j
 }
 
 /** int git_reflog_append(git_reflog *reflog, const git_oid *id, const git_signature *committer, const char *msg); */
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniAppend)(JNIEnv *env, jclass obj, jlong reflogPtr, jobject id, jlong committerPtr, jstring msg)
-{
-    git_oid c_id;
-    j_git_oid_from_java(env, id, &c_id);
-    char *c_msg = j_copy_of_jstring(env, msg, true);
-    int r = git_reflog_append((git_reflog *)reflogPtr, &c_id, (git_signature *)committerPtr, c_msg);
-    free(c_msg);
-    return r;
-}
+//JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniAppend)(JNIEnv *env, jclass obj, jlong reflogPtr, jobject id, jlong committerPtr, jstring msg)
+//{
+//    git_oid c_id;
+//    j_git_oid_from_java(env, id, &c_id, repoPtr);
+//    char *c_msg = j_copy_of_jstring(env, msg, true);
+//    int r = git_reflog_append((git_reflog *)reflogPtr, &c_id, (git_signature *)committerPtr, c_msg);
+//    free(c_msg);
+//    return r;
+//}
 
 /** int git_reflog_rename(git_repository *repo, const char *old_name, const char *name); */
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Reflog_jniRename)(JNIEnv *env, jclass obj, jlong repoPtr, jstring old_name, jstring name)

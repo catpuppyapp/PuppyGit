@@ -75,10 +75,10 @@ public class Oid {
         return new Oid(bytes, Oid.detectType(bytes));
     }
 
-    public static Oid of(@Nonnull String hexSha) {
+    public static Oid of(@Nonnull String hexSha, OidT type) {
         // kotlin default `String.lowercase()` use `Local.ROOT`, maybe more compatible and less err? idk, just use it
         byte[] bytes = hexStringToByteArray(hexSha.toLowerCase(Locale.ROOT));
-        return new Oid(bytes, Oid.detectType(bytes));
+        return new Oid(bytes, type);
     }
 
     private static String bytesToHex(byte[] bytes, int len) {
@@ -126,9 +126,17 @@ public class Oid {
         return isEmpty() || isZero();
     }
 
+    public int getTypeValue() {
+        return type._bit;
+    }
+
+    public void setTypeByValue(int type) {
+        this.type = OidT.valueOf(type);
+    }
+
     @Override
     public String toString() {
-        return bytesToHex(id, id.length);
+        return bytesToHex(id, type == OidT.SHA1 ? RAWSZSHA1 : RAWSZSHA256);
     }
 
     @Override

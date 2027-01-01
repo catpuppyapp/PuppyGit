@@ -8,7 +8,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Blob_jniLookup)(JNIEnv *env, jclass obj, jo
 {
     git_blob *c_blob;
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     int e = git_blob_lookup(&c_blob, (git_repository *)repoPtr, &c_oid);
     (*env)->CallVoidMethod(env, outBlob, jniConstants->midAtomicLongSet, (jlong)c_blob);
     return e;
@@ -20,7 +20,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Blob_jniLookupPrefix)(JNIEnv *env, jclass o
     git_blob *c_blob = 0;
     git_oid c_oid;
     int short_id_len;
-    int e = j_git_short_id_from_java(env, shortId, &c_oid, &short_id_len);
+    int e = j_git_short_id_from_java(env, shortId, &c_oid, &short_id_len, repoPtr);
     if (e != 0)
     {
         return e;

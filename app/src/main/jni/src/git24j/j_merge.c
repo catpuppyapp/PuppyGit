@@ -362,9 +362,9 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Merge_jniBase)(JNIEnv *env, jclass obj, job
 {
     git_oid c_out;
     git_oid c_one;
-    j_git_oid_from_java(env, one, &c_one);
+    j_git_oid_from_java(env, one, &c_one, repoPtr);
     git_oid c_two;
-    j_git_oid_from_java(env, two, &c_two);
+    j_git_oid_from_java(env, two, &c_two, repoPtr);
     int r = git_merge_base(&c_out, (git_repository *)repoPtr, &c_one, &c_two);
     j_git_oid_to_java(env, &c_out, out);
     return r;
@@ -374,12 +374,12 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Merge_jniBase)(JNIEnv *env, jclass obj, job
 JNIEXPORT jint JNICALL J_MAKE_METHOD(Merge_jniBases)(JNIEnv *env, jclass obj, jobject outOids, jlong repoPtr, jobject one, jobject two)
 {
     git_oid c_one;
-    j_git_oid_from_java(env, one, &c_one);
+    j_git_oid_from_java(env, one, &c_one, repoPtr);
     git_oid c_two;
-    j_git_oid_from_java(env, two, &c_two);
+    j_git_oid_from_java(env, two, &c_two, repoPtr);
     git_oidarray c_arr = {NULL, 0};
     int r = git_merge_bases(&c_arr, (git_repository *)repoPtr, &c_one, &c_two);
-    j_git_oidarray_to_java(env, outOids, &c_arr);
+    j_git_oidarray_to_java(env, outOids, &c_arr, git_repository_oid_type((git_repository *)repoPtr));
     git_oidarray_free(&c_arr);
     return r;
 }
@@ -451,7 +451,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Merge_jniBaseMany)(JNIEnv *env, jclass obj,
     for (jsize i = 0; i < arrayLen; i++)
     {
         jobject xi = (*env)->GetObjectArrayElement(env, inputArray, i);
-        j_git_oid_from_java(env, xi, &input_array[i]);
+        j_git_oid_from_java(env, xi, &input_array[i], repoPtr);
         (*env)->DeleteLocalRef(env, xi);
     }
     git_oid out_oid;
@@ -469,12 +469,12 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Merge_jniBasesMany)(JNIEnv *env, jclass obj
     for (jsize i = 0; i < arrayLen; i++)
     {
         jobject xi = (*env)->GetObjectArrayElement(env, inputArray, i);
-        j_git_oid_from_java(env, xi, &input_array[i]);
+        j_git_oid_from_java(env, xi, &input_array[i], repoPtr);
         (*env)->DeleteLocalRef(env, xi);
     }
     git_oidarray c_out;
     int r = git_merge_bases_many(&c_out, (git_repository *)repoPtr, arrayLen, input_array);
-    j_git_oidarray_to_java(env, outOids, &c_out);
+    j_git_oidarray_to_java(env, outOids, &c_out, git_repository_oid_type((git_repository *)repoPtr));
     git_oidarray_free(&c_out);
     free(input_array);
     return r;
@@ -488,7 +488,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Merge_jniBaseOctopus)(JNIEnv *env, jclass o
     for (jsize i = 0; i < arrayLen; i++)
     {
         jobject xi = (*env)->GetObjectArrayElement(env, inputArray, i);
-        j_git_oid_from_java(env, xi, &input_array[i]);
+        j_git_oid_from_java(env, xi, &input_array[i], repoPtr);
         (*env)->DeleteLocalRef(env, xi);
     }
     git_oid out_oid;

@@ -21,7 +21,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(AnnotatedCommit_jniFromFetchHead)(JNIEnv *e
     char *branch_name = j_copy_of_jstring(env, branchName, true);
     char *remote_url = j_copy_of_jstring(env, remoteUrl, true);
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     int e = git_annotated_commit_from_fetchhead(&c_ac, (git_repository *)repoPtr, branch_name, remote_url, &c_oid);
     (*env)->CallVoidMethod(env, outAc, jniConstants->midAtomicLongSet, (jlong)c_ac);
     free(branch_name);
@@ -34,7 +34,7 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(AnnotatedCommit_jniLookup)(JNIEnv *env, jcl
 {
     git_annotated_commit *c_out = 0;
     git_oid c_oid;
-    j_git_oid_from_java(env, oid, &c_oid);
+    j_git_oid_from_java(env, oid, &c_oid, repoPtr);
     int e = git_annotated_commit_lookup(&c_out, (git_repository *)repoPtr, &c_oid);
     (*env)->CallVoidMethod(env, outAc, jniConstants->midAtomicLongSet, (jlong)c_out);
     return e;

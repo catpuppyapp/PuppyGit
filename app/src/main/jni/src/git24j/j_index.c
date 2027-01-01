@@ -530,10 +530,10 @@ JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetFileSize)(JNIEnv *env, jcl
 }
 
 /** git_oid id*/
-JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetId)(JNIEnv *env, jclass obj, jlong entryPtr, jobject id)
-{
-    j_git_oid_from_java(env, id, &(((git_index_entry *)entryPtr)->id));
-}
+//JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetId)(JNIEnv *env, jclass obj, jlong entryPtr, jobject id)
+//{
+//    j_git_oid_from_java(env, id, &(((git_index_entry *)entryPtr)->id), repoPtr);
+//}
 
 /** uint16_t flags*/
 JNIEXPORT void JNICALL J_MAKE_METHOD(Index_jniEntrySetFlags)(JNIEnv *env, jclass obj, jlong entryPtr, jint flags)
