@@ -30,7 +30,7 @@ extern "C"
     JNIEXPORT void JNICALL J_MAKE_METHOD(Repository_jniFree)(JNIEnv *env, jclass obj, jlong repo);
 
     /** int git_repository_init(git_repository **out, const char *path, unsigned int is_bare); */
-    JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniInit)(JNIEnv *env, jclass obj, jobject outRepo, jstring path, jint isBare);
+    JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniInit)(JNIEnv *env, jclass obj, jobject outRepo, jstring path, jint isBare, jint oidType);
 
     /** int git_repository_init_options_init(git_repository_init_options *opts, unsigned int version); */
     JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniInitOptionsInit)(JNIEnv *env, jclass obj, jobject initOpts, jint version);

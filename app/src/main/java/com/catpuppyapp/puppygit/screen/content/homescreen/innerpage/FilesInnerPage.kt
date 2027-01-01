@@ -179,6 +179,7 @@ import com.catpuppyapp.puppygit.utils.storagepaths.StoragePaths
 import com.catpuppyapp.puppygit.utils.storagepaths.StoragePathsMan
 import com.catpuppyapp.puppygit.utils.trimLineBreak
 import com.catpuppyapp.puppygit.utils.withMainContext
+import com.github.git24j.core.Oid
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import java.io.File
@@ -796,6 +797,7 @@ fun FilesInnerPage(
     // init repo dialog variables block start
     val showInitRepoDialog = rememberSaveable { mutableStateOf(false) }
     val initRepoAsBare = rememberSaveable { mutableStateOf(false) }
+    val initRepoSha256 = rememberSaveable { mutableStateOf(false) }
     val initRepoList = mutableCustomStateListOf(stateKeyTag, "initRepoList", listOf<String>())
     val initInitRepoDialog = { pathList: List<String> ->
         initRepoList.value.clear()
@@ -2388,6 +2390,7 @@ fun FilesInnerPage(
                         Spacer(Modifier.height(10.dp))
 
                         MyCheckBox(text = "bare", value = initRepoAsBare)
+                        MyCheckBox(text = "SHA256", value = initRepoSha256)
                     }
                 },
                 okBtnEnabled = selctedDirs.isNotEmpty(),
@@ -2395,12 +2398,13 @@ fun FilesInnerPage(
             ) {
                 showInitRepoDialog.value = false
                 val isBbare = initRepoAsBare.value
+                val oidType = if(initRepoSha256.value) Oid.OidT.SHA256 else Oid.OidT.SHA1;
                 doJobThenOffLoading(loadingOn, loadingOff, activityContext.getString(R.string.loading)) {
                     try {
                         var successCnt = 0
                         selctedDirs.forEachBetter { dirPath ->
                             try {
-                                Libgit2Helper.initGitRepo(dirPath, isBbare)
+                                Libgit2Helper.initGitRepo(dirPath, isBbare, oidType)
                                 successCnt++
                             } catch (e: Exception) {
 //                            Msg.requireShowLongDuration(e.localizedMessage ?: "err")

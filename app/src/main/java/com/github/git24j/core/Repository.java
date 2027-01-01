@@ -44,7 +44,7 @@ public class Repository extends CAutoCloseable {
 
     static native int jniIndex(AtomicLong outIndex, long repoPtr);
 
-    static native int jniInit(AtomicLong outRepo, String path, int isBare);
+    static native int jniInit(AtomicLong outRepo, String path, int isBare, int oidType);
 
     static native int jniInitExt(AtomicLong outRepo, String repoPath, InitOptions initOpts);
 
@@ -139,9 +139,9 @@ public class Repository extends CAutoCloseable {
      * @throws GitException git error.
      */
     @Nonnull
-    public static Repository init(@Nonnull String path, boolean isBare) {
+    public static Repository init(@Nonnull String path, boolean isBare, Oid.OidT oidType) {
         Repository repo = new Repository(0);
-        Error.throwIfNeeded(jniInit(repo._rawPtr, path, isBare ? 1 : 0));
+        Error.throwIfNeeded(jniInit(repo._rawPtr, path, isBare ? 1 : 0, oidType.getBit()));
         return repo;
     }
 

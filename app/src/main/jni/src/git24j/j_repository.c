@@ -89,11 +89,22 @@ JNIEXPORT void JNICALL J_MAKE_METHOD(Repository_jniFree)(JNIEnv *env, jclass obj
     git_repository_free(c_repo);
 }
 
-JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniInit)(JNIEnv *env, jclass obj, jobject outRepo, jstring path, jint isBare)
+JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniInit)(JNIEnv *env, jclass obj, jobject outRepo, jstring path, jint isBare, jint oidType)
 {
     git_repository *repo = NULL;
     char *c_path = j_copy_of_jstring(env, path, false);
-    int error = git_repository_init(&repo, c_path, (unsigned int)isBare);
+
+    git_repository_init_options opts = GIT_REPOSITORY_INIT_OPTIONS_INIT;
+    // create dirs or necessary paths if they are not exist
+    opts.flags |= GIT_REPOSITORY_INIT_MKDIR;
+    opts.flags |= GIT_REPOSITORY_INIT_MKPATH;
+
+    opts.oid_type = oidType;
+    if(isBare == 1) {
+        opts.flags |= GIT_REPOSITORY_INIT_BARE;
+    }
+
+    int error = git_repository_init_ext(&repo, c_path, &opts);
     (*env)->CallVoidMethod(env, outRepo, jniConstants->midAtomicLongSet, (jlong)repo);
     free(c_path);
     return error;

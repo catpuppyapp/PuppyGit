@@ -2,6 +2,22 @@
 
 
 ---
+x DONE at 20270101195251) TODO sha256 support 20250607:
+x 1. waiting for libgit2 sha256 feature become stable
+x 不能切换，必须重建仓库）2. UI: add menu item to RepoCard menu to allow users switch hash method, then save settings into .gitconfig (need test if were switched to sha256, then, still can switch back to sha1?)
+x 3. UI: can choose sha256/sha1 when init a folder to git repo, and save to .gitconfig file
+x 默认就是）4. GUIDE: honor sha256 settings in the .gitconfig file, rather than save settings to db repo table
+x 不需要，Oid类就一个hex方法，其他都是直接拿字符串或数组，无需绑定lg2相关函数）5. CODE: change Oid class of git24j to libgit2 oid series method binding, else need implement sha256 in java side, may cause bug
+
+
+x 中文：
+x 1. 等 libgit2 的sha256功能稳定
+x 不能切，不兼容）2. UI: 仓库卡片添加可切换hash算法的菜单项，并保存到仓库的.gitconfig（需要测试如果切换到 sha256 还能否切换回sha1？）
+x 3. UI: 初始化文件夹为仓库时可选hash算法，并保存到.gitconfig
+x 4. GUIDE: 遵循 .gitconfig 的 sha256 相关选项，把相关设置都存到 .gitcofnig 里，尽量别往 db repo表 存
+x 根本不用写什么算法）5. CODE: 修改 git24j 的 Oid 类为libgit2 oid系列函数的binding，不然还得自己写sha256相关的算法，可能导致新的bug
+
+---
 x pr_87修改备忘 20250825：
 pr_87链接：https://github.com/catpuppyapp/PuppyGit/pull/87
 
