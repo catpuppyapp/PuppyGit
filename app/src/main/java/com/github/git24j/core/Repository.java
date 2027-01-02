@@ -3,6 +3,8 @@ package com.github.git24j.core;
 import static com.github.git24j.core.GitException.ErrorCode.ENOTFOUND;
 import static com.github.git24j.core.GitException.ErrorCode.EUNBORNBRANCH;
 
+import android.util.Log;
+
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.EnumSet;
@@ -30,7 +32,7 @@ public class Repository extends CAutoCloseable {
     static native String jniGetNamespace(long repoPtr);
 
     static native int jniHashfile(Oid oid, long repoPtr, String path, int type, String asPath);
-    static native int jniRepoOidType();
+    static native int jniRepoOidType(long repoPtr);
 
     static native int jniHead(AtomicLong gitRef, long repoPtr);
 
@@ -238,7 +240,7 @@ public class Repository extends CAutoCloseable {
     }
 
     public Oid.OidT oidType() {
-        return Oid.OidT.valueOf(jniRepoOidType());
+        return Oid.OidT.valueOf(jniRepoOidType(getRawPointer()));
     }
 
     /**
