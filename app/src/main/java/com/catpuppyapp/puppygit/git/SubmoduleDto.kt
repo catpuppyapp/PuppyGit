@@ -46,9 +46,10 @@ data class SubmoduleDto (
     }
 
 
-    fun isRepoClonedAndShallow():Boolean {
+    fun isRepoCloned():Boolean {
         return try {
-            Repository.open(fullPath).use { Libgit2Helper.isRepoShallow(it) }
+            Repository.open(fullPath).use {}
+            true
         }catch (_:Exception) {
             false
         }
@@ -56,13 +57,21 @@ data class SubmoduleDto (
 
 
     fun hasOther():Boolean {
-        return isRepoClonedAndShallow()
+        return isRepoCloned()
     }
 
     fun getOther(): String {
         if(otherText == null) {
-            // for better filterable, these text should not localize
-            otherText = if(isRepoClonedAndShallow()) Cons.isShallowStr else Cons.notShallowStr
+            try {
+                Repository.open(fullPath).use {
+                    val oidType = it.oidType().toString()
+                    val isShallow = Libgit2Helper.isRepoShallow(it)
+                    // for better filterable, these text should not localize
+                    otherText = "$oidType, " + (if(isShallow) Cons.isShallowStr else Cons.notShallowStr)
+                }
+            }catch (_: Exception) {
+                otherText = null
+            }
         }
 
         return otherText ?: ""

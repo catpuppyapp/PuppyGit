@@ -5243,6 +5243,7 @@ object Libgit2Helper {
                 }
 
                 repoFromDb.isShallow = boolToDbInt(isRepoShallow(repo))
+                repoFromDb.oidType = repo.oidType().toString()
 
                 //更新workstatus
                 val repoState = repo.state()
@@ -7445,6 +7446,7 @@ object Libgit2Helper {
                             //更新isShallow的值，检查仓库有没有shallow文件就可以
                             val isRepoShallow = Libgit2Helper.isRepoShallow(clonedRepo)
                             repo2ndQuery.isShallow = boolToDbInt(isRepoShallow)
+                            repo2ndQuery.oidType = clonedRepo.oidType().toString()
                             if (isRepoShallow) {
                                 //创建shallow文件备份，目前20240509 libgit2有bug
                                 Libgit2Helper.ShallowManage.createShallowBak(clonedRepo)

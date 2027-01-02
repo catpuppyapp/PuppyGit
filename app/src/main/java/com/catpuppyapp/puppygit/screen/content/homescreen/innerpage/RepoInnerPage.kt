@@ -906,6 +906,7 @@ fun RepoInnerPage(
                     curRepoInMenu.tmpStatus = reQueriedRepoInfo.tmpStatus  //不出意外的话，这的tmpStatus应为空字符串，但保险起见，还是不要直接用空字符串赋值比较好
                     curRepoInMenu.isDetached = reQueriedRepoInfo.isDetached
                     curRepoInMenu.isShallow = reQueriedRepoInfo.isShallow
+                    curRepoInMenu.oidType = reQueriedRepoInfo.oidType
                 }
 //                repoList.requireRefreshView()
             }

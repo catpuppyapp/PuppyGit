@@ -129,6 +129,9 @@ data class RepoEntity(
     @Ignore
     var otherText:String?=null
 
+    @Ignore
+    var oidType:String?=null
+
     /**
      * 有些操作重量级又没必要立刻执行，先挂起，谁爱执行谁执行
      *
@@ -176,6 +179,7 @@ data class RepoEntity(
         newInstance.pendingTask = pendingTask
         newInstance.lastCommitDateTime = lastCommitDateTime
         newInstance.latestCommitMsg = latestCommitMsg
+        newInstance.oidType = oidType
 
         updateLastCommitHashShort()
         updateCommitDateTime(settings)
@@ -184,13 +188,13 @@ data class RepoEntity(
     }
 
     fun hasOther():Boolean {
-        return dbIntToBool(isShallow)
+        return dbIntToBool(isShallow) || !oidType.isNullOrBlank()
     }
 
     fun getOther(): String {
         if(otherText == null) {
             // for better filterable, these text should not localize
-            otherText = if(dbIntToBool(isShallow)) Cons.isShallowStr else Cons.notShallowStr
+            otherText = (if(oidType.isNullOrBlank()) "" else "$oidType, ") + (if(dbIntToBool(isShallow)) Cons.isShallowStr else Cons.notShallowStr)
         }
 
         return otherText ?: ""
