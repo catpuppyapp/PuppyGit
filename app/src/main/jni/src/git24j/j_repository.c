@@ -95,9 +95,14 @@ JNIEXPORT jint JNICALL J_MAKE_METHOD(Repository_jniInit)(JNIEnv *env, jclass obj
     char *c_path = j_copy_of_jstring(env, path, false);
 
     git_repository_init_options opts = GIT_REPOSITORY_INIT_OPTIONS_INIT;
+    // flags, see: https://libgit2.org/docs/reference/main/repository/git_repository_init_flag_t.html
     // create dirs or necessary paths if they are not exist
     opts.flags |= GIT_REPOSITORY_INIT_MKDIR;
     opts.flags |= GIT_REPOSITORY_INIT_MKPATH;
+
+    // Return an GIT_EEXISTS error if the repo_path appears to already be an git repository.
+    // reinit is safe for worktree, so need not set it
+//    opts.flags |= GIT_REPOSITORY_INIT_NO_REINIT;
 
     opts.oid_type = oidType;
     if(isBare == 1) {
