@@ -19,6 +19,7 @@ import com.catpuppyapp.puppygit.utils.dbIntToBool
 import com.catpuppyapp.puppygit.utils.getSecFromTime
 import com.catpuppyapp.puppygit.utils.getShortTimeIfPossible
 import com.catpuppyapp.puppygit.utils.getShortUUID
+import com.github.git24j.core.Oid
 import com.github.git24j.core.Repository
 
 private const val TAG = "RepoEntity"
@@ -188,13 +189,13 @@ data class RepoEntity(
     }
 
     fun hasOther():Boolean {
-        return dbIntToBool(isShallow) || !oidType.isNullOrBlank()
+        return dbIntToBool(isShallow)
     }
 
     fun getOther(): String {
         if(otherText == null) {
             // for better filterable, these text should not localize
-            otherText = (if(oidType.isNullOrBlank()) "" else "$oidType, ") + (if(dbIntToBool(isShallow)) Cons.isShallowStr else Cons.notShallowStr)
+            otherText = (if(oidType == Oid.OidT.SHA256.toString()) "$oidType, " else "") + (if(dbIntToBool(isShallow)) Cons.isShallowStr else Cons.notShallowStr)
         }
 
         return otherText ?: ""

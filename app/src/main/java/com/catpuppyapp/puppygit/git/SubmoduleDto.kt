@@ -6,6 +6,7 @@ import com.catpuppyapp.puppygit.constants.Cons
 import com.catpuppyapp.puppygit.play.pro.R
 import com.catpuppyapp.puppygit.style.MyStyleKt
 import com.catpuppyapp.puppygit.utils.Libgit2Helper
+import com.github.git24j.core.Oid
 import com.github.git24j.core.Repository
 import com.github.git24j.core.Submodule
 
@@ -46,10 +47,11 @@ data class SubmoduleDto (
     }
 
 
-    fun isRepoCloned():Boolean {
+    fun isRepoClonedAndShallow():Boolean {
         return try {
-            Repository.open(fullPath).use {}
-            true
+            Repository.open(fullPath).use {
+                Libgit2Helper.isRepoShallow(it)
+            }
         }catch (_:Exception) {
             false
         }
@@ -57,17 +59,17 @@ data class SubmoduleDto (
 
 
     fun hasOther():Boolean {
-        return isRepoCloned()
+        return isRepoClonedAndShallow()
     }
 
     fun getOther(): String {
         if(otherText == null) {
             try {
-                Repository.open(fullPath).use {
-                    val oidType = it.oidType().toString()
-                    val isShallow = Libgit2Helper.isRepoShallow(it)
+                Repository.open(fullPath).use { repo ->
+                    val oidType = repo.oidType().let { if(it == Oid.OidT.SHA256) it.toString() else "" }
+                    val isShallow = Libgit2Helper.isRepoShallow(repo)
                     // for better filterable, these text should not localize
-                    otherText = "$oidType, " + (if(isShallow) Cons.isShallowStr else Cons.notShallowStr)
+                    otherText = (if(oidType.isEmpty()) "" else "$oidType, ") + (if(isShallow) Cons.isShallowStr else Cons.notShallowStr)
                 }
             }catch (_: Exception) {
                 otherText = null
